@@ -5,7 +5,7 @@
       link.getAttribute('href') === caseHref && link.textContent.trim() === caseLabel
   );
   const install = () => {
-    const heading = document.querySelector('main h1');
+    const heading = document.querySelector('main h1') || document.querySelector('header h1') || document.querySelector('h1');
     if (!heading || !originalAction()) return false;
     if (document.querySelector('.mobile-case-access')) return true;
     const row = document.createElement('p');
