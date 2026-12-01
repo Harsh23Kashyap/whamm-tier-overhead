@@ -1,0 +1,31 @@
+{
+ "tool": "v8_memory.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--no-wasm-lazy-compilation",
+  "--no-liftoff"
+ ],
+ "tier": "turbofan",
+ "app": "private/out/whamm/icount/seidel-2d-noreport.wasm",
+ "app_sha256": "5b21770e4046124f7ede04b1cd1f31ca559b850d7d96046ca78606b077daa9bf",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25"
+  }
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "memories": {
+  "memory": {
+   "bytes": 8388608,
+   "sha256": "ffd6a71911b815bb397b0cfb856828cf992b6c90f4fc35a2b685269ec8e32b4b"
+  }
+ },
+ "finished_at": "2026-11-30T18:13:58.256Z"
+}

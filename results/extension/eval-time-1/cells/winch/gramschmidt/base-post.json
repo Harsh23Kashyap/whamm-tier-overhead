@@ -1,0 +1,32 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/src-clone/artifact/resources/suites/polybench/gramschmidt.wasm",
+ "app_sha256": "a4ede00a4210e90688df11716e8f4f8853b523c06406c0a61d9c181fbbc3e0af",
+ "libs": [],
+ "app_compile_ns": 2461667,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  24024750,
+  24325708,
+  24213125,
+  24219541,
+  23943000,
+  24237959,
+  24497084
+ ],
+ "warmup_ns": [
+  24256708,
+  23933458,
+  24409125
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-12-01T00:05:43+0530"
+}

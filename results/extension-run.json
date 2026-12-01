@@ -1,0 +1,108 @@
+{
+ "ran": true,
+ "command": "the Commands section of PROTOCOL.md, unchanged and in order, from the package folder",
+ "started": "2026-11-30T22:56:51+0530",
+ "finished": "2026-12-01T01:04:42+0530",
+ "finished_source": "modification time of results/extension/analysis.json, written by the last command",
+ "exit_code": 1,
+ "exit_code_note": "every step exited 0 except the control build (scripts/minprobe.py batch), which exited 1 on one failed build check",
+ "failure_kept": true,
+ "failure_record": [
+  "AMENDMENT-1.md",
+  "results/extension/controls-eval.log",
+  "results/extension/receipts/controls-eval.json.gz",
+  "results/extension/amendment-1"
+ ],
+ "steps": [
+  {
+   "step": "instrument",
+   "cmd": "python3 scripts/instrument.py results/extension/instrument-eval.json --cohort eval --monitors icount,imix,hotness,instr-coverage,basic-blocks,branches,cache-sim,call-graph,loop-tracer",
+   "exit_code": 0,
+   "seconds": 370.551,
+   "log": "results/extension/instrument-eval.log",
+   "receipt": "results/extension/receipts/instrument-eval.json.gz"
+  },
+  {
+   "step": "controls",
+   "cmd": "python3 scripts/minprobe.py batch --cohort eval --log results/extension/controls-eval.json",
+   "exit_code": 1,
+   "seconds": 71.144,
+   "log": "results/extension/controls-eval.log",
+   "receipt": "results/extension/receipts/controls-eval.json.gz",
+   "note": "336 of 336 control modules built; 1 of 72 build checks failed (symm, instr-coverage), so the script exited 1 as the protocol's failure handling says; the failure is kept and explained in AMENDMENT-1.md, with no change to the sealed runs or analysis"
+  },
+  {
+   "step": "eval-correct",
+   "cmd": "(cd ../../toolkit && python3 -m prt heavy -- python3 ../projects/wasm-monitor-overhead-across-compiler-tiers/scripts/eval_run.py eval-correct ../projects/wasm-monitor-overhead-across-compiler-tiers/results/extension/eval-correct-1)",
+   "exit_code": 0,
+   "started": "2026-11-30T23:07:30+0530",
+   "finished": "2026-11-30T23:18:31+0530",
+   "cells": 1248,
+   "failed_attempts": 0,
+   "retries": 0,
+   "log": "results/extension/eval-correct-1.log",
+   "receipts_dir": "results/extension/eval-correct-1/receipts"
+  },
+  {
+   "step": "eval-memory",
+   "cmd": "(cd ../../toolkit && python3 -m prt heavy -- python3 ../projects/wasm-monitor-overhead-across-compiler-tiers/scripts/eval_run.py eval-memory ../projects/wasm-monitor-overhead-across-compiler-tiers/results/extension/eval-memory-1)",
+   "exit_code": 0,
+   "started": "2026-11-30T23:35:40+0530",
+   "finished": "2026-11-30T23:51:11+0530",
+   "cells": 2016,
+   "failed_attempts": 0,
+   "retries": 0,
+   "log": "results/extension/eval-memory-1.log",
+   "receipts_dir": "results/extension/eval-memory-1/receipts"
+  },
+  {
+   "step": "eval-time",
+   "cmd": "(cd ../../toolkit && python3 -m prt heavy -- python3 ../projects/wasm-monitor-overhead-across-compiler-tiers/scripts/eval_run.py eval-time ../projects/wasm-monitor-overhead-across-compiler-tiers/results/extension/eval-time-1)",
+   "exit_code": 0,
+   "started": "2026-11-30T23:53:17+0530",
+   "finished": "2026-12-01T01:03:10+0530",
+   "cells": 1536,
+   "failed_attempts": 0,
+   "retries": 41,
+   "log": "results/extension/eval-time-1.log",
+   "receipts_dir": "results/extension/eval-time-1/receipts"
+  },
+  {
+   "step": "analyze correct",
+   "cmd": "python3 scripts/eval_analyze.py correct eval results/extension/eval-correct-1 results/extension/eval-memory-1 results/extension/correct.json",
+   "exit_code": 0,
+   "seconds": 9.285,
+   "log": "results/extension/analyze-correct.log",
+   "receipt": "results/extension/receipts/analyze-correct.json.gz"
+  },
+  {
+   "step": "analyze endpoints",
+   "cmd": "python3 scripts/eval_analyze.py endpoints eval results/extension/eval-time-1 results/extension/correct.json results/extension/analysis.json",
+   "exit_code": 0,
+   "seconds": 8.28,
+   "log": "results/extension/analyze-endpoints.log",
+   "receipt": "results/extension/receipts/analyze-endpoints.json.gz"
+  }
+ ],
+ "outputs": [
+  "results/extension/instrument-eval.json",
+  "results/extension/controls-eval.json",
+  "results/extension/eval-correct-1",
+  "results/extension/eval-memory-1",
+  "results/extension/eval-time-1",
+  "results/extension/correct.json",
+  "results/extension/analysis.json",
+  "AMENDMENT-1.md",
+  "results/extension/amendment-1"
+ ],
+ "output_sha256": {
+  "results/extension/correct.json": "f9828ad877c4a80f16ed146d03c4e816571ec953a62f5190c92b1f8fe6d8390f",
+  "results/extension/analysis.json": "e6533f459a1853a19376ae3d476464c21b4a39d966ca1c88e0cfedcb21196fbe",
+  "results/extension/instrument-eval.json": "699efd8ef7de81d06bcbad4affbea2c625406626215627004670c9bcfbb4cda6",
+  "results/extension/controls-eval.json": "f6c61381d203c975a5a564150a101f7195ebd72b32604cc896132990f2af32a4"
+ },
+ "receipts": 4845,
+ "seal": "results/freeze.json (prt check-seal passed before and after the runs)",
+ "written_at": "2026-12-01T08:53:39+0530",
+ "written_from": "the run logs, receipts, plans and summaries listed above; this record format was introduced after the run, so it was written later from those files and changes none of them"
+}

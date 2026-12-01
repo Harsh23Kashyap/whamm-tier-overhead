@@ -1,0 +1,42 @@
+{
+ "label": "actual local execution, development slice",
+ "note": "Report output of the two builds of the imix and branches report modules that differ in sha256 (results/dev/whamm-determinism.json), run once each on Winch",
+ "commands": [
+  "environment/.venv/bin/python scripts/wt_memory.py --tier winch --app private/out/whamm/imix/gesummv-report.wasm --lib whamm_core=private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm --stdout private/scratch/determinism-2026-11-30/run/imix-a.txt --out private/scratch/determinism-2026-11-30/run/imix-a.json",
+  "environment/.venv/bin/python scripts/wt_memory.py --tier winch --app private/out/whamm/branches/gesummv-report.wasm --lib whamm_core=private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm --stdout private/scratch/determinism-2026-11-30/run/branches-a.txt --out private/scratch/determinism-2026-11-30/run/branches-a.json",
+  "environment/.venv/bin/python scripts/wt_memory.py --tier winch --app private/scratch/determinism-2026-11-30/imix-report.wasm --lib whamm_core=private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm --stdout private/scratch/determinism-2026-11-30/run/imix-b.txt --out private/scratch/determinism-2026-11-30/run/imix-b.json",
+  "environment/.venv/bin/python scripts/wt_memory.py --tier winch --app private/scratch/determinism-2026-11-30/branches-report.wasm --lib whamm_core=private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm --stdout private/scratch/determinism-2026-11-30/run/branches-b.txt --out private/scratch/determinism-2026-11-30/run/branches-b.json"
+ ],
+ "reports": {
+  "imix": {
+   "stage5_module_report_sha256": "b444158556ca1d223453f5a665080ac42e33584997535afb50f634b51a32c07a",
+   "rebuilt_module_report_sha256": "b444158556ca1d223453f5a665080ac42e33584997535afb50f634b51a32c07a",
+   "identical": true,
+   "lines": 18,
+   "exit_codes": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "program_memory_identical": true
+  },
+  "branches": {
+   "stage5_module_report_sha256": "3a790633a26eb946c4f12815f26bce4e271a466c96788d0e1fa298ab823020b7",
+   "rebuilt_module_report_sha256": "3a790633a26eb946c4f12815f26bce4e271a466c96788d0e1fa298ab823020b7",
+   "identical": true,
+   "lines": 629,
+   "exit_codes": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "program_memory_identical": true
+  }
+ }
+}

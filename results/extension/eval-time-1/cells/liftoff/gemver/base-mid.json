@@ -1,0 +1,37 @@
+{
+ "timer": "v8_time.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--expose-gc",
+  "--no-wasm-lazy-compilation",
+  "--liftoff-only"
+ ],
+ "tier": "liftoff",
+ "app": "private/src-clone/artifact/resources/suites/polybench/gemver.wasm",
+ "app_sha256": "ee9f8204d2b9ee88b1a05aac18031848487bb27ad4f0cfd51130b247fcf119d6",
+ "libs": [],
+ "app_compile_ns": 478125,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  1174250,
+  1220333,
+  1152959,
+  1138792,
+  1193041,
+  1380208,
+  1196792
+ ],
+ "warmup_ns": [
+  1282333,
+  1194291,
+  1129167
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T18:25:07.744Z"
+}

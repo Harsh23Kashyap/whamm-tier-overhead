@@ -1,0 +1,59 @@
+exit=143
+note 2026-12-01T01:56:57+0530: the prt heavy wrapper above was cancelled after 10 minutes waiting for this package's exclusive lock, before the validator started; the validator needs about 1.5 min of CPU, so it runs directly below
+ok   seal: every file in results/freeze.json has its sealed sha256
+ok   inputs: every locked input has its sha256 in environment/inputs.lock.json
+ok   cohort: sorted.txt has the sealed sha256 and 29 distinct programs
+ok   cohort: positions 3, 9, 15, 21, 27 give the dev slice and the other 24 the evaluation cohort of PROTOCOL.md
+ok   builds: 432 Whamm modules logged once each with the artifact's own whamm instr call and exit 0
+ok   builds: 336 control modules logged once each, built from the logged Whamm module and exit 0
+ok   builds: 71 of 72 control build checks pass; the one failure is symm instr-coverage, 10,173 report sites against 10,176 (AMENDMENT-1)
+ok   builds: every module on disk has the sha256 its build log recorded
+ok   correct run: plan.json holds the 24 programs, the 1248 cells in the seeded order of PROTOCOL.md, the logged module hashes, the sealed tool hashes and the network-denied environment
+ok   correct run: progress.jsonl has one exit-0 first attempt per planned cell, in plan order, whose cell file has the logged sha256
+ok   correct run: every cell file names its tier, module, sha256 and libraries as planned, exits 0 with no error and has the planned run counts and engine flags
+ok   correct run: the cells folder holds no file that progress.jsonl does not account for
+ok   correct run: one receipt per attempt, each a sandboxed call with the planned tier, module, output and exit 0
+ok   correct run: every captured stdout has the sha256 and size progress.jsonl recorded
+ok   correct run: summary.json counts match the progress log
+ok   memory run: plan.json holds the 24 programs, the 2016 cells in the seeded order of PROTOCOL.md, the logged module hashes, the sealed tool hashes and the network-denied environment
+ok   memory run: progress.jsonl has one exit-0 first attempt per planned cell, in plan order, whose cell file has the logged sha256
+ok   memory run: every cell file names its tier, module, sha256 and libraries as planned, exits 0 with no error and has the planned run counts and engine flags
+ok   memory run: the cells folder holds no file that progress.jsonl does not account for
+ok   memory run: one receipt per attempt, each a sandboxed call with the planned tier, module, output and exit 0
+ok   memory run: every captured stdout has the sha256 and size progress.jsonl recorded
+ok   memory run: every probe-memory dump decompresses to the size and sha256 its cell recorded
+ok   memory run: summary.json counts match the progress log
+ok   time run: plan.json holds the 24 programs, the 1536 cells in the seeded order of PROTOCOL.md, the logged module hashes, the sealed tool hashes and the network-denied environment
+ok   time run: progress.jsonl has one exit-0 first attempt per planned cell, in plan order, whose cell file has the logged sha256
+ok   time run: every cell file names its tier, module, sha256 and libraries as planned, exits 0 with no error and has the planned run counts and engine flags
+ok   time run: the cells folder holds no file that progress.jsonl does not account for
+ok   time run: one receipt per attempt, each a sandboxed call with the planned tier, module, output and exit 0
+ok   time run: summary.json counts match the progress log
+ok   correctness: every flag in correct.json equals the flag recomputed from report, stdout and memory hashes and the dumps
+ok   correctness: counts and the pass flag of correct.json equal the recomputation
+ok   correctness: run names, cohort and cell seconds of correct.json match the two runs
+ok   correctness: no field of correct.json was left uncompared
+ok   time run: a retry exists exactly for the cells whose first robust spread is above 5%
+ok   M1: the stored M2 predictions are the sealed ones (PROTOCOL.md, Secondary measures)
+ok   analysis: every deterministic value (Tu, RO, k, exclusions, K, n, discordance counts, sign tests, t tests, G, L, M1, ratios, geometric-mean RO, quality, failure flags, settings, hashes) equals the recomputation
+ok   analysis: every bootstrap interval and bootstrap spread is within 0.03 in log terms of the validator's own streams
+ok   analysis: every bootstrap and Holm-adjusted test decision at alpha 0.05 equals the validator's, apart from p-values within Monte Carlo error of the validator's 400,000-resample value
+ok   analysis: the 8 primary labels and reasons, the t-test labels, both engine readings and the M3 readings equal the recomputation
+ok   analysis: no field of analysis.json outside S3 was left uncompared
+  rejected: reorder: the Winch hotness cells of gemm and 2mm swapped, with their progress hashes swapped too (2 failed checks)
+  rejected: label flip in a raw cell: the tier of a Cranelift icount cell changed to winch, progress hash updated (1 failed checks)
+  rejected: score change: the median timed run of a Winch hotness cell scaled by 1.5, progress hash and spread updated (1 failed checks)
+  rejected: membership: symm dropped from the timing run (plan, progress, cells and receipts) (6 failed checks)
+  rejected: membership in the producer output: symm removed from the V8 hotness cell of analysis.json and n lowered (1 failed checks)
+  rejected: cell duplicated: a Liftoff icount cell copied over the imix cell of the same program, progress hash updated (3 failed checks)
+  rejected: report hash altered: one stdout_sha256 of a TurboFan hotness report changed in the correctness progress log (5 failed checks)
+  rejected: report altered consistently: one byte of a captured report flipped and its logged hash updated (4 failed checks)
+  rejected: memory hash altered: the program-memory sha256 of a Liftoff imix cell changed, progress hash updated (4 failed checks)
+  rejected: memory dump altered: one counter of a dense probe-memory dump changed, with the cell and progress hashes updated (3 failed checks)
+  rejected: label flip in the producer output: wasmtime hotness relabelled lower in analysis.json (1 failed checks)
+  rejected: label flip in the producer output: one correctness flag set to false in correct.json (2 failed checks)
+  rejected: score change in the producer output: K of the V8 imix cell raised by 1% (1 failed checks)
+  rejected: retry choice: one retry file and its progress record and receipt removed (2 failed checks)
+  rejected: interval moved: the lower 95% bound of wasmtime imix in analysis.json lowered by 0.05 in log terms (1 failed checks)
+40 of 40 checks passed; 15 of 15 corruptions rejected; passed: True; wrote results/extension-validation.json
+exit=0

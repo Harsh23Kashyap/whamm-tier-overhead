@@ -1,0 +1,889 @@
+{
+ "package": "wasm-monitor-overhead-across-compiler-tiers",
+ "written": "1 Dec 2026, stage 12; revised later on 1 Dec 2026 (texts of C19 and C25, rerun notes of C4, C5 and C8, placement flag)",
+ "labels_used": "each label is one term of the package's evidence vocabulary; fresh reproduced only where a sealed rerun rule compared the value and it matched",
+ "methods_and_limits_only": [
+  "C7",
+  "C25"
+ ],
+ "affected_by_rerun_non_match": [
+  "C6",
+  "C14",
+  "C15",
+  "C16"
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "text": "When the same Whamm-instrumented WebAssembly module moves from an engine's baseline compiler to its optimizing compiler, does each inline monitor's cost shrink faster or slower than the program's own run time?",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md#Question",
+    "results/freeze.json#/files/PROTOCOL.md"
+   ],
+   "display_values": [],
+   "placement": [
+    "site: first screen"
+   ],
+   "rerun": "not applicable"
+  },
+  {
+   "id": "C2",
+   "text": "The study uses 24 PolyBench/C programs from the paper's artifact, each rewritten by Whamm with four inline monitors and timed on one Apple M4 Pro laptop under wasmtime 51.0.0 (Winch, then Cranelift) and V8 13.6 in Node 24.18.0 (Liftoff, then TurboFan). Only each program's execution is timed, not compilation.",
+   "label": "actual local execution",
+   "evidence": [
+    "PROTOCOL.md#Engines and tiers",
+    "PROTOCOL.md#Timing",
+    "results/extension/analysis.json#/programs",
+    "results/extension/eval-time-1/plan.json",
+    "environment/inputs.lock.json"
+   ],
+   "display_values": [
+    "24",
+    "51.0.0",
+    "13.6",
+    "24.18.0"
+   ],
+   "placement": [
+    "site: first screen",
+    "site: methods and limits"
+   ],
+   "rerun": "not applicable"
+  },
+  {
+   "id": "C3",
+   "text": "In V8, moving the same modules from Liftoff to TurboFan cut the cost per unit of program time of the two global-counter monitors to 0.30 (icount) and 0.38 (imix) of its Liftoff value, and raised it for the two per-site monitors to 2.12 (hotness) and 2.24 (instr-coverage) times, over 23 of 24 programs.",
+   "label": "fresh reproduced",
+   "evidence": [
+    "results/extension/analysis.json#/primary/cells/v8~1icount/K",
+    "results/extension/analysis.json#/primary/cells/v8~1imix/K",
+    "results/extension/analysis.json#/primary/cells/v8~1hotness/K",
+    "results/extension/analysis.json#/primary/cells/v8~1instr-coverage/K",
+    "results/extension/analysis.json#/primary/cells/v8~1icount/n",
+    "results/extension/analysis.json#/programs",
+    "results/extension-validation.json#/recomputed/primary_endpoint/v8~1hotness/K",
+    "results/rerun.json#/descriptive/primary/v8~1icount",
+    "results/rerun.json#/descriptive/primary/v8~1imix",
+    "results/rerun.json#/descriptive/primary/v8~1hotness",
+    "results/rerun.json#/descriptive/primary/v8~1instr-coverage",
+    "results/rerun.json#/rules/8"
+   ],
+   "display_values": [
+    "0.30",
+    "0.38",
+    "2.12",
+    "2.24",
+    "23",
+    "24"
+   ],
+   "placement": [
+    "site: first screen",
+    "email"
+   ],
+   "rerun": "matched: the same four labels, log K gaps at most 0.016"
+  },
+  {
+   "id": "C4",
+   "text": "The 95% intervals over programs are 0.27 to 0.33 (icount), 0.32 to 0.43 (imix), 1.94 to 2.31 (hotness) and 2.05 to 2.43 (instr-coverage), and in each of the four cells all 23 programs moved in the estimate's direction beyond run-to-run noise.",
+   "label": "fresh reproduced",
+   "evidence": [
+    "results/extension/analysis.json#/primary/cells/v8~1icount/ci95",
+    "results/extension/analysis.json#/primary/cells/v8~1imix/ci95",
+    "results/extension/analysis.json#/primary/cells/v8~1hotness/ci95",
+    "results/extension/analysis.json#/primary/cells/v8~1instr-coverage/ci95",
+    "results/extension/analysis.json#/primary/cells/v8~1icount/discordant_lower",
+    "results/extension/analysis.json#/primary/cells/v8~1imix/discordant_lower",
+    "results/extension/analysis.json#/primary/cells/v8~1hotness/discordant_higher",
+    "results/extension/analysis.json#/primary/cells/v8~1instr-coverage/discordant_higher",
+    "results/extension-validation.json#/checks",
+    "results/rerun.json#/descriptive/primary"
+   ],
+   "display_values": [
+    "95%",
+    "0.27",
+    "0.33",
+    "0.32",
+    "0.43",
+    "1.94",
+    "2.31",
+    "2.05",
+    "2.43",
+    "23"
+   ],
+   "placement": [
+    "site: first screen",
+    "site: evidence"
+   ],
+   "rerun": "matched: the same labels, with 23 or 24 programs in the estimate's direction in every cell; the clean rerun's 95% intervals are 0.26 to 0.32 (icount), 0.33 to 0.44 (imix), 1.96 to 2.31 (hotness) and 2.07 to 2.45 (instr-coverage), and no sealed rule compares intervals"
+  },
+  {
+   "id": "C5",
+   "text": "In wasmtime, from Winch to Cranelift, the cost share fell to 0.45 (0.35 to 0.56) for icount and rose to 1.53 (1.20 to 1.87) for imix, over 23 programs. hotness, at 0.84 (0.70 to 1.00), is inconclusive: of the 21 programs that moved beyond noise, 13 moved lower and 8 higher (sign test p 0.38), below the floor the protocol set for a directional label.",
+   "label": "fresh reproduced",
+   "evidence": [
+    "results/extension/analysis.json#/primary/cells/wasmtime~1icount/K",
+    "results/extension/analysis.json#/primary/cells/wasmtime~1icount/ci95",
+    "results/extension/analysis.json#/primary/cells/wasmtime~1imix/K",
+    "results/extension/analysis.json#/primary/cells/wasmtime~1imix/ci95",
+    "results/extension/analysis.json#/primary/cells/wasmtime~1hotness/K",
+    "results/extension/analysis.json#/primary/cells/wasmtime~1hotness/ci95",
+    "results/extension/analysis.json#/primary/cells/wasmtime~1hotness/discordant_lower",
+    "results/extension/analysis.json#/primary/cells/wasmtime~1hotness/discordant_higher",
+    "results/extension/analysis.json#/primary/cells/wasmtime~1hotness/sign_test_p",
+    "results/extension/analysis.json#/primary/cells/wasmtime~1hotness/label",
+    "results/rerun.json#/descriptive/primary/wasmtime~1hotness",
+    "results/rerun.json#/descriptive/primary/wasmtime~1icount",
+    "results/rerun.json#/descriptive/primary/wasmtime~1imix"
+   ],
+   "display_values": [
+    "0.45",
+    "0.35",
+    "0.56",
+    "1.53",
+    "1.20",
+    "1.87",
+    "23",
+    "0.84",
+    "0.70",
+    "1.00",
+    "21",
+    "13",
+    "8",
+    "0.38"
+   ],
+   "placement": [
+    "site: extension",
+    "site: evidence"
+   ],
+   "rerun": "matched: labels unchanged, log K gaps 0.037, 0.039 and 0.033; the clean rerun's 95% intervals are 0.37 to 0.57 (icount), 1.25 to 1.94 (imix) and 0.72 to 1.02 (hotness), with 14 programs lower and 9 higher for hotness, and no sealed rule compares intervals"
+  },
+  {
+   "id": "C6",
+   "text": "The wasmtime instr-coverage label is not robust. The first run gave 0.74 (0.59 to 0.90) over 23 programs, labelled lower with 15 programs lower and 5 higher (sign test p 0.041). The clean rerun did not match: 0.76 (0.61 to 0.92) over 24 programs with 15 lower and 7 higher (p 0.13), which is inconclusive under the same floor. No conclusion rests on this label.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/primary/cells/wasmtime~1instr-coverage/K",
+    "results/extension/analysis.json#/primary/cells/wasmtime~1instr-coverage/ci95",
+    "results/extension/analysis.json#/primary/cells/wasmtime~1instr-coverage/discordant_lower",
+    "results/extension/analysis.json#/primary/cells/wasmtime~1instr-coverage/discordant_higher",
+    "results/extension/analysis.json#/primary/cells/wasmtime~1instr-coverage/sign_test_p",
+    "results/extension/analysis.json#/primary/cells/wasmtime~1instr-coverage/label",
+    "results/rerun.json#/differences/8",
+    "results/rerun-1/analysis.json#/primary/cells/wasmtime~1instr-coverage/label",
+    "results/rerun-disposition.json#/affected_claims"
+   ],
+   "display_values": [
+    "0.74",
+    "0.59",
+    "0.90",
+    "23",
+    "15",
+    "5",
+    "0.041",
+    "0.76",
+    "0.61",
+    "0.92",
+    "24",
+    "7",
+    "0.13"
+   ],
+   "placement": [
+    "site: extension",
+    "site: reproduction"
+   ],
+   "rerun": "did not match",
+   "affected_by_rerun_non_match": true
+  },
+  {
+   "id": "C7",
+   "text": "Under the decision rule fixed before the runs, V8's result is the one the state-traffic account predicts, with both per-site monitors higher, and wasmtime's is mixed. The code-quality account, which needs all four monitors lower in an engine, holds in neither engine in this setup.",
+   "label": "fresh reproduced",
+   "evidence": [
+    "results/extension/analysis.json#/primary/engine_reading",
+    "results/rerun.json#/descriptive/engine_reading",
+    "PROTOCOL.md#Numerical target and decision rule"
+   ],
+   "display_values": [],
+   "placement": [
+    "site: methods and limits (difference in setup)"
+   ],
+   "methods_and_limits_only": true,
+   "rerun": "matched: both readings unchanged"
+  },
+  {
+   "id": "C8",
+   "text": "The control is a minimal probe at Whamm's own sites and addresses (load, add 1, store). On both optimizing tiers Whamm's per-site probes cost what the minimal probe costs: the ratio of absolute overheads is 1.00 for hotness on Cranelift and on TurboFan, and 0.98 and 1.00 for instr-coverage, with every 95% interval inside 0.93 to 1.01, over 23 programs.",
+   "label": "fresh reproduced",
+   "evidence": [
+    "results/extension/analysis.json#/m3/G/hotness~1cranelift/G",
+    "results/extension/analysis.json#/m3/G/hotness~1turbofan/G",
+    "results/extension/analysis.json#/m3/G/instr-coverage~1cranelift/G",
+    "results/extension/analysis.json#/m3/G/instr-coverage~1turbofan/G",
+    "results/extension/analysis.json#/m3/G/hotness~1cranelift/ci95",
+    "results/extension/analysis.json#/m3/G/hotness~1turbofan/ci95",
+    "results/extension/analysis.json#/m3/G/instr-coverage~1cranelift/ci95",
+    "results/extension/analysis.json#/m3/G/instr-coverage~1turbofan/ci95",
+    "results/extension/analysis.json#/m3/G/hotness~1cranelift/n",
+    "results/extension-validation.json#/recomputed/m3_G",
+    "results/rerun.json#/descriptive/m3_log_G_gaps"
+   ],
+   "display_values": [
+    "1",
+    "1.00",
+    "0.98",
+    "95%",
+    "0.93",
+    "1.01",
+    "23"
+   ],
+   "placement": [
+    "site: first screen",
+    "email"
+   ],
+   "rerun": "matched: log G gaps at most 0.015 for these four values; the clean rerun's 95% intervals all lie inside 0.98 to 1.02, with 24 programs each, and no sealed rule compares intervals"
+  },
+  {
+   "id": "C9",
+   "text": "On the baseline tiers Whamm's probes cost more than the minimal probe: 1.61 times (hotness) and 2.25 times (instr-coverage) its absolute overhead on Winch and 1.015 and 1.021 times on Liftoff, over 24 programs, each with a Holm-adjusted p below 0.05.",
+   "label": "fresh reproduced",
+   "evidence": [
+    "results/extension/analysis.json#/m3/G/hotness~1winch/G",
+    "results/extension/analysis.json#/m3/G/instr-coverage~1winch/G",
+    "results/extension/analysis.json#/m3/G/hotness~1liftoff/G",
+    "results/extension/analysis.json#/m3/G/instr-coverage~1liftoff/G",
+    "results/extension/analysis.json#/m3/G/hotness~1winch/p_dir_holm",
+    "results/extension/analysis.json#/m3/G/instr-coverage~1winch/p_dir_holm",
+    "results/extension/analysis.json#/m3/G/hotness~1liftoff/p_dir_holm",
+    "results/extension/analysis.json#/m3/G/instr-coverage~1liftoff/p_dir_holm",
+    "results/extension/analysis.json#/m3/G/hotness~1winch/n",
+    "results/rerun.json#/descriptive/m3_log_G_gaps"
+   ],
+   "display_values": [
+    "1.61",
+    "2.25",
+    "1.015",
+    "1.021",
+    "24",
+    "0.05"
+   ],
+   "placement": [
+    "site: extension"
+   ],
+   "rerun": "matched: log G gaps 0.004, 0.028, 0.005 and 0.002"
+  },
+  {
+   "id": "C10",
+   "text": "By the rule fixed before the runs, all four engine and monitor pairs point to Whamm's emitter, which passes each record address through a local, as the next thing to change; on Liftoff the excess over the minimal probe is only 1.5% and 2.1% (G 1.015 and 1.021).",
+   "label": "fresh reproduced",
+   "evidence": [
+    "results/extension/analysis.json#/m3/readings",
+    "results/extension/analysis.json#/m3/G/hotness~1liftoff/G",
+    "results/extension/analysis.json#/m3/G/instr-coverage~1liftoff/G",
+    "results/rerun.json#/descriptive/m3_readings_changed",
+    "PROTOCOL.md#Secondary measures",
+    "IDEAS.md#Candidates"
+   ],
+   "display_values": [
+    "1.5%",
+    "2.1%",
+    "1.015",
+    "1.021"
+   ],
+   "placement": [
+    "site: extension",
+    "site: application"
+   ],
+   "rerun": "matched: readings unchanged"
+  },
+  {
+   "id": "C11",
+   "text": "With Whamm's local round trip removed, the minimal probe's cost share is higher on the optimizing tier in both engines: 1.34 (hotness) and 1.69 (instr-coverage) in wasmtime and 2.14 and 2.29 in V8, over 23 programs. Whamm's own value over the minimal probe's is 0.63 (0.59 to 0.67) and 0.44 (0.41 to 0.47) in wasmtime and 0.99 (0.98 to 1.00) and 0.98 (0.96 to 0.99) in V8.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/m3/tier_scaling/wasmtime~1hotness",
+    "results/extension/analysis.json#/m3/tier_scaling/wasmtime~1instr-coverage",
+    "results/extension/analysis.json#/m3/tier_scaling/v8~1hotness",
+    "results/extension/analysis.json#/m3/tier_scaling/v8~1instr-coverage",
+    "results/rerun-1/analysis.json#/m3/tier_scaling"
+   ],
+   "display_values": [
+    "1.34",
+    "1.69",
+    "2.14",
+    "2.29",
+    "23",
+    "0.63",
+    "0.59",
+    "0.67",
+    "0.44",
+    "0.41",
+    "0.47",
+    "0.99",
+    "0.98",
+    "1.00",
+    "0.96"
+   ],
+   "placement": [
+    "site: extension"
+   ],
+   "rerun": "not compared under a sealed rule; the clean rerun gave 1.39, 1.78, 2.14 and 2.29, and ratios of 0.62, 0.43, 0.99 and 0.98",
+   "notes": "The four minimal-probe values are descriptive and carry no interval."
+  },
+  {
+   "id": "C12",
+   "text": "An authored diagnostic, computed after the results were seen, splits K into its two factors: TurboFan ran the uninstrumented programs 2.24 times as fast as Liftoff (geometric mean, 23 programs) and cut the absolute overhead of icount and imix to 0.13 and 0.17 of its Liftoff value, but left the per-site monitors' absolute overhead almost unchanged, at 0.95 (hotness) and 1.00 (instr-coverage).",
+   "label": "authored diagnostic",
+   "evidence": [
+    "results/diagnostics/absolute-overhead-first-run.json#/engines/v8/program_speedup_all_usable",
+    "results/diagnostics/absolute-overhead-first-run.json#/engines/v8/keys/icount/abs_overhead_ratio/gm",
+    "results/diagnostics/absolute-overhead-first-run.json#/engines/v8/keys/imix/abs_overhead_ratio/gm",
+    "results/diagnostics/absolute-overhead-first-run.json#/engines/v8/keys/hotness/abs_overhead_ratio/gm",
+    "results/diagnostics/absolute-overhead-first-run.json#/engines/v8/keys/instr-coverage/abs_overhead_ratio/gm",
+    "results/diagnostics/absolute-overhead-first-run.json#/check",
+    "results/diagnostics/absolute-overhead-rerun-1.json#/engines/v8",
+    "scripts/diag_absolute_overhead.py"
+   ],
+   "display_values": [
+    "2.24",
+    "23",
+    "0.13",
+    "0.17",
+    "0.95",
+    "1.00"
+   ],
+   "placement": [
+    "site: extension"
+   ],
+   "rerun": "the same diagnostic on the clean rerun's cells gives 2.25, 0.13, 0.17, 0.95 and 1.00"
+  },
+  {
+   "id": "C13",
+   "text": "In wasmtime, Cranelift ran the uninstrumented programs 2.74 times as fast as Winch and cut every primary monitor's absolute overhead in all 23 programs, to between 0.17 (icount) and 0.56 (imix) of its Winch value.",
+   "label": "authored diagnostic",
+   "evidence": [
+    "results/diagnostics/absolute-overhead-first-run.json#/engines/wasmtime/program_speedup_all_usable",
+    "results/diagnostics/absolute-overhead-first-run.json#/engines/wasmtime/keys/icount",
+    "results/diagnostics/absolute-overhead-first-run.json#/engines/wasmtime/keys/imix",
+    "results/diagnostics/absolute-overhead-first-run.json#/engines/wasmtime/keys/hotness/programs_abs_overhead_fell",
+    "results/diagnostics/absolute-overhead-first-run.json#/engines/wasmtime/keys/instr-coverage/programs_abs_overhead_fell",
+    "results/diagnostics/absolute-overhead-rerun-1.json#/engines/wasmtime"
+   ],
+   "display_values": [
+    "2.74",
+    "23",
+    "0.17",
+    "0.56"
+   ],
+   "placement": [
+    "site: extension"
+   ],
+   "rerun": "the same diagnostic on the clean rerun's cells gives 2.82, with every primary monitor's absolute overhead lower in all 24 programs"
+  },
+  {
+   "id": "C14",
+   "text": "Every instrumented and control module ran correctly on all four tiers: 216 of 216 monitor pairs, 72 of 72 minimal-probe pairs and 24 of 24 dense-layout controls passed, with reports identical across tiers and final program memory equal to the uninstrumented run's. The clean rerun matched every correctness flag but did not match on 8 of 3,264 report and stdout hashes, all for symm with instr-coverage.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/correct.json#/counts",
+    "results/extension/correct.json#/passed",
+    "results/extension-validation.json#/recomputed/correctness",
+    "results/rerun.json#/rules/3",
+    "results/rerun.json#/rules/5",
+    "results/rerun.json#/differences/0"
+   ],
+   "display_values": [
+    "216",
+    "72",
+    "24",
+    "8",
+    "3,264"
+   ],
+   "placement": [
+    "site: reproduction",
+    "site: evidence"
+   ],
+   "rerun": "did not match on 8 of 3,264 report hashes; every correctness flag matched",
+   "affected_by_rerun_non_match": true
+  },
+  {
+   "id": "C15",
+   "text": "One Whamm build was not deterministic: for symm with instr-coverage, 1 of 5 builds of the report module dropped 3 of 10,176 probe sites, and the first run used that build, so its printed report counts 3 fewer sites than the timed module executes. The clean rerun's report module had all 10,176 sites, and its reports did not match the first run's on any tier; the timed modules are byte-identical in both runs.",
+   "label": "authored diagnostic",
+   "evidence": [
+    "AMENDMENT-1.md#Cause",
+    "results/extension/controls-eval.json",
+    "results/extension/amendment-1/build-check.json",
+    "results/rerun.json#/descriptive/build_checks/symm_instr_coverage",
+    "results/rerun.json#/differences/4",
+    "results/rerun-1/report-check.json#/all_reproduced",
+    "results/rerun.json#/rules/1",
+    "results/rerun.json#/rules/2"
+   ],
+   "display_values": [
+    "1",
+    "5",
+    "3",
+    "10,176"
+   ],
+   "placement": [
+    "site: reproduction",
+    "site: methods and limits"
+   ],
+   "rerun": "did not match",
+   "affected_by_rerun_non_match": true
+  },
+  {
+   "id": "C16",
+   "text": "A clean rerun on the same laptop, from a fresh copy of the sealed files and a new environment, matched 9 of its 12 sealed rules and did not match 3: the wasmtime instr-coverage label, the symm instr-coverage reports, and the descriptive basic-blocks control ratio on Winch (1.58 against 2.00) and Liftoff (1.56 against 1.78). The non-match is reported as found, and the rerun was not repeated.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/matched",
+    "results/rerun.json#/rules",
+    "results/rerun.json#/differences/9",
+    "results/rerun.json#/differences/10",
+    "results/rerun-disposition.json#/disposition"
+   ],
+   "display_values": [
+    "9",
+    "12",
+    "3",
+    "1.58",
+    "2.00",
+    "1.56",
+    "1.78"
+   ],
+   "placement": [
+    "site: reproduction"
+   ],
+   "rerun": "did not match",
+   "affected_by_rerun_non_match": true
+  },
+  {
+   "id": "C17",
+   "text": "The rerun reproduced every timed module, memory hash and correctness flag exactly, 7 of the 8 labels, all 8 K values within 0.10 in log terms (largest gap 0.039), the 8 tested control ratios within 0.028, and all 52 geometric-mean relative overheads within a factor of 1.10 (largest 1.032).",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/rules/1",
+    "results/rerun.json#/rules/2",
+    "results/rerun.json#/rules/4",
+    "results/rerun.json#/rules/5",
+    "results/rerun.json#/rules/7",
+    "results/rerun.json#/rules/8",
+    "results/rerun.json#/rules/11",
+    "results/rerun.json#/descriptive/primary",
+    "results/rerun.json#/descriptive/m3_log_G_gaps",
+    "results/rerun.json#/descriptive/relative_overhead_factors"
+   ],
+   "display_values": [
+    "7",
+    "8",
+    "0.10",
+    "0.039",
+    "0.028",
+    "52",
+    "1.10",
+    "1.032"
+   ],
+   "placement": [
+    "site: reproduction"
+   ],
+   "rerun": "matched (these rules)"
+  },
+  {
+   "id": "C18",
+   "text": "A static count on one development program, gesummv, found that from Winch to Cranelift the per-site probes lose 10.28 (hotness) and 7.57 (instr-coverage) machine instructions each, and the global counters 0.95 (icount) and 0.80 (imix).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/dev/m2-codesize-gesummv.json#/per_probe/hotness",
+    "results/dev/m2-codesize-gesummv.json#/per_probe/instr-coverage",
+    "results/dev/m2-codesize-gesummv.json#/per_probe/icount",
+    "results/dev/m2-codesize-gesummv.json#/per_probe/imix",
+    "PROTOCOL.md#Secondary measures"
+   ],
+   "display_values": [
+    "10.28",
+    "7.57",
+    "0.95",
+    "0.80"
+   ],
+   "placement": [
+    "site: extension"
+   ],
+   "rerun": "not part of the rerun",
+   "notes": "Development slice, design data measured before the seal; each value is the Winch count minus the Cranelift count per probe."
+  },
+  {
+   "id": "C19",
+   "text": "Over the 23 programs usable in all four cells, the per-site monitors' k divided by the global counters', averaged in log terms, is 0.945 (0.909 to 0.994) in wasmtime and 6.46 (6.01 to 7.04) in V8, both with Holm-adjusted p below 0.05. These are the signs the static instruction counts predicted for the code-quality account, but the wasmtime contrast is small, and the V8 prediction is weak because its counts are whole-module differences.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/m1/wasmtime",
+    "results/extension/analysis.json#/m1/v8",
+    "results/extension/analysis.json#/m1/m2_prediction",
+    "results/extension-validation.json#/recomputed/m1_ratio_per_site_over_global",
+    "results/rerun.json#/descriptive/m1"
+   ],
+   "display_values": [
+    "23",
+    "0.945",
+    "0.909",
+    "0.994",
+    "6.46",
+    "6.01",
+    "7.04",
+    "0.05"
+   ],
+   "placement": [
+    "site: extension"
+   ],
+   "rerun": "not compared under a sealed rule; the clean rerun gave 0.940 and 6.51"
+  },
+  {
+   "id": "C20",
+   "text": "The control rewrites each of Whamm's per-site probes into the minimal form at the same record address, keeps every site and count, and drops only Whamm's round trip of the address through a local; its final probe memory equalled Whamm's byte for byte in 72 of 72 program and monitor pairs.",
+   "label": "fresh reproduced",
+   "evidence": [
+    "PROTOCOL.md#Control",
+    "results/extension/correct.json#/counts/control_pairs_ok",
+    "results/extension/correct.json#/programs/symm/controls/instr-coverage/probe_memory_identical_to_whamm",
+    "results/extension-validation.json#/recomputed/correctness",
+    "results/rerun.json#/rules/4"
+   ],
+   "display_values": [
+    "72"
+   ],
+   "placement": [
+    "site: first screen",
+    "site: methods and limits"
+   ],
+   "rerun": "matched: every memory hash and probe-memory dump identical"
+  },
+  {
+   "id": "C21",
+   "text": "On 5 development programs, the order of 7 monitors by execution-only overhead on Winch matched the order in the authors' released Wizard JIT measurements (Spearman 0.964, with cache-sim the most expensive and basic-blocks and branches the cheapest), within a tolerance written before those runs. The paper's own figures need Wizard and Pin on x86-64 Linux and were not reproduced.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/baseline/baseline-verdict.json#/timing_A/winch/fidelity/spearman",
+    "results/baseline/baseline-verdict.json#/timing_A/winch/checks",
+    "results/baseline/baseline-verdict.json#/verdict_within_tolerance",
+    "results/baseline/fidelity-prestated.json",
+    "BASELINE_FIDELITY.md#Verdict"
+   ],
+   "display_values": [
+    "5",
+    "7",
+    "0.964"
+   ],
+   "placement": [
+    "site: reproduction"
+   ],
+   "rerun": "not part of the rerun"
+  },
+  {
+   "id": "C22",
+   "text": "In the authors' released means for 29 programs, moving from Wizard's interpreter to its JIT roughly doubled Whamm's relative overhead for the global counters (icount 2.26, imix 1.91) and lowered it or left it flat for the per-site records (hotness 0.67, instr-coverage 0.59, basic-blocks 1.05).",
+   "label": "released-output replay",
+   "evidence": [
+    "results/released-replay/replay-2026-11-30.json#/monitors/icount/relative_overhead_whamm_jit-default/geomean",
+    "results/released-replay/replay-2026-11-30.json#/monitors/icount/relative_overhead_whamm_int-default/geomean",
+    "results/released-replay/replay-2026-11-30.json#/monitors/imix",
+    "results/released-replay/replay-2026-11-30.json#/monitors/hotness",
+    "results/released-replay/replay-2026-11-30.json#/monitors/instr-coverage",
+    "results/released-replay/replay-2026-11-30.json#/monitors/basic-blocks",
+    "results/released-replay/replay-2026-11-30.json#/benchmarks"
+   ],
+   "display_values": [
+    "29",
+    "2.26",
+    "1.91",
+    "0.67",
+    "0.59",
+    "1.05"
+   ],
+   "placement": [
+    "site: reproduction"
+   ],
+   "rerun": "not part of the rerun",
+   "notes": "Each value is Whamm's geometric-mean relative overhead on the Wizard JIT over the same on the Wizard interpreter."
+  },
+  {
+   "id": "C23",
+   "text": "Every run, the clean rerun included, used one Apple M4 Pro laptop and the same pinned Node and Python binaries, so these results say nothing yet about another machine or about x86-64, where the paper's measurements were made.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/rerun.json#/environment",
+    "environment/README.md#Another machine",
+    "environment/inputs.lock.json"
+   ],
+   "display_values": [],
+   "placement": [
+    "site: methods and limits"
+   ],
+   "rerun": "not applicable"
+  },
+  {
+   "id": "C24",
+   "text": "jacobi-1d is out of all 8 cells of the first run: its uninstrumented runs took only 52 to 198 microseconds, and too few of its uninstrumented cells met the 5% spread limit on Cranelift (0 of 3) and TurboFan (1 of 3).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/primary/cells/v8~1hotness/excluded",
+    "results/extension/analysis.json#/primary/cells/wasmtime~1hotness/excluded",
+    "results/extension/eval-time-1/cells",
+    "results/extension-validation.json#/recomputed/quality"
+   ],
+   "display_values": [
+    "8",
+    "52",
+    "198",
+    "5%",
+    "0",
+    "3",
+    "1"
+   ],
+   "placement": [
+    "site: methods and limits"
+   ],
+   "rerun": "jacobi-1d was usable in 7 of the 8 cells of the clean rerun, within the sealed tolerance of 2 programs per cell",
+   "notes": "The 52 to 198 microseconds are the medians of all 20 uninstrumented jacobi-1d cell files on the four tiers, retries included."
+  },
+  {
+   "id": "C25",
+   "text": "The paper's numbers for Whamm's rewriting target all come from Wizard's interpreter and single-pass compiler on x86-64 with whole-process timing, and its Section 5.2.4 expects monitor code to approach optimal speed under a more optimizing compiler. On aarch64 with execution-only timing, both optimizing tiers here ran Whamm's per-site code at the minimal probe's cost, but V8's optimizing tier did not lower the per-site monitors' share of run time.",
+   "label": "actual local execution",
+   "evidence": [
+    "GAP.md#Demonstrated",
+    "SOURCES.md#The paper",
+    "results/extension/analysis.json#/m3/G/hotness~1cranelift/G",
+    "results/extension/analysis.json#/m3/G/instr-coverage~1turbofan/G",
+    "results/extension/analysis.json#/primary/cells/v8~1hotness/K",
+    "results/extension/analysis.json#/primary/cells/v8~1instr-coverage/K"
+   ],
+   "display_values": [
+    "5.2.4"
+   ],
+   "placement": [
+    "site: methods and limits (difference in setup)"
+   ],
+   "methods_and_limits_only": true,
+   "rerun": "matched for the values it rests on (G on the optimizing tiers, V8 per-site K)"
+  },
+  {
+   "id": "C26",
+   "text": "For two other monitors, descriptive only, cache-sim's cost share changed by a factor of 0.81 (0.69 to 0.94) in wasmtime and 1.17 (1.07 to 1.27) in V8, and loop-tracer's by 0.98 and 1.12, over 23 programs.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/secondary/s1/wasmtime~1cache-sim",
+    "results/extension/analysis.json#/secondary/s1/v8~1cache-sim",
+    "results/extension/analysis.json#/secondary/s1/wasmtime~1loop-tracer",
+    "results/extension/analysis.json#/secondary/s1/v8~1loop-tracer"
+   ],
+   "display_values": [
+    "0.81",
+    "0.69",
+    "0.94",
+    "1.17",
+    "1.07",
+    "1.27",
+    "0.98",
+    "1.12",
+    "23"
+   ],
+   "placement": [
+    "site: extension"
+   ],
+   "rerun": "not compared under a sealed rule"
+  },
+  {
+   "id": "C27",
+   "text": "K is the geometric mean over programs of k = (RO_opt - 1) / (RO_base - 1), where RO is the instrumented run time over the uninstrumented run time on the same tier. K below 1 means the optimizing tier cut the monitor's cost by more than the program's time; K above 1 means the program sped up more.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md#Primary endpoint",
+    "PROTOCOL.md#Timing"
+   ],
+   "display_values": [
+    "1"
+   ],
+   "placement": [
+    "site: first screen",
+    "site: methods and limits"
+   ],
+   "rerun": "not applicable"
+  },
+  {
+   "id": "C28",
+   "text": "A cell is labelled lower or higher only when a Holm-adjusted bootstrap test rejects K = 1 and at least 10 programs moved beyond run-to-run noise on the estimate's side, with a sign test p below 0.05; a tie needs an equivalence test inside 0.80 to 1.25; anything else is inconclusive.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md#Numerical target and decision rule",
+    "PROTOCOL.md#Discordant-pair floor",
+    "PROTOCOL.md#Equivalence margin for a tie"
+   ],
+   "display_values": [
+    "1",
+    "10",
+    "0.05",
+    "0.80",
+    "1.25"
+   ],
+   "placement": [
+    "site: methods and limits"
+   ],
+   "rerun": "not applicable"
+  },
+  {
+   "id": "C29",
+   "text": "With Whamm's hotness monitor, a program took 5.03 times as long as without it under Liftoff and 9.36 times as long under TurboFan (geometric means over 24 and 23 programs); with icount, it took 44.97 and 14.07 times as long.",
+   "label": "fresh reproduced",
+   "evidence": [
+    "results/extension/analysis.json#/secondary/s1/liftoff~1relative-overhead/hotness",
+    "results/extension/analysis.json#/secondary/s1/turbofan~1relative-overhead/hotness",
+    "results/extension/analysis.json#/secondary/s1/liftoff~1relative-overhead/icount",
+    "results/extension/analysis.json#/secondary/s1/turbofan~1relative-overhead/icount",
+    "results/diagnostics/relative-overhead-n-first-run.json#/tiers/liftoff/hotness/n",
+    "results/diagnostics/relative-overhead-n-first-run.json#/tiers/turbofan/hotness/n",
+    "results/diagnostics/relative-overhead-n-first-run.json#/check",
+    "results/rerun.json#/descriptive/relative_overhead_factors/liftoff~1hotness",
+    "results/rerun.json#/descriptive/relative_overhead_factors/turbofan~1hotness",
+    "results/rerun.json#/descriptive/relative_overhead_factors/liftoff~1icount",
+    "results/rerun.json#/descriptive/relative_overhead_factors/turbofan~1icount"
+   ],
+   "display_values": [
+    "5.03",
+    "9.36",
+    "24",
+    "23",
+    "44.97",
+    "14.07"
+   ],
+   "placement": [
+    "site: first screen"
+   ],
+   "rerun": "matched: factors 1.006, 1.024, 1.003 and 1.004",
+   "notes": "The program counts come from an authored diagnostic that recomputes the stored geometric means exactly."
+  },
+  {
+   "id": "C30",
+   "text": "By thirds of the cohort ranked by run length (7 or 8 programs each, descriptive), V8 keeps every cell's direction in all three thirds, while in wasmtime K grows with program length in all four cells, for example hotness 0.66, 0.85 and 1.02.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/secondary/s6",
+    "results/extension/analysis.json#/secondary/s6_thirds"
+   ],
+   "display_values": [
+    "7",
+    "8",
+    "0.66",
+    "0.85",
+    "1.02"
+   ],
+   "placement": [
+    "site: extension"
+   ],
+   "rerun": "not compared under a sealed rule"
+  },
+  {
+   "id": "C31",
+   "text": "A separately written validator recomputed the analysis from the raw cell files with 0 differences in deterministic values and rejected 15 of 15 planted corruptions; it was written in a separate context by an author who had read the run summary, so it is not independent replication.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/passed",
+    "results/extension-validation.json#/checks",
+    "results/extension-validation.json#/corruption_tests",
+    "results/extension-validation.json#/independence"
+   ],
+   "display_values": [
+    "0",
+    "15"
+   ],
+   "placement": [
+    "site: reproduction",
+    "site: evidence"
+   ],
+   "rerun": "not applicable"
+  },
+  {
+   "id": "C32",
+   "text": "The 24 evaluation programs were fixed by their positions in the artifact's sorted program list before any of them was instrumented, and the protocol and analysis code were sealed by hash before the first evaluation run.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md#Evaluation cohort",
+    "results/freeze.json",
+    "results/exposure-ledger.md"
+   ],
+   "display_values": [
+    "24"
+   ],
+   "placement": [
+    "site: methods and limits"
+   ],
+   "rerun": "not applicable"
+  },
+  {
+   "id": "C33",
+   "text": "The three sealed runs had 1,248, 2,016 and 1,536 cells and 5,768.4 s of cell time with no failed attempt; 41 timing cells needed their one retry and 10 stayed noisy, none of them a primary-monitor cell.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/eval-correct-1/summary.json#/cells",
+    "results/extension/eval-memory-1/summary.json#/cells",
+    "results/extension/eval-time-1/summary.json#/cells",
+    "results/extension/eval-time-1/summary.json#/retries",
+    "results/extension/correct.json#/cell_seconds",
+    "results/extension/analysis.json#/failure_conditions/cell_seconds",
+    "results/extension/analysis.json#/quality"
+   ],
+   "display_values": [
+    "1,248",
+    "2,016",
+    "1,536",
+    "5,768.4",
+    "41",
+    "10"
+   ],
+   "placement": [
+    "site: methods and limits"
+   ],
+   "rerun": "not compared: run times and retry counts are excluded fields"
+  },
+  {
+   "id": "C34",
+   "text": "The minimal probe with Whamm's 32-byte records costs 1.16 and 1.08 times the absolute overhead of the same probe with dense 4-byte counters on Winch and Liftoff, and 1.41 and 1.32 times on Cranelift and TurboFan, over 23 or 24 programs (descriptive).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/secondary/s2",
+    "results/extension-validation.json#/recomputed/s2_L",
+    "results/rerun-1/analysis.json#/secondary/s2"
+   ],
+   "display_values": [
+    "1.16",
+    "1.08",
+    "1.41",
+    "1.32",
+    "23",
+    "24"
+   ],
+   "placement": [
+    "site: extension"
+   ],
+   "rerun": "not compared under a sealed rule; the clean rerun gave 1.17, 1.09, 1.41 and 1.32"
+  },
+  {
+   "id": "C35",
+   "text": "The four sensitivity analyses fixed in the protocol (a t test, the mean of runs instead of the median, dropping programs whose uninstrumented times differ by more than a factor of 1.10, and leaving one program out) keep all 8 estimates on the same side of 1.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/sensitivity",
+    "PROTOCOL.md#Sensitivity analyses"
+   ],
+   "display_values": [
+    "1.10",
+    "8",
+    "1"
+   ],
+   "placement": [
+    "site: methods and limits"
+   ],
+   "rerun": "not compared under a sealed rule"
+  }
+ ]
+}

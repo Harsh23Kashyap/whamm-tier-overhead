@@ -1,0 +1,37 @@
+{
+ "timer": "v8_time.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--expose-gc",
+  "--no-wasm-lazy-compilation",
+  "--no-liftoff"
+ ],
+ "tier": "turbofan",
+ "app": "private/src-clone/artifact/resources/suites/polybench/atax.wasm",
+ "app_sha256": "d06dfdb064e42b8cbcf9a842b869982420262be4ff9beab2f38addcdce03a09f",
+ "libs": [],
+ "app_compile_ns": 29788584,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  486542,
+  467667,
+  450125,
+  446291,
+  430167,
+  444875,
+  446333
+ ],
+ "warmup_ns": [
+  569000,
+  440833,
+  459083
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T18:24:56.773Z"
+}

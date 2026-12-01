@@ -1,0 +1,29 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/out/control/instr-coverage-min/trmm-report.wasm",
+ "app_sha256": "9027010a5a246457e86de3fc6f2db1e69f79177505620857f55317a60894a85b",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 8924083
+  }
+ ],
+ "app_compile_ns": 2223041,
+ "warmup": 0,
+ "runs": 1,
+ "run_ns": [
+  224273625
+ ],
+ "warmup_ns": [],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T22:09:05+0530"
+}

@@ -1,0 +1,33 @@
+{
+ "tool": "wt_memory.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "app": "private/out/control/basic-blocks-x/fdtd-2d-noreport.wasm",
+ "app_sha256": "f75569d9c302ff061884861294e5ee53af8b4431382c549bf8ae6c4fef1b822c",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25"
+  }
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "memories": {
+  "memory": {
+   "bytes": 8388608,
+   "sha256": "db0221636ee5b4a304e415a9ce41144a5b45d0d8d8db11ef57042ad4dfc6430f"
+  },
+  "mem1": {
+   "bytes": 65536,
+   "sha256": "9cc90190aba52ffc0dd8f9b9c8cc8525d455d9a29ae8415788e52021d4209a4f"
+  },
+  "mem2": {
+   "bytes": 65536,
+   "sha256": "5edbb8239b15152ab534f68a0d1a46be7e3b2317d632cda911a14fb278c21dcd"
+  }
+ },
+ "finished_at": "2026-11-30T23:42:51+0530"
+}

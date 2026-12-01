@@ -1,0 +1,39 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/out/whamm/branches/jacobi-2d-noreport.wasm",
+ "app_sha256": "c61239714334f2926f5e39922dd45f842b82451360f829facd5eb1eac52f3c62",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 8292208
+  }
+ ],
+ "app_compile_ns": 1375000,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  64085708,
+  64328875,
+  64187416,
+  64215750,
+  65118541,
+  64153459,
+  64241667
+ ],
+ "warmup_ns": [
+  63889459,
+  64256083,
+  64056667
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-12-01T00:15:00+0530"
+}

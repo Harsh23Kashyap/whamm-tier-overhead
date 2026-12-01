@@ -1,0 +1,37 @@
+{
+ "timer": "v8_time.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--expose-gc",
+  "--no-wasm-lazy-compilation",
+  "--liftoff-only"
+ ],
+ "tier": "liftoff",
+ "app": "private/src-clone/artifact/resources/suites/polybench/lu.wasm",
+ "app_sha256": "4d165a380d466a9e8142f8d93357be4d543ecdda2067578b54116645b491edfe",
+ "libs": [],
+ "app_compile_ns": 1068125,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  126169666,
+  127024000,
+  127436833,
+  126188375,
+  127049792,
+  130019250,
+  126425416
+ ],
+ "warmup_ns": [
+  126940958,
+  126318250,
+  128792542
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T16:50:55.099Z"
+}

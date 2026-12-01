@@ -1,0 +1,32 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/src-clone/artifact/resources/suites/polybench/bicg.wasm",
+ "app_sha256": "8aaf7b172a23c7542defe56df27033d6789a486122e35b9cd3655babe58472d0",
+ "libs": [],
+ "app_compile_ns": 12661208,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  356458,
+  377834,
+  371375,
+  365000,
+  365541,
+  372041,
+  347542
+ ],
+ "warmup_ns": [
+  472833,
+  425750,
+  376375
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T23:54:08+0530"
+}

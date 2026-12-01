@@ -1,0 +1,27 @@
+{
+ "timer": "v8_time.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--expose-gc",
+  "--no-wasm-lazy-compilation",
+  "--no-liftoff"
+ ],
+ "tier": "turbofan",
+ "app": "private/src-clone/artifact/resources/suites/polybench/gesummv.wasm",
+ "app_sha256": "66cb52e156facce0e8ea955c168721d1037cde6dc32da5e046d5554a655f1366",
+ "libs": [],
+ "app_compile_ns": 24260500,
+ "warmup": 0,
+ "runs": 1,
+ "run_ns": [
+  293500
+ ],
+ "warmup_ns": [],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T16:38:43.424Z"
+}

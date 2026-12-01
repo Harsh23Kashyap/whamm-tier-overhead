@@ -1,0 +1,25 @@
+{
+ "tool": "wt_memory.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "app": "private/out/control/basic-blocks-min/seidel-2d-noreport.wasm",
+ "app_sha256": "0bbc80daa3260bcd506901f122f8d49ca13387e2770b208445a170d57714a3b1",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25"
+  }
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "memories": {
+  "memory": {
+   "bytes": 8388608,
+   "sha256": "ffd6a71911b815bb397b0cfb856828cf992b6c90f4fc35a2b685269ec8e32b4b"
+  }
+ },
+ "finished_at": "2026-11-30T23:44:09+0530"
+}

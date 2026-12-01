@@ -1,0 +1,39 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/out/whamm/imix/cholesky-noreport.wasm",
+ "app_sha256": "a9f40610add364b189270bf208bb57b9306652b81ef26b9b382e2d1b3b726606",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 24085333
+  }
+ ],
+ "app_compile_ns": 16361125,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  399832625,
+  403457917,
+  411728167,
+  403878208,
+  402404750,
+  400205000,
+  399175875
+ ],
+ "warmup_ns": [
+  400584208,
+  400012875,
+  400260791
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-12-01T00:33:31+0530"
+}

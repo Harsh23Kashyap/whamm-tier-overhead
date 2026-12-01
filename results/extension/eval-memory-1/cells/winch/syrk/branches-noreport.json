@@ -1,0 +1,25 @@
+{
+ "tool": "wt_memory.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "app": "private/out/whamm/branches/syrk-noreport.wasm",
+ "app_sha256": "7889307811cc18783dc3cf34d7dc90ba1b3c3e2d5177f1716e1de9f3c1e3d127",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25"
+  }
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "memories": {
+  "memory": {
+   "bytes": 8388608,
+   "sha256": "b37734492bd8388edbf5c0273f093a8a6bd61807e0af354f4c5f53032427a68f"
+  }
+ },
+ "finished_at": "2026-11-30T23:38:26+0530"
+}

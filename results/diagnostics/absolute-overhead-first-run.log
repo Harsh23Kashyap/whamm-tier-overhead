@@ -1,0 +1,15 @@
+wasmtime: program speedup gm 2.745 over 23 programs
+  icount               n=23 K=0.453 speedup=2.745 abs_ratio=0.165 fell=23 rose=0
+  imix                 n=23 K=1.531 speedup=2.745 abs_ratio=0.558 fell=23 rose=0
+  hotness              n=23 K=0.838 speedup=2.745 abs_ratio=0.305 fell=23 rose=0
+  instr-coverage       n=23 K=0.740 speedup=2.745 abs_ratio=0.270 fell=23 rose=0
+  hotness-min          n=23 K=1.336 speedup=2.745 abs_ratio=0.487 fell=23 rose=0
+  instr-coverage-min   n=23 K=1.689 speedup=2.745 abs_ratio=0.615 fell=22 rose=1
+v8: program speedup gm 2.238 over 23 programs
+  icount               n=23 K=0.298 speedup=2.238 abs_ratio=0.133 fell=23 rose=0
+  imix                 n=23 K=0.382 speedup=2.238 abs_ratio=0.171 fell=23 rose=0
+  hotness              n=23 K=2.119 speedup=2.238 abs_ratio=0.947 fell=18 rose=5
+  instr-coverage       n=23 K=2.238 speedup=2.238 abs_ratio=1.000 fell=13 rose=10
+  hotness-min          n=23 K=2.144 speedup=2.238 abs_ratio=0.958 fell=16 rose=7
+  instr-coverage-min   n=23 K=2.294 speedup=2.238 abs_ratio=1.025 fell=9 rose=14
+check {'largest_log_gap_to_sealed_values_and_identity': 5.551115123125783e-16, 'ok': True}

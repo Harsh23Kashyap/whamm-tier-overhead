@@ -1,0 +1,813 @@
+{
+ "label": "clean rerun",
+ "environment": "fresh copy of the 25 sealed files and results/freeze.json in private/rerun-1/projects/<slug>/; new virtual environment from environment/uv.lock made with uv sync --frozen --no-build --no-cache (the wasmtime 51.0.0 wheel downloaded again, no uv cache, empty HOME); the Whamm binary, the 42 artifact inputs and wasm-tools copied and checked against environment/inputs.lock.json, not rebuilt; Node 24.18.0 and Python 3.14.6 at their locked Homebrew paths, checked by sha256; PYTHONDONTWRITEBYTECODE=1 and no __pycache__ in the copy; wasmtime's compilation cache is off by default and no Node compile cache was set; the same laptop as the first run",
+ "commands": [
+  "python3 scripts/clean_rerun.py prepare rerun-1",
+  "cd ../../toolkit && python3 -m prt heavy -- python3 <package>/scripts/clean_rerun.py run rerun-1",
+  "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/bin/python3.14 scripts/receipt.py results/extension/receipts/instrument-eval.json.gz --cwd . -- /usr/bin/sandbox-exec -p (version 1)(allow default)(deny network*) /opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/bin/python3.14 scripts/instrument.py results/extension/instrument-eval.json --cohort eval --monitors icount,imix,hotness,instr-coverage,basic-blocks,branches,cache-sim,call-graph,loop-tracer",
+  "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/bin/python3.14 scripts/receipt.py results/extension/receipts/controls-eval.json.gz --cwd . -- /usr/bin/sandbox-exec -p (version 1)(allow default)(deny network*) /opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/bin/python3.14 scripts/minprobe.py batch --cohort eval --log results/extension/controls-eval.json",
+  "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/bin/python3.14 scripts/eval_run.py eval-correct results/extension/eval-correct-1",
+  "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/bin/python3.14 scripts/eval_run.py eval-memory results/extension/eval-memory-1",
+  "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/bin/python3.14 scripts/eval_run.py eval-time results/extension/eval-time-1",
+  "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/bin/python3.14 scripts/receipt.py results/extension/receipts/analyze-correct.json.gz --cwd . -- /opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/bin/python3.14 scripts/eval_analyze.py correct eval results/extension/eval-correct-1 results/extension/eval-memory-1 results/extension/correct.json",
+  "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/bin/python3.14 scripts/receipt.py results/extension/receipts/analyze-endpoints.json.gz --cwd . -- /opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/bin/python3.14 scripts/eval_analyze.py endpoints eval results/extension/eval-time-1 results/extension/correct.json results/extension/analysis.json",
+  "python3 validate/validate_extension.py --root private/rerun-1/projects/<slug> --out ../../rerun-validation.json --no-corruption",
+  "python3 scripts/rerun_report_check.py rerun-1 results/rerun-1/report-check.json",
+  "python3 validate/compare_rerun.py"
+ ],
+ "step_exit_codes": {
+  "instrument-eval": 0,
+  "controls-eval": 0,
+  "eval-correct-1": 0,
+  "eval-memory-1": 0,
+  "eval-time-1": 0,
+  "analyze-correct": 0,
+  "analyze-endpoints": 0
+ },
+ "unit_tests_in_copy_returncode": 0,
+ "seal_and_inputs_in_copy": {
+  "before": [],
+  "after": []
+ },
+ "venv": {
+  "uv": "uv 0.11.31 (Homebrew 2026-07-22 aarch64-apple-darwin)",
+  "returncode": 0,
+  "dylib_matches_lock": true,
+  "wasmtime_and_python": "51.0.0 3.14.6",
+  "home_left_empty": true
+ },
+ "compared": [
+  "modules on disk match their build logs in both runs",
+  "sha256 of every no-report Whamm module",
+  "sha256 of every control module built from a no-report module",
+  "every report and stdout hash (correctness and memory runs)",
+  "every memory hash and every probe-memory dump (decompressed bytes)",
+  "every correctness flag, the counts and the pass flag of correct.json",
+  "the list of pairs excluded for correctness",
+  "label of each of the 8 primary cells",
+  "|log K_rerun - log K_first| at most 0.1 where both runs have 15 or more usable programs",
+  "usable programs per primary cell within 2",
+  "|log G_rerun - log G_first| at most 0.1 for every M3 value (all 12, basic-blocks included)",
+  "geometric-mean RO of every monitor and control on every tier within a factor of 1.1"
+ ],
+ "rules": [
+  {
+   "rule": "modules on disk match their build logs in both runs",
+   "kind": "exact",
+   "compared": 1536,
+   "differing": 0,
+   "matched": true
+  },
+  {
+   "rule": "sha256 of every no-report Whamm module",
+   "kind": "exact",
+   "compared": 216,
+   "differing": 0,
+   "matched": true
+  },
+  {
+   "rule": "sha256 of every control module built from a no-report module",
+   "kind": "exact",
+   "compared": 264,
+   "differing": 0,
+   "matched": true
+  },
+  {
+   "rule": "every report and stdout hash (correctness and memory runs)",
+   "kind": "exact",
+   "compared": 3264,
+   "differing": 8,
+   "matched": false
+  },
+  {
+   "rule": "every memory hash and every probe-memory dump (decompressed bytes)",
+   "kind": "exact",
+   "compared": "2016 cells, 1344 dumps",
+   "differing": 0,
+   "matched": true
+  },
+  {
+   "rule": "every correctness flag, the counts and the pass flag of correct.json",
+   "kind": "exact",
+   "compared": 24,
+   "differing": 0,
+   "matched": true
+  },
+  {
+   "rule": "the list of pairs excluded for correctness",
+   "kind": "exact",
+   "compared": "8 primary cells and 288 checked pairs",
+   "differing": 0,
+   "matched": true
+  },
+  {
+   "rule": "label of each of the 8 primary cells",
+   "kind": "tolerance",
+   "compared": 8,
+   "differing": 1,
+   "matched": false
+  },
+  {
+   "rule": "|log K_rerun - log K_first| at most 0.1 where both runs have 15 or more usable programs",
+   "kind": "tolerance",
+   "compared": 8,
+   "differing": 0,
+   "matched": true
+  },
+  {
+   "rule": "usable programs per primary cell within 2",
+   "kind": "tolerance",
+   "compared": 8,
+   "differing": 0,
+   "matched": true
+  },
+  {
+   "rule": "|log G_rerun - log G_first| at most 0.1 for every M3 value (all 12, basic-blocks included)",
+   "kind": "tolerance",
+   "compared": 12,
+   "differing": 2,
+   "matched": false
+  },
+  {
+   "rule": "geometric-mean RO of every monitor and control on every tier within a factor of 1.1",
+   "kind": "tolerance",
+   "compared": 52,
+   "differing": 0,
+   "matched": true
+  }
+ ],
+ "excluded_fields": [
+  "run times",
+  "cell seconds",
+  "timestamps",
+  "receipts",
+  "retry counts",
+  "p-values",
+  "sha256 of report modules and of the minimal-probe report modules built from them (their report output is compared instead)"
+ ],
+ "tolerances": {
+  "log_K": 0.1,
+  "usable_programs": 2,
+  "log_G": 0.1,
+  "relative_overhead_factor": 1.1,
+  "labels": "identical",
+  "reading": "the strict reading of PROTOCOL.md: every M3 value means all 12 G values, basic-blocks included, and the RO rule covers the 4 control modules as well as the 9 monitors"
+ },
+ "matched": false,
+ "differences": [
+  {
+   "rule": "every report and stdout hash (correctness and memory runs)",
+   "item": "correct symm/instr-coverage-min-report/cranelift",
+   "first": "22a8c2cacb6fb5bec83037772dbba9ce2b3ad4a6a5ee5076ab4bca5c5c059da3",
+   "rerun": "a43e59de1ae200715c9f1ca420b34ec40253cb550854bea927fe85c7cba1f209",
+   "first_bytes": 981973,
+   "rerun_bytes": 982250,
+   "cause": "AMENDMENT-1: the first run's symm instr-coverage report module had 10173 probe sites against 10176 in its no-report module; the rerun's report module has 10176 (no-report 10176). The minimal-probe report module is built from the report module, so its report differs the same way.",
+   "check": "the first run's instr-coverage-min-report module for symm, run again in the rerun environment, printed the first run's report on all 4 tiers (results/rerun-1/report-check.json, authored diagnostic)"
+  },
+  {
+   "rule": "every report and stdout hash (correctness and memory runs)",
+   "item": "correct symm/instr-coverage-min-report/liftoff",
+   "first": "22a8c2cacb6fb5bec83037772dbba9ce2b3ad4a6a5ee5076ab4bca5c5c059da3",
+   "rerun": "a43e59de1ae200715c9f1ca420b34ec40253cb550854bea927fe85c7cba1f209",
+   "first_bytes": 981973,
+   "rerun_bytes": 982250,
+   "cause": "AMENDMENT-1: the first run's symm instr-coverage report module had 10173 probe sites against 10176 in its no-report module; the rerun's report module has 10176 (no-report 10176). The minimal-probe report module is built from the report module, so its report differs the same way.",
+   "check": "the first run's instr-coverage-min-report module for symm, run again in the rerun environment, printed the first run's report on all 4 tiers (results/rerun-1/report-check.json, authored diagnostic)"
+  },
+  {
+   "rule": "every report and stdout hash (correctness and memory runs)",
+   "item": "correct symm/instr-coverage-min-report/turbofan",
+   "first": "22a8c2cacb6fb5bec83037772dbba9ce2b3ad4a6a5ee5076ab4bca5c5c059da3",
+   "rerun": "a43e59de1ae200715c9f1ca420b34ec40253cb550854bea927fe85c7cba1f209",
+   "first_bytes": 981973,
+   "rerun_bytes": 982250,
+   "cause": "AMENDMENT-1: the first run's symm instr-coverage report module had 10173 probe sites against 10176 in its no-report module; the rerun's report module has 10176 (no-report 10176). The minimal-probe report module is built from the report module, so its report differs the same way.",
+   "check": "the first run's instr-coverage-min-report module for symm, run again in the rerun environment, printed the first run's report on all 4 tiers (results/rerun-1/report-check.json, authored diagnostic)"
+  },
+  {
+   "rule": "every report and stdout hash (correctness and memory runs)",
+   "item": "correct symm/instr-coverage-min-report/winch",
+   "first": "22a8c2cacb6fb5bec83037772dbba9ce2b3ad4a6a5ee5076ab4bca5c5c059da3",
+   "rerun": "a43e59de1ae200715c9f1ca420b34ec40253cb550854bea927fe85c7cba1f209",
+   "first_bytes": 981973,
+   "rerun_bytes": 982250,
+   "cause": "AMENDMENT-1: the first run's symm instr-coverage report module had 10173 probe sites against 10176 in its no-report module; the rerun's report module has 10176 (no-report 10176). The minimal-probe report module is built from the report module, so its report differs the same way.",
+   "check": "the first run's instr-coverage-min-report module for symm, run again in the rerun environment, printed the first run's report on all 4 tiers (results/rerun-1/report-check.json, authored diagnostic)"
+  },
+  {
+   "rule": "every report and stdout hash (correctness and memory runs)",
+   "item": "correct symm/instr-coverage-report/cranelift",
+   "first": "22a8c2cacb6fb5bec83037772dbba9ce2b3ad4a6a5ee5076ab4bca5c5c059da3",
+   "rerun": "a43e59de1ae200715c9f1ca420b34ec40253cb550854bea927fe85c7cba1f209",
+   "first_bytes": 981973,
+   "rerun_bytes": 982250,
+   "cause": "AMENDMENT-1: the first run's symm instr-coverage report module had 10173 probe sites against 10176 in its no-report module; the rerun's report module has 10176 (no-report 10176). The minimal-probe report module is built from the report module, so its report differs the same way.",
+   "check": "the first run's instr-coverage-report module for symm, run again in the rerun environment, printed the first run's report on all 4 tiers (results/rerun-1/report-check.json, authored diagnostic)"
+  },
+  {
+   "rule": "every report and stdout hash (correctness and memory runs)",
+   "item": "correct symm/instr-coverage-report/liftoff",
+   "first": "22a8c2cacb6fb5bec83037772dbba9ce2b3ad4a6a5ee5076ab4bca5c5c059da3",
+   "rerun": "a43e59de1ae200715c9f1ca420b34ec40253cb550854bea927fe85c7cba1f209",
+   "first_bytes": 981973,
+   "rerun_bytes": 982250,
+   "cause": "AMENDMENT-1: the first run's symm instr-coverage report module had 10173 probe sites against 10176 in its no-report module; the rerun's report module has 10176 (no-report 10176). The minimal-probe report module is built from the report module, so its report differs the same way.",
+   "check": "the first run's instr-coverage-report module for symm, run again in the rerun environment, printed the first run's report on all 4 tiers (results/rerun-1/report-check.json, authored diagnostic)"
+  },
+  {
+   "rule": "every report and stdout hash (correctness and memory runs)",
+   "item": "correct symm/instr-coverage-report/turbofan",
+   "first": "22a8c2cacb6fb5bec83037772dbba9ce2b3ad4a6a5ee5076ab4bca5c5c059da3",
+   "rerun": "a43e59de1ae200715c9f1ca420b34ec40253cb550854bea927fe85c7cba1f209",
+   "first_bytes": 981973,
+   "rerun_bytes": 982250,
+   "cause": "AMENDMENT-1: the first run's symm instr-coverage report module had 10173 probe sites against 10176 in its no-report module; the rerun's report module has 10176 (no-report 10176). The minimal-probe report module is built from the report module, so its report differs the same way.",
+   "check": "the first run's instr-coverage-report module for symm, run again in the rerun environment, printed the first run's report on all 4 tiers (results/rerun-1/report-check.json, authored diagnostic)"
+  },
+  {
+   "rule": "every report and stdout hash (correctness and memory runs)",
+   "item": "correct symm/instr-coverage-report/winch",
+   "first": "22a8c2cacb6fb5bec83037772dbba9ce2b3ad4a6a5ee5076ab4bca5c5c059da3",
+   "rerun": "a43e59de1ae200715c9f1ca420b34ec40253cb550854bea927fe85c7cba1f209",
+   "first_bytes": 981973,
+   "rerun_bytes": 982250,
+   "cause": "AMENDMENT-1: the first run's symm instr-coverage report module had 10173 probe sites against 10176 in its no-report module; the rerun's report module has 10176 (no-report 10176). The minimal-probe report module is built from the report module, so its report differs the same way.",
+   "check": "the first run's instr-coverage-report module for symm, run again in the rerun environment, printed the first run's report on all 4 tiers (results/rerun-1/report-check.json, authored diagnostic)"
+  },
+  {
+   "rule": "label of each of the 8 primary cells",
+   "item": "wasmtime/instr-coverage",
+   "first": "lower",
+   "rerun": "inconclusive",
+   "first_detail": {
+    "K": 0.739914569353256,
+    "ci95": [
+     0.5855679236916072,
+     0.8973508761300075
+    ],
+    "n": 23,
+    "discordant_lower": 15,
+    "discordant_higher": 5,
+    "sign_test_p": 0.04138946533203125,
+    "p_dir_holm": 0.0035996400359964006,
+    "reason": "direction test rejects K = 1"
+   },
+   "rerun_detail": {
+    "K": 0.7636394638844994,
+    "ci95": [
+     0.6103652041341255,
+     0.9237627370511676
+    ],
+    "n": 24,
+    "discordant_lower": 15,
+    "discordant_higher": 7,
+    "sign_test_p": 0.13380050659179688,
+    "p_dir_holm": 0.006399360063993601,
+    "reason": "discordant-pair floor not met"
+   }
+  },
+  {
+   "rule": "|log G_rerun - log G_first| at most 0.1 for every M3 value (all 12, basic-blocks included)",
+   "item": "basic-blocks/liftoff",
+   "first": 1.5591284563806171,
+   "rerun": 1.7762445595750294,
+   "log_gap": 0.13037435421996435
+  },
+  {
+   "rule": "|log G_rerun - log G_first| at most 0.1 for every M3 value (all 12, basic-blocks included)",
+   "item": "basic-blocks/winch",
+   "first": 1.5836110947812752,
+   "rerun": 2.0002647921874828,
+   "log_gap": 0.23357182561448847
+  }
+ ],
+ "descriptive": {
+  "report_modules_allowed_to_differ": {
+   "whamm_report_modules": 216,
+   "whamm_report_modules_with_other_sha256": [
+    "private/out/whamm/branches/2mm-report.wasm",
+    "private/out/whamm/branches/cholesky-report.wasm",
+    "private/out/whamm/branches/correlation-report.wasm",
+    "private/out/whamm/branches/doitgen-report.wasm",
+    "private/out/whamm/branches/durbin-report.wasm",
+    "private/out/whamm/branches/fdtd-2d-report.wasm",
+    "private/out/whamm/branches/floyd-warshall-report.wasm",
+    "private/out/whamm/branches/jacobi-1d-report.wasm",
+    "private/out/whamm/branches/jacobi-2d-report.wasm",
+    "private/out/whamm/branches/ludcmp-report.wasm",
+    "private/out/whamm/branches/mvt-report.wasm",
+    "private/out/whamm/branches/nussinov-report.wasm",
+    "private/out/whamm/branches/seidel-2d-report.wasm",
+    "private/out/whamm/branches/syrk-report.wasm",
+    "private/out/whamm/cache-sim/3mm-report.wasm",
+    "private/out/whamm/cache-sim/bicg-report.wasm",
+    "private/out/whamm/cache-sim/correlation-report.wasm",
+    "private/out/whamm/cache-sim/durbin-report.wasm",
+    "private/out/whamm/cache-sim/fdtd-2d-report.wasm",
+    "private/out/whamm/cache-sim/gemm-report.wasm",
+    "private/out/whamm/cache-sim/gemver-report.wasm",
+    "private/out/whamm/cache-sim/gramschmidt-report.wasm",
+    "private/out/whamm/cache-sim/heat-3d-report.wasm",
+    "private/out/whamm/cache-sim/jacobi-2d-report.wasm",
+    "private/out/whamm/cache-sim/ludcmp-report.wasm",
+    "private/out/whamm/cache-sim/seidel-2d-report.wasm",
+    "private/out/whamm/imix/2mm-report.wasm",
+    "private/out/whamm/imix/3mm-report.wasm",
+    "private/out/whamm/imix/atax-report.wasm",
+    "private/out/whamm/imix/bicg-report.wasm",
+    "private/out/whamm/imix/cholesky-report.wasm",
+    "private/out/whamm/imix/correlation-report.wasm",
+    "private/out/whamm/imix/covariance-report.wasm",
+    "private/out/whamm/imix/doitgen-report.wasm",
+    "private/out/whamm/imix/durbin-report.wasm",
+    "private/out/whamm/imix/fdtd-2d-report.wasm",
+    "private/out/whamm/imix/floyd-warshall-report.wasm",
+    "private/out/whamm/imix/gemm-report.wasm",
+    "private/out/whamm/imix/gemver-report.wasm",
+    "private/out/whamm/imix/gramschmidt-report.wasm",
+    "private/out/whamm/imix/heat-3d-report.wasm",
+    "private/out/whamm/imix/jacobi-1d-report.wasm",
+    "private/out/whamm/imix/jacobi-2d-report.wasm",
+    "private/out/whamm/imix/ludcmp-report.wasm",
+    "private/out/whamm/imix/mvt-report.wasm",
+    "private/out/whamm/imix/nussinov-report.wasm",
+    "private/out/whamm/imix/seidel-2d-report.wasm",
+    "private/out/whamm/imix/symm-report.wasm",
+    "private/out/whamm/imix/syrk-report.wasm",
+    "private/out/whamm/imix/trisolv-report.wasm",
+    "private/out/whamm/instr-coverage/symm-report.wasm"
+   ],
+   "control_report_modules": 72,
+   "control_report_modules_with_other_sha256": [
+    "private/out/control/instr-coverage-min/symm-report.wasm"
+   ]
+  },
+  "probe_memory_dump_files_with_other_gzip_bytes": 0,
+  "build_checks": {
+   "first_passed": false,
+   "rerun_passed": true,
+   "first_failing": [
+    [
+     "symm",
+     "instr-coverage"
+    ]
+   ],
+   "rerun_failing": [],
+   "symm_instr_coverage": {
+    "first": {
+     "sites_report": [
+      0,
+      10173
+     ],
+     "sites_noreport": [
+      0,
+      10176
+     ]
+    },
+    "rerun": {
+     "sites_report": [
+      0,
+      10176
+     ],
+     "sites_noreport": [
+      0,
+      10176
+     ]
+    }
+   }
+  },
+  "primary": {
+   "v8/hotness": {
+    "first": {
+     "K": 2.1187483198286046,
+     "ci95": [
+      1.9382010569105037,
+      2.3110175983508783
+     ],
+     "n": 23,
+     "label": "higher",
+     "discordant": [
+      0,
+      23
+     ]
+    },
+    "rerun": {
+     "K": 2.1307228421820117,
+     "ci95": [
+      1.964394475275007,
+      2.3139756810334697
+     ],
+     "n": 24,
+     "label": "higher",
+     "discordant": [
+      0,
+      24
+     ]
+    },
+    "log_K_gap": 0.0056
+   },
+   "v8/icount": {
+    "first": {
+     "K": 0.2980902606368278,
+     "ci95": [
+      0.26614599671284134,
+      0.3294626493250197
+     ],
+     "n": 23,
+     "label": "lower",
+     "discordant": [
+      23,
+      0
+     ]
+    },
+    "rerun": {
+     "K": 0.29336780042810723,
+     "ci95": [
+      0.2620882150787126,
+      0.32326754382692535
+     ],
+     "n": 24,
+     "label": "lower",
+     "discordant": [
+      24,
+      0
+     ]
+    },
+    "log_K_gap": 0.016
+   },
+   "v8/imix": {
+    "first": {
+     "K": 0.38158212488977683,
+     "ci95": [
+      0.32048939391501574,
+      0.43353608756175316
+     ],
+     "n": 23,
+     "label": "lower",
+     "discordant": [
+      23,
+      0
+     ]
+    },
+    "rerun": {
+     "K": 0.3866121715136619,
+     "ci95": [
+      0.32686449782852955,
+      0.4373259971600377
+     ],
+     "n": 24,
+     "label": "lower",
+     "discordant": [
+      24,
+      0
+     ]
+    },
+    "log_K_gap": 0.0131
+   },
+   "v8/instr-coverage": {
+    "first": {
+     "K": 2.237751092778866,
+     "ci95": [
+      2.0496131088762737,
+      2.43488575280294
+     ],
+     "n": 23,
+     "label": "higher",
+     "discordant": [
+      0,
+      23
+     ]
+    },
+    "rerun": {
+     "K": 2.254532048892457,
+     "ci95": [
+      2.072268911075394,
+      2.445428821970768
+     ],
+     "n": 23,
+     "label": "higher",
+     "discordant": [
+      0,
+      23
+     ]
+    },
+    "log_K_gap": 0.0075
+   },
+   "wasmtime/hotness": {
+    "first": {
+     "K": 0.8381086093424627,
+     "ci95": [
+      0.6960354044608331,
+      0.9965986536131269
+     ],
+     "n": 23,
+     "label": "inconclusive",
+     "discordant": [
+      13,
+      8
+     ]
+    },
+    "rerun": {
+     "K": 0.8666057901826162,
+     "ci95": [
+      0.7240059289763527,
+      1.016173074007945
+     ],
+     "n": 24,
+     "label": "inconclusive",
+     "discordant": [
+      14,
+      9
+     ]
+    },
+    "log_K_gap": 0.0334
+   },
+   "wasmtime/icount": {
+    "first": {
+     "K": 0.4533486286716857,
+     "ci95": [
+      0.3536941489533186,
+      0.5559309324526958
+     ],
+     "n": 23,
+     "label": "lower",
+     "discordant": [
+      22,
+      0
+     ]
+    },
+    "rerun": {
+     "K": 0.47050977460627175,
+     "ci95": [
+      0.3658279051388144,
+      0.5723898145580596
+     ],
+     "n": 24,
+     "label": "lower",
+     "discordant": [
+      23,
+      0
+     ]
+    },
+    "log_K_gap": 0.0372
+   },
+   "wasmtime/imix": {
+    "first": {
+     "K": 1.5307466204323334,
+     "ci95": [
+      1.2042514609496655,
+      1.8723956078054533
+     ],
+     "n": 23,
+     "label": "higher",
+     "discordant": [
+      2,
+      19
+     ]
+    },
+    "rerun": {
+     "K": 1.5923078572876432,
+     "ci95": [
+      1.2528089062517975,
+      1.9416499531885412
+     ],
+     "n": 24,
+     "label": "higher",
+     "discordant": [
+      2,
+      20
+     ]
+    },
+    "log_K_gap": 0.0394
+   },
+   "wasmtime/instr-coverage": {
+    "first": {
+     "K": 0.739914569353256,
+     "ci95": [
+      0.5855679236916072,
+      0.8973508761300075
+     ],
+     "n": 23,
+     "label": "lower",
+     "discordant": [
+      15,
+      5
+     ]
+    },
+    "rerun": {
+     "K": 0.7636394638844994,
+     "ci95": [
+      0.6103652041341255,
+      0.9237627370511676
+     ],
+     "n": 24,
+     "label": "inconclusive",
+     "discordant": [
+      15,
+      7
+     ]
+    },
+    "log_K_gap": 0.0316
+   }
+  },
+  "engine_reading": {
+   "first": {
+    "v8": "state-traffic account supported",
+    "wasmtime": "mixed"
+   },
+   "rerun": {
+    "v8": "state-traffic account supported",
+    "wasmtime": "mixed"
+   }
+  },
+  "t_test_labels_changed": [
+   "wasmtime/instr-coverage"
+  ],
+  "m1": {
+   "wasmtime": {
+    "first": 0.945307563158197,
+    "rerun": 0.9398469386053672
+   },
+   "v8": {
+    "first": 6.456210325860853,
+    "rerun": 6.511393998313432
+   }
+  },
+  "m3_readings_changed": [],
+  "m3_log_G_gaps": {
+   "basic-blocks/cranelift": 0.0879,
+   "basic-blocks/liftoff": 0.1304,
+   "basic-blocks/turbofan": 0.0459,
+   "basic-blocks/winch": 0.2336,
+   "hotness/cranelift": 0.0004,
+   "hotness/liftoff": 0.0051,
+   "hotness/turbofan": 0.0033,
+   "hotness/winch": 0.0044,
+   "instr-coverage/cranelift": 0.0148,
+   "instr-coverage/liftoff": 0.0024,
+   "instr-coverage/turbofan": 0.0034,
+   "instr-coverage/winch": 0.0281
+  },
+  "relative_overhead_factors": {
+   "cranelift/basic-blocks": 1.0144,
+   "cranelift/basic-blocks-min": 1.0084,
+   "cranelift/branches": 1.0065,
+   "cranelift/cache-sim": 1.0251,
+   "cranelift/call-graph": 1.0142,
+   "cranelift/hotness": 1.0191,
+   "cranelift/hotness-dense": 1.0203,
+   "cranelift/hotness-min": 1.0192,
+   "cranelift/icount": 1.0161,
+   "cranelift/imix": 1.0143,
+   "cranelift/instr-coverage": 1.0155,
+   "cranelift/instr-coverage-min": 1.0035,
+   "cranelift/loop-tracer": 1.0117,
+   "liftoff/basic-blocks": 1.0005,
+   "liftoff/basic-blocks-min": 1.0104,
+   "liftoff/branches": 1.0006,
+   "liftoff/cache-sim": 1.0106,
+   "liftoff/call-graph": 1.0093,
+   "liftoff/hotness": 1.0055,
+   "liftoff/hotness-dense": 1.0027,
+   "liftoff/hotness-min": 1.0084,
+   "liftoff/icount": 1.0028,
+   "liftoff/imix": 1.0063,
+   "liftoff/instr-coverage": 1.0114,
+   "liftoff/instr-coverage-min": 1.0097,
+   "liftoff/loop-tracer": 1.0084,
+   "turbofan/basic-blocks": 1.0013,
+   "turbofan/basic-blocks-min": 1.0177,
+   "turbofan/branches": 1.0195,
+   "turbofan/cache-sim": 1.0064,
+   "turbofan/call-graph": 1.013,
+   "turbofan/hotness": 1.0241,
+   "turbofan/hotness-dense": 1.0192,
+   "turbofan/hotness-min": 1.0211,
+   "turbofan/icount": 1.0042,
+   "turbofan/imix": 1.0181,
+   "turbofan/instr-coverage": 1.0226,
+   "turbofan/instr-coverage-min": 1.02,
+   "turbofan/loop-tracer": 1.0111,
+   "winch/basic-blocks": 1.0053,
+   "winch/basic-blocks-min": 1.028,
+   "winch/branches": 1.0146,
+   "winch/cache-sim": 1.0081,
+   "winch/call-graph": 1.0098,
+   "winch/hotness": 1.013,
+   "winch/hotness-dense": 1.015,
+   "winch/hotness-min": 1.0087,
+   "winch/icount": 1.0132,
+   "winch/imix": 1.012,
+   "winch/instr-coverage": 1.0092,
+   "winch/instr-coverage-min": 1.0319,
+   "winch/loop-tracer": 1.0114
+  },
+  "failure_conditions_changed": [
+   "F2_v8_noisy_or_failed_share",
+   "usable_programs"
+  ],
+  "cell_seconds_not_compared": {
+   "first": 4188.32,
+   "rerun": 4166.743
+  }
+ },
+ "rerun_validation": {
+  "file": "private/rerun-1/rerun-validation-2.json",
+  "passed": false,
+  "checks": 40,
+  "failed": [
+   "builds: 71 of 72 control build checks pass; the one failure is symm instr-coverage, 10,173 report sites against 10,176 (AMENDMENT-1)",
+   "analysis: every deterministic value (Tu, RO, k, exclusions, K, n, discordance counts, sign tests, t tests, G, L, M1, ratios, geometric-mean RO, quality, failure flags, settings, hashes) equals the recomputation"
+  ]
+ },
+ "report_check": {
+  "file": "results/rerun-1/report-check.json",
+  "label": "authored diagnostic",
+  "all_reproduced": true,
+  "pairs": [
+   {
+    "program": "symm",
+    "variant": "instr-coverage-min-report",
+    "reproduced_on_all_tiers": true,
+    "report_lines": {
+     "winch": {
+      "first_run": 10176,
+      "rerun": 10179,
+      "this_check": 10176
+     },
+     "cranelift": {
+      "first_run": 10176,
+      "rerun": 10179,
+      "this_check": 10176
+     },
+     "liftoff": {
+      "first_run": 10176,
+      "rerun": 10179,
+      "this_check": 10176
+     },
+     "turbofan": {
+      "first_run": 10176,
+      "rerun": 10179,
+      "this_check": 10176
+     }
+    }
+   },
+   {
+    "program": "symm",
+    "variant": "instr-coverage-report",
+    "reproduced_on_all_tiers": true,
+    "report_lines": {
+     "winch": {
+      "first_run": 10176,
+      "rerun": 10179,
+      "this_check": 10176
+     },
+     "cranelift": {
+      "first_run": 10176,
+      "rerun": 10179,
+      "this_check": 10176
+     },
+     "liftoff": {
+      "first_run": 10176,
+      "rerun": 10179,
+      "this_check": 10176
+     },
+     "turbofan": {
+      "first_run": 10176,
+      "rerun": 10179,
+      "this_check": 10176
+     }
+    }
+   }
+  ],
+  "rerun_modules_equal_to_amendment_1_rebuilds": {
+   "private/out/control/instr-coverage-min/symm-report.wasm": [],
+   "private/out/whamm/instr-coverage/symm-report.wasm": [
+    "symm-ic-report-again.wasm",
+    "symm-ic-report-r1.wasm",
+    "symm-ic-report-r2.wasm",
+    "symm-ic-report-r3.wasm"
+   ]
+  }
+ },
+ "notes": [
+  "Validator history: validate/validate_extension.py v1 (sha256 e235152eeb49e12cca8f93997f8b922c75d9ddddeb28f9e1b663ad1176664dc3, kept in private/validator-v1/) stopped with a RecursionError in its last check, the field-coverage walk, on the rerun outputs, because the rerun's analysis.json holds two nulls (m3/tier_scaling/wasmtime/basic-blocks K_min and K_whamm_over_K_min). v2 (sha256 855660e58918fa7ef98120485dd034cdce9a6060d8f5333cea4bc2408d40d487) changes only that walk. On the first run, v2 gives the same checks, recomputed values, inputs and corruption results as v1 (private/validator-v2/first-run.json), and the first run's analysis.json and correct.json hold no nulls. The v1 attempt on the rerun is kept in private/rerun-1/rerun-validation.json.",
+  "Rerun validation (v2, private/rerun-1/rerun-validation-2.json): 38 of 40 checks hold. One failing check encodes a first-run fact: the first run's control build log holds exactly the AMENDMENT-1 failure, while the rerun's 72 of 72 build checks passed. The other is m1/v8/K_global: the validator averages over the 23 programs usable in all four primary cells, the set PROTOCOL.md gives for D, and the producer over the 24 usable in icount and imix (floyd-warshall's V8 instr-coverage cell was noisy in the rerun). PROTOCOL.md defines D, not K_global, and D matches. In the first run all four cells held the same programs, so the two definitions gave the same value.",
+  "Machine state: the rerun held the exclusive heavy lock from 04:22 to 06:06 on 1 Dec 2026, so other packages' heavy jobs waited. Other processes on the laptop were not stopped. The 1-minute load average during the timing run ran from 4.05 to 15.22 (median 5.75, 70 samples, private/rerun-1/load.log), against 4.01 to 15.92 (median 6.07, 70 samples) during the first run's timing run.",
+  "Another machine: this rerun used the same laptop and the same Node 24.18.0 and Python 3.14.6 binaries that environment/inputs.lock.json pins by absolute Homebrew path and sha256. Another machine repeats the runs as environment/README.md, section Another machine, describes: the same binaries with the same hashes, or a dated amendment with the runner, lock and seal copied under new names, new run directories and an exploratory label."
+ ],
+ "kept_outputs": {
+  "results/rerun-1/analysis.json": "30e6f200c4402e2088829e3618d7a8976bfcf3cbcca7faf33832229f85f69ff7",
+  "results/rerun-1/correct.json": "8b91ffcc1b18cbe2c3c42393c2dd5ffddd8e42216ce0e2f90fff36077a5cddda",
+  "results/rerun-1/instrument-eval.json": "88a51e5276461c86ddf57c9b3431605364de3ad1f60b43ba0de5516c9d2ad384",
+  "results/rerun-1/controls-eval.json": "c2a331e3506a9535e63f3917cd54c56e5c6403dc36ffebdb06b09651cb28317f",
+  "results/rerun-1/eval-correct-1-summary.json": "f76278a33d3c573c621007b2e9c8092b8b9ae88db923ea5845b3aa6822bd64e8",
+  "results/rerun-1/eval-memory-1-summary.json": "e272f4b8e96c1f72f41ddea3a6c0faf1540d9fbdfdf80b7fe23529cccb63ea3b",
+  "results/rerun-1/eval-time-1-summary.json": "3d0508f244b97aa3b873bc4760e34316f92f6ce241907b1b581b9712b77b3513"
+ },
+ "first_outputs": {
+  "results/extension/analysis.json": "e6533f459a1853a19376ae3d476464c21b4a39d966ca1c88e0cfedcb21196fbe",
+  "results/extension/correct.json": "f9828ad877c4a80f16ed146d03c4e816571ec953a62f5190c92b1f8fe6d8390f"
+ }
+}

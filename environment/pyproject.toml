@@ -1,0 +1,12 @@
+[project]
+name = "wasm-monitor-tier-env"
+version = "0.1.0"
+description = "Timing and analysis environment for Whamm-instrumented PolyBench modules under wasmtime tiers"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "wasmtime==51.0.0",
+]
+
+[tool.uv]
+package = false
+no-build = true

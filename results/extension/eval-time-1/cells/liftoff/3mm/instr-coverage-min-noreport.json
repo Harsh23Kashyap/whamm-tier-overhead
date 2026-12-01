@@ -1,0 +1,44 @@
+{
+ "timer": "v8_time.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--expose-gc",
+  "--no-wasm-lazy-compilation",
+  "--liftoff-only"
+ ],
+ "tier": "liftoff",
+ "app": "private/out/control/instr-coverage-min/3mm-noreport.wasm",
+ "app_sha256": "9cfdcef710004a3de44f92c4b3832327ac56a400b17316277b4949f3435c57fc",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 3133125
+  }
+ ],
+ "app_compile_ns": 662917,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  142438959,
+  144139916,
+  141448833,
+  142779916,
+  141348208,
+  142073750,
+  142818625
+ ],
+ "warmup_ns": [
+  141553375,
+  142022166,
+  143538375
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T18:41:20.307Z"
+}

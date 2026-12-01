@@ -1,0 +1,39 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/out/whamm/basic-blocks/gemm-noreport.wasm",
+ "app_sha256": "c6ae4ed9f2b85f5f9c2d20c266c66f1955319835aff5091a5b0232f392e2a6b6",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 23430292
+  }
+ ],
+ "app_compile_ns": 7213542,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  6193500,
+  6219041,
+  6363834,
+  6471125,
+  6494125,
+  6263792,
+  6213583
+ ],
+ "warmup_ns": [
+  6725208,
+  6410000,
+  6458416
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-12-01T00:01:26+0530"
+}

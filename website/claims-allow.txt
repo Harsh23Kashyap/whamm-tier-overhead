@@ -1,0 +1,23 @@
+# Structural numbers only: none of them is a result. One number token per line, as the claims scan reads it.
+# Citation of the paper: year, PACMPL volume, article number and the two parts of its DOI.
+2025
+9
+346
+10.1145
+3763124
+# IDEAS.md idea number, named in the list of unrun work.
+4
+# Tick labels of the log k axis in the k lanes.
+0.05
+0.1
+0.25
+0.5
+1
+2
+# Step numbers of the five-step derivation ("step 3 of 5").
+3
+5
+# Display threshold for very small p-values ("p below 0.001").
+0.001
+# Package version of the data file.
+1.0

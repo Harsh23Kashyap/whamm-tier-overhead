@@ -1,0 +1,25 @@
+{
+ "tool": "wt_memory.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "app": "private/out/control/hotness-dense/floyd-warshall-noreport.wasm",
+ "app_sha256": "628a94cfd5d3b48fc7dd577b6a18c1cdcb90fbdad0fcdc956d6100929db640b4",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25"
+  }
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "memories": {
+  "memory": {
+   "bytes": 8388608,
+   "sha256": "d8c6bbf70eb44bec1c2e0ba04effc33560517aa0cc58fa7639d1c8bf648c1286"
+  }
+ },
+ "finished_at": "2026-11-30T23:49:31+0530"
+}

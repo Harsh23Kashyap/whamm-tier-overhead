@@ -1,0 +1,809 @@
+{
+ "paper": {
+  "title": "Debugging WebAssembly? Put Some Whamm on It!",
+  "version": "Final, PACMPL 9 (OOPSLA2) Article 346, DOI 10.1145/3763124; ACM DL PDF of 17 Feb 2026 as distributed by NSF PAR",
+  "url": "https://par.nsf.gov/servlets/purl/10666141",
+  "doi": "10.1145/3763124",
+  "license": "CC BY 4.0",
+  "pdf_sha256": "ab3c31372f7966c12fd921f18df2b6b78324dd648538f16593afeecaeab1b81b",
+  "local_path": "private/papers/nsfpar-whamm-oopsla25.pdf"
+ },
+ "pages_total": 30,
+ "pages_read": 30,
+ "pages_note": "30 PDF pages: page 1 is the ACM DL cover, pages 2-30 are paper pages 346:1 to 346:29 (body, Section 6 related work, Section 7 conclusion and future work, Section 8 data-availability statement, acknowledgments, 62 references). Every page was read as a rendered page image (PDF pages 1-30, six at a time) and as extracted text (pdftotext -layout, private/notes/whamm-final.txt). The paper has no appendix; it points to the supplementary material, read below.",
+ "supplement": {
+  "title": "Debugging WebAssembly? Put Some Whamm on It!: Supplementary Material",
+  "url": "https://files.atypon.com/acm/51a671b1254e19b59fd713f0d97e9daf",
+  "pdf_sha256": "d6922cf34eb5b6867015209227bf4ca9bf71214f58e32adb3bb7588bb37309b3",
+  "pages_total": 6,
+  "pages_read": 6,
+  "local_path": "private/papers/acm-supplement-3763124.pdf"
+ },
+ "figures_total": 11,
+ "figures_inspected": [
+  {
+   "figure": 1,
+   "page": "346:4",
+   "what": "system architecture and contribution map",
+   "how": "page image"
+  },
+  {
+   "figure": 2,
+   "page": "346:5",
+   "what": "anatomy of a directive",
+   "how": "page image"
+  },
+  {
+   "figure": 3,
+   "page": "346:11",
+   "what": "rewriting steps with emitted probe code",
+   "how": "page image and a 200 dpi crop; the emitted probe keeps the site base in a local and reads it back before each load and store"
+  },
+  {
+   "figure": 4,
+   "page": "346:11",
+   "what": "engine target compilation",
+   "how": "page image and a 200 dpi crop"
+  },
+  {
+   "figure": 5,
+   "page": "346:12",
+   "what": "the wei engine interface: monitor modules encode match rules in export names",
+   "how": "page image"
+  },
+  {
+   "figure": 6,
+   "page": "346:13",
+   "what": "wei export-name grammar",
+   "how": "page image and extracted text"
+  },
+  {
+   "figure": 7,
+   "page": "346:15",
+   "what": "static/dynamic predicate splitting",
+   "how": "page image"
+  },
+  {
+   "figure": 8,
+   "page": "346:20",
+   "what": "relative overhead versus frameworks, 10 monitors by tertile",
+   "how": "220 dpi crops of both halves; legend and per-monitor ranges read"
+  },
+  {
+   "figure": 9,
+   "page": "346:21",
+   "what": "wei interpreter and JIT optimisations",
+   "how": "220 dpi crops of all four quadrants"
+  },
+  {
+   "figure": 10,
+   "page": "346:22",
+   "what": "where Pin, Whamm rewriting and wei spend overhead (bind, transfer, instr, report)",
+   "how": "220 dpi crop"
+  },
+  {
+   "figure": 11,
+   "page": "346:23",
+   "what": "absolute overhead per benchmark versus Pin (imix, icount, cache)",
+   "how": "220 dpi crops; range labels transcribed: imix 0.06-4.43 s rewriting, 0.07-5.27 s wei, 0.56-0.84 s Pin; icount 0.06-6.02, 0.07-6.25, 0.20-0.98; cache 0.08-24.14, 0.08-27.85, 0.26-2.95"
+  }
+ ],
+ "other_displays_read": [
+  "Table 1 (346:6)",
+  "Listing 1 (346:9)",
+  "Table 2 (346:18)",
+  "Supplement Figure 1 (grammar)",
+  "Supplement Table 1 (base run times, 29 rows)"
+ ],
+ "code": {
+  "repo": "https://github.com/ejrgilbert/whamm",
+  "commit": "f7ffe1b10f68f00a5ecf5e8453bdcd53db395b4b",
+  "license": "No LICENSE file and no license field at this commit. Apache-2.0 from commit 513604501f07 (17 Nov 2026); present at 2710be78cbc0.",
+  "component": "Bytecode-rewriting target: CLI entry, instrumentation driver, match rules and bound variables, probe emission, state allocation, report flushing, core library linking, the whamm_core runtime, the cache user library and the provider definitions",
+  "files_read": [
+   {
+    "path": "Cargo.toml",
+    "lines": 43
+   },
+   {
+    "path": "build.rs",
+    "lines": 106
+   },
+   {
+    "path": "rust-toolchain.toml",
+    "lines": 2
+   },
+   {
+    "path": "README.md",
+    "lines": 173
+   },
+   {
+    "path": "src/main.rs",
+    "lines": 95
+   },
+   {
+    "path": "src/cli.rs",
+    "lines": 105
+   },
+   {
+    "path": "src/lib.rs",
+    "lines": 9
+   },
+   {
+    "path": "src/common.rs",
+    "lines": 4
+   },
+   {
+    "path": "src/common/instr.rs",
+    "lines": 665
+   },
+   {
+    "path": "src/common/metrics.rs",
+    "lines": 52
+   },
+   {
+    "path": "src/common/terminal.rs",
+    "lines": 51
+   },
+   {
+    "path": "src/api/mod.rs",
+    "lines": 34
+   },
+   {
+    "path": "src/api/instrument.rs",
+    "lines": 732
+   },
+   {
+    "path": "src/api/utils.rs",
+    "lines": 76
+   },
+   {
+    "path": "src/emitter/mod.rs",
+    "lines": 84
+   },
+   {
+    "path": "src/emitter/rewriting/mod.rs",
+    "lines": 3
+   },
+   {
+    "path": "src/emitter/locals_tracker.rs",
+    "lines": 79
+   },
+   {
+    "path": "src/emitter/tests.rs",
+    "lines": 1
+   },
+   {
+    "path": "src/emitter/module_emitter.rs",
+    "lines": 718
+   },
+   {
+    "path": "src/emitter/memory_allocator.rs",
+    "lines": 635
+   },
+   {
+    "path": "src/emitter/utils.rs",
+    "lines": 1988
+   },
+   {
+    "path": "src/emitter/rewriting/visiting_emitter.rs",
+    "lines": 898
+   },
+   {
+    "path": "src/emitter/rewriting/rules/mod.rs",
+    "lines": 3036
+   },
+   {
+    "path": "src/emitter/tag_handler.rs",
+    "lines": 180
+   },
+   {
+    "path": "src/generator/mod.rs",
+    "lines": 520
+   },
+   {
+    "path": "src/generator/ast.rs",
+    "lines": 289
+   },
+   {
+    "path": "src/generator/folding.rs",
+    "lines": 1493
+   },
+   {
+    "path": "src/generator/metadata_collector.rs",
+    "lines": 513
+   },
+   {
+    "path": "src/generator/rewriting/mod.rs",
+    "lines": 3
+   },
+   {
+    "path": "src/generator/rewriting/init_generator.rs",
+    "lines": 132
+   },
+   {
+    "path": "src/generator/rewriting/instr_generator.rs",
+    "lines": 543
+   },
+   {
+    "path": "src/generator/rewriting/simple_ast.rs",
+    "lines": 185
+   },
+   {
+    "path": "src/lang_features/mod.rs",
+    "lines": 3
+   },
+   {
+    "path": "src/lang_features/alloc_vars/mod.rs",
+    "lines": 2
+   },
+   {
+    "path": "src/lang_features/alloc_vars/rewriting.rs",
+    "lines": 423
+   },
+   {
+    "path": "src/lang_features/report_vars.rs",
+    "lines": 1376
+   },
+   {
+    "path": "src/lang_features/libraries/mod.rs",
+    "lines": 3
+   },
+   {
+    "path": "src/lang_features/libraries/actions.rs",
+    "lines": 30
+   },
+   {
+    "path": "src/lang_features/libraries/core/mod.rs",
+    "lines": 44
+   },
+   {
+    "path": "src/lang_features/libraries/core/io/mod.rs",
+    "lines": 150
+   },
+   {
+    "path": "src/lang_features/libraries/core/io/io_adapter.rs",
+    "lines": 263
+   },
+   {
+    "path": "src/lang_features/libraries/core/maps/mod.rs",
+    "lines": 213
+   },
+   {
+    "path": "src/lang_features/libraries/core/maps/map_adapter.rs",
+    "lines": 478
+   },
+   {
+    "path": "src/lang_features/libraries/linking/mod.rs",
+    "lines": 1
+   },
+   {
+    "path": "src/lang_features/libraries/linking/import_lib.rs",
+    "lines": 234
+   },
+   {
+    "path": "whamm_core/Cargo.toml",
+    "lines": 13
+   },
+   {
+    "path": "whamm_core/README.md",
+    "lines": 21
+   },
+   {
+    "path": "whamm_core/rust-toolchain.toml",
+    "lines": 3
+   },
+   {
+    "path": "whamm_core/src/lib.rs",
+    "lines": 2
+   },
+   {
+    "path": "whamm_core/src/io/print.rs",
+    "lines": 199
+   },
+   {
+    "path": "whamm_core/src/io/mod.rs",
+    "lines": 0
+   },
+   {
+    "path": "whamm_core/src/maps/mod.rs",
+    "lines": 1064
+   },
+   {
+    "path": "user_libs/cache/Cargo.toml",
+    "lines": 12
+   },
+   {
+    "path": "user_libs/cache/README.md",
+    "lines": 14
+   },
+   {
+    "path": "user_libs/cache/src/lib.rs",
+    "lines": 246
+   },
+   {
+    "path": "wasmtime-runner/Cargo.toml",
+    "lines": 14
+   },
+   {
+    "path": "wasmtime-runner/README.md",
+    "lines": 8
+   },
+   {
+    "path": "wasmtime-runner/src/main.rs",
+    "lines": 69
+   },
+   {
+    "path": "providers/wasm.yaml",
+    "lines": 42
+   },
+   {
+    "path": "providers/packages/wasm:block.yaml",
+    "lines": 12
+   },
+   {
+    "path": "providers/packages/wasm:func.yaml",
+    "lines": 12
+   },
+   {
+    "path": "providers/packages/wasm:report.yaml",
+    "lines": 10
+   },
+   {
+    "path": "providers/packages/wasm:begin.yaml",
+    "lines": 10
+   },
+   {
+    "path": "providers/packages/wasm:end.yaml",
+    "lines": 10
+   },
+   {
+    "path": "providers/packages/wasm:opcode.yaml",
+    "lines": 324
+   },
+   {
+    "path": "providers/packages/events/wasm:block:*.yaml",
+    "lines": 22
+   },
+   {
+    "path": "providers/packages/events/wasm:func:*.yaml",
+    "lines": 19
+   },
+   {
+    "path": "providers/packages/events/wasm:opcode:*.yaml",
+    "lines": 5876,
+    "note": "Lines 1-1000 read in full (constants, memory and control events). The rest is 392 per-opcode entries of one shape; every derived_from value in the file was listed and checked (66 arg1, 21 arg0, 2 arg2, 1 'addr + offset as u32', 1 br_table target expression, constants and category names)."
+   },
+   {
+    "path": "src/parser/whamm_parser.rs",
+    "lines": 1794,
+    "note": "Partial: lines 930-1010 (report and unshared decorators: any decorated declaration becomes an UnsharedDecl) and 1340-1375 (an empty rule part becomes '*')."
+   },
+   {
+    "path": "src/parser/whamm.pest",
+    "lines": 251,
+    "note": "Partial: lines 120-140 (statements and the report and unshared keywords). The full grammar was read in the supplement, Figure 1."
+   },
+   {
+    "path": "src/parser/types.rs",
+    "lines": 1961,
+    "note": "Partial: lines 375-405 (DataType::num_bytes)."
+   },
+   {
+    "path": "src/parser/provider_handler.rs",
+    "lines": 1090,
+    "note": "Partial: lines 20-60 (get_matches) and 890-1000 (is_match and get_globs: rule parts are glob patterns split on '|', so '*_if' matches br_if but not if)."
+   }
+  ]
+ },
+ "additional_code": [
+  {
+   "repo": "https://github.com/ejrgilbert/oopsla2025-whamm-artifact",
+   "commit": "e393f5eb6d8292f9291b650c6c8094c987f09eda",
+   "license": "Apache-2.0",
+   "files_read": [
+    {
+     "path": "README.md",
+     "lines": 151
+    },
+    {
+     "path": "LICENSE",
+     "lines": 201
+    },
+    {
+     "path": "run.sh",
+     "lines": 45
+    },
+    {
+     "path": "entrypoint.sh",
+     "lines": 130
+    },
+    {
+     "path": ".gitmodules",
+     "lines": 6
+    },
+    {
+     "path": "docker/Dockerfile",
+     "lines": 19
+    },
+    {
+     "path": "docker/bootstrap.sh",
+     "lines": 9
+    },
+    {
+     "path": "docker/utils.sh",
+     "lines": 39
+    },
+    {
+     "path": "src/run/run-exp.py",
+     "lines": 1147
+    },
+    {
+     "path": "src/plot/utils.py",
+     "lines": 50
+    },
+    {
+     "path": "src/plot/requirements.txt",
+     "lines": 2
+    },
+    {
+     "path": "src/plot/whamm-vs-fmks.py",
+     "lines": 245
+    },
+    {
+     "path": "src/plot/whamm-vs-pin.py",
+     "lines": 434
+    },
+    {
+     "path": "src/plot/whamm-opts_jit.py",
+     "lines": 223
+    },
+    {
+     "path": "src/plot/whamm-opts_int.py",
+     "lines": 205
+    },
+    {
+     "path": "src/pin-utils/README.md",
+     "lines": 46
+    },
+    {
+     "path": "src/pin-utils/wasm2c.sh",
+     "lines": 37
+    },
+    {
+     "path": "src/pin-utils/wasm2c_wasi.sh",
+     "lines": 42
+    },
+    {
+     "path": "src/pin-utils/wasm2c_seq.sh",
+     "lines": 31
+    },
+    {
+     "path": "src/pin-utils/template.c.h",
+     "lines": 24
+    },
+    {
+     "path": "src/pin-utils/template_wasi.c.h",
+     "lines": 24
+    },
+    {
+     "path": "src/pin-utils/nothing.c.h",
+     "lines": 27
+    },
+    {
+     "path": "src/pin-utils/nothing_wasi.c.h",
+     "lines": 28
+    },
+    {
+     "path": "src/pin-utils/make_pintools.sh",
+     "lines": 26
+    },
+    {
+     "path": "src/pin-utils/benchmark.sh",
+     "lines": 24
+    },
+    {
+     "path": "src/pin-utils/benchmark_par.sh",
+     "lines": 37
+    },
+    {
+     "path": "src/pin-utils/pintools/README.md",
+     "lines": 11
+    },
+    {
+     "path": "src/pin-utils/exes/README.md",
+     "lines": 1
+    },
+    {
+     "path": "src/pin-utils/wasm-wasi-stubs.c",
+     "lines": 187
+    },
+    {
+     "path": "resources/suites/polybench/sorted.txt",
+     "lines": 29
+    },
+    {
+     "path": "resources/suites/polybench/longer.txt",
+     "lines": 18
+    },
+    {
+     "path": "resources/monitors/whamm/dsl/basic-blocks.mm",
+     "lines": 4
+    },
+    {
+     "path": "resources/monitors/whamm/dsl/branches.mm",
+     "lines": 21
+    },
+    {
+     "path": "resources/monitors/whamm/dsl/cache-sim.mm",
+     "lines": 18
+    },
+    {
+     "path": "resources/monitors/whamm/dsl/call-graph.mm",
+     "lines": 27
+    },
+    {
+     "path": "resources/monitors/whamm/dsl/hotness.mm",
+     "lines": 3
+    },
+    {
+     "path": "resources/monitors/whamm/dsl/icount.mm",
+     "lines": 4
+    },
+    {
+     "path": "resources/monitors/whamm/dsl/imix.mm",
+     "lines": 298
+    },
+    {
+     "path": "resources/monitors/whamm/dsl/instr-coverage-block_remove.mm",
+     "lines": 8
+    },
+    {
+     "path": "resources/monitors/whamm/dsl/instr-coverage-remove.mm",
+     "lines": 7
+    },
+    {
+     "path": "resources/monitors/whamm/dsl/instr-coverage.mm",
+     "lines": 11
+    },
+    {
+     "path": "resources/monitors/whamm/dsl/loop-tracer.mm",
+     "lines": 23
+    },
+    {
+     "path": "resources/monitors/whamm/dsl/mem-access.mm",
+     "lines": 11
+    },
+    {
+     "path": ".gitignore",
+     "lines": 218,
+     "note": "Lines 1-60 read; the rest is a stock Python ignore list."
+    },
+    {
+     "path": "resources/orig-results/polybench-fmks.csv",
+     "lines": 8527,
+     "note": "Data, processed in full by scripts/replay_released_csvs.py"
+    },
+    {
+     "path": "resources/orig-results/polybench-opts.csv",
+     "lines": 7628,
+     "note": "Data, processed in full by scripts/replay_released_csvs.py"
+    }
+   ]
+  },
+  {
+   "repo": "https://github.com/ejrgilbert/whamm",
+   "commit": "2710be78cbc093e4705563d35bb10af4120bd0a9",
+   "license": "Apache-2.0",
+   "files_read": [
+    {
+     "path": "src/lang_features/libraries/actions.rs",
+     "lines": 40,
+     "note": "Read in full: LibraryLinkStrategy::Merged is still unimplemented!()"
+    },
+    {
+     "path": "src/lang_features/alloc_vars/rewriting.rs",
+     "lines": 432,
+     "note": "Diff against f7ffe1b10f68 read: type handling changed, record header sizes unchanged"
+    },
+    {
+     "path": "src/emitter/memory_allocator.rs",
+     "lines": 745,
+     "note": "emit_addr read: the state base is still read from a local (local_get of the block-base local)"
+    },
+    {
+     "path": "src/emitter/rewriting/visiting_emitter.rs",
+     "lines": 1839,
+     "note": "redefine_offset read (lines 1566-1594): each site still emits u32.const offset then local.set"
+    }
+   ],
+   "note": "git diff --shortstat f7ffe1b10f68 2710be78cbc0 -- src whamm_core Cargo.toml: 77 files changed, 16683 insertions, 7093 deletions."
+  },
+  {
+   "repo": "https://github.com/ejrgilbert/rewriting-instrumenter",
+   "commit": "2f23d7b261ec0b79809dcc57224ef06f40e8a5e2",
+   "license": "none (private use only)",
+   "files_read": [
+    {
+     "path": "README.md",
+     "lines": 42
+    },
+    {
+     "path": "Cargo.toml",
+     "lines": 10
+    },
+    {
+     "path": "src/main.rs",
+     "lines": 43
+    },
+    {
+     "path": "src/lib.rs",
+     "lines": 1
+    },
+    {
+     "path": "src/monitor.rs",
+     "lines": 611
+    },
+    {
+     "path": "src/monitor/hotness.rs",
+     "lines": 191
+    },
+    {
+     "path": "src/monitor/icount.rs",
+     "lines": 107
+    },
+    {
+     "path": "src/monitor/basic_blocks.rs",
+     "lines": 280
+    },
+    {
+     "path": "src/monitor/branch.rs",
+     "lines": 375,
+     "note": "Lines 150-375 read (probe emission for if, br_if, br_table)."
+    },
+    {
+     "path": "src/monitor/coverage_instr.rs",
+     "lines": 200,
+     "note": "Lines 160-200 read (probe emission)."
+    },
+    {
+     "path": "src/monitor/call_graph.rs",
+     "lines": 207,
+     "note": "Lines 25-134 read (probe emission)."
+    },
+    {
+     "path": "src/monitor/cache.rs",
+     "lines": 303,
+     "note": "Lines 92-211 read (matched opcodes)."
+    },
+    {
+     "path": "src/monitor/mem_access.rs",
+     "lines": 255,
+     "note": "Lines 27-146 read (matched opcodes)."
+    }
+   ]
+  },
+  {
+   "repo": "https://github.com/ejrgilbert/wizard-engine",
+   "commit": "e4a786735d11e156f2fe32b8ad19a2e0da6fde43",
+   "license": "Apache-2.0",
+   "files_read": [
+    {
+     "path": "src/engine/compiler/SinglePassCompiler.v3",
+     "lines": 3038,
+     "note": "Context only. Read lines 325-345 (memory 0 base cached in a register), 1120-1230 (local.get/set/tee keep constants; global.get/set of mutable globals load instance, globals array and element), 2074-2140 (loads and stores to memories above index 0 reload the base: instance, memories array, element, start, marked 'XXX: cache the base register for memories > 0')."
+    }
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "path": "whamm src/verifier/*",
+   "reason": "Type checking and symbol tables; they decide whether a script is accepted, not what code is emitted."
+  },
+  {
+   "path": "whamm src/parser/* (beyond the ranges listed)",
+   "reason": "Front end. The grammar was read from the supplement and the decorator and wildcard handling that change emitted code were read directly."
+  },
+  {
+   "path": "whamm src/generator/wizard/*, src/lang_features/alloc_vars/wizard.rs",
+   "reason": "Engine (wei) target; it runs only on Wizard, which has no JIT on this Mac, and the study uses the rewriting target."
+  },
+  {
+   "path": "whamm src/wast/*, tests/*, docs/*, demo/*, ideas/*, wasm_playground/*",
+   "reason": "Tests, examples and documentation; not on the instrumentation path."
+  },
+  {
+   "path": "whamm src/common/error.rs",
+   "reason": "Error message formatting."
+  },
+  {
+   "path": "whamm user_libs/loop_tracer/*, user_libs/whamm_dyninstr/*",
+   "reason": "Libraries for loop-tracer and engine-only coverage removal; the shipped tracer.wasm is used as an opaque input if loop-tracer is run."
+  },
+  {
+   "path": "artifact resources/monitors/wasabi/*.js, resources/monitors/wizeng-native/*, resources/monitors/whamm/hw/*, utils/*.v3",
+   "reason": "Wasabi, Wizard-native and handwritten wei monitors: comparators for configurations that cannot run here."
+  },
+  {
+   "path": "artifact resources/bin/*, resources/suites/r3*, resources/suites/polybench-mach, resources/orig-results/pin/",
+   "reason": "x86-64 Linux binaries, Pin data, and Wasm-R3 programs without a license; not fetched."
+  },
+  {
+   "path": "rewriting-instrumenter src/monitor/imix.rs, loop_tracer.rs",
+   "reason": "Not needed for the chosen design; the imix and loop-tracer comparisons are secondary. Unlicensed code, private only."
+  },
+  {
+   "path": "wirm 1.0.2 crate (dependency of Whamm)",
+   "reason": "Library internals; only its API behaviour (before, after, alternate, entry, exit injection) matters, and that is documented in the paper (346:10)."
+  },
+  {
+   "path": "arXiv 2504.20192v1 PDF and LaTeX source",
+   "reason": "Earlier version; downloaded and hashed, not read page by page. The final version is the reference."
+  },
+  {
+   "path": "Zenodo zips 10.5281/zenodo.16929456 and 18157913",
+   "reason": "Not downloaded (7.6 GB and 483 MB); the later zip's file list was read by range requests."
+  }
+ ],
+ "open_questions": [
+  "Does f7ffe1b10f68 build on aarch64-apple-darwin with Rust 1.97 stable? There is no Cargo.lock, build.rs runs cargo inside whamm_core whose rust-toolchain.toml asks for nightly, and upstream CI tests only on Linux. Plan: build with RUSTUP_TOOLCHAIN=stable and the wasm32-wasip1 target, and use the artifact's prebuilt whamm_core.wasm.",
+  "Do Winch and V8 Liftoff fold a constant that is written to a local and read back (the per-site base pattern)? Wizard's SPC does (SinglePassCompiler.v3, visit_LOCAL_SET and visit_LOCAL_GET). To be checked by disassembly before the protocol seal.",
+  "How do Winch, Cranelift, Liftoff and TurboFan address memories above index 0 and mutable globals? Whamm keeps all probe state there, and SPC pays extra dependent loads for both.",
+  "Is the paper's branches comparison like for like? branches.mm uses wasm::*_if:before, which the glob crate matches to br_if but not to if; the handwritten monitor instruments if and br_if; Table 2 describes select, br, br_if and br_table.",
+  "Does Pin's dcache.so, run without arguments as in run-exp.py, simulate the same cache as Whamm's cache library (4 ways, 128-byte blocks, 2047 sets)? Not checked.",
+  "The CSV base times differ from supplement Table 1 (median +0.8 percent for Wizard JIT, range -4.6 to +36.4 percent): different runs. Which one fed each figure?",
+  "get_ty_info_for_instr types the argument of f64 unary opcodes (f64.abs to f64.sqrt) as f32 (rules/mod.rs 2229-2235). Only probes that read arg0 of those opcodes would be affected; none of the evaluation monitors do. Not tested."
+ ],
+ "inputs_sha256": {
+  "resources/suites/polybench/2mm.wasm": "75ec3bbe9d2579ce240d8def09b7d228b7d1e3276c933784ae0f555bcb91dff7",
+  "resources/suites/polybench/3mm.wasm": "402102fe590d5749ba8f2e98a7bb931096220fd9b0571c1b6a2751a918fc9599",
+  "resources/suites/polybench/adi.wasm": "9319a373e1ea05be2b36cfccb8338450f537deb859189c1a86276edcaedfa753",
+  "resources/suites/polybench/atax.wasm": "d06dfdb064e42b8cbcf9a842b869982420262be4ff9beab2f38addcdce03a09f",
+  "resources/suites/polybench/bicg.wasm": "8aaf7b172a23c7542defe56df27033d6789a486122e35b9cd3655babe58472d0",
+  "resources/suites/polybench/cholesky.wasm": "d67f516f6d6d208e8370b72ad9559b9b37bdc933819635456c3d4358ea4adac8",
+  "resources/suites/polybench/correlation.wasm": "be8f29bb317c9812d1d95aa108e51e8b3224186d21dcbcd581a3ff304bafed07",
+  "resources/suites/polybench/covariance.wasm": "cdf86e59a5d7b66c7ca7358c03adb5e5272044ecb6168b47b2c3e02ab1300def",
+  "resources/suites/polybench/doitgen.wasm": "bf991cbbf8dc54650053667c01e2769f93797f15326e623bc84a6475cf376001",
+  "resources/suites/polybench/durbin.wasm": "c30b8022103b08f3358e030f8e85ae895cbed1278773d2965a475e0d49f67fe7",
+  "resources/suites/polybench/fdtd-2d.wasm": "4c9b0ec75a55b13020d4c17ddbb917e1e12e99e1c217c02f2f7a74d8545e944a",
+  "resources/suites/polybench/floyd-warshall.wasm": "f2a8b568be9e743c060a81638eac608f298a4642c32500d4c2e30b567c812e86",
+  "resources/suites/polybench/gemm.wasm": "702cefd00dc464abeeea52f1f4be1edc858b1d5dd35b23a810d94fcbf1ee289b",
+  "resources/suites/polybench/gemver.wasm": "ee9f8204d2b9ee88b1a05aac18031848487bb27ad4f0cfd51130b247fcf119d6",
+  "resources/suites/polybench/gesummv.wasm": "66cb52e156facce0e8ea955c168721d1037cde6dc32da5e046d5554a655f1366",
+  "resources/suites/polybench/gramschmidt.wasm": "a4ede00a4210e90688df11716e8f4f8853b523c06406c0a61d9c181fbbc3e0af",
+  "resources/suites/polybench/heat-3d.wasm": "cba962d57f1bb3208aec2e15ced7543b68e7f8e9e53aa99e6f50116f621560c9",
+  "resources/suites/polybench/jacobi-1d.wasm": "9078ddbe1ec4efdfb60d1f6c7729fb3dd4453d20ab0bd9ec2cd492f749f066b4",
+  "resources/suites/polybench/jacobi-2d.wasm": "4fc95a04f0cee9825e31270e748f20f5b0fc796f0e9a039bee20e93cedbb5495",
+  "resources/suites/polybench/longer.txt": "80cbb939e64932f81508c4eb489964d914931401fa0b4a92388244e1825a79b2",
+  "resources/suites/polybench/lu.wasm": "4d165a380d466a9e8142f8d93357be4d543ecdda2067578b54116645b491edfe",
+  "resources/suites/polybench/ludcmp.wasm": "e376329a99d0028b5c37c2a764acb7eb2930990a66f169ef0a88c408e414bc58",
+  "resources/suites/polybench/mvt.wasm": "fb71d8704d8bb264a7dc6b61c6077b2923f7879ca6e1eb5532ce9e8d1dd5194f",
+  "resources/suites/polybench/nussinov.wasm": "6591cb5f69884ab5289ef57e538c3d5e7016963833006d4fa1a16cac10b901b5",
+  "resources/suites/polybench/seidel-2d.wasm": "22846e64533d0e17fff37339209259d94f4fce0ff4cf1f7ae744ffcf7d0f846e",
+  "resources/suites/polybench/sorted.txt": "07ec598ce97126693556d7cf4f7b35ce50a9f986553762f0184ce78e53af3c03",
+  "resources/suites/polybench/symm.wasm": "ffe85037ce8ef8ae18e5ff98f4ba48a7c8c620bf646301a3ffbae0cf7a9fe95a",
+  "resources/suites/polybench/syr2k.wasm": "3f50522c8676449f7b17215ebd0ed5470e49b7ebd2909c5d13c2ce89d862e8ec",
+  "resources/suites/polybench/syrk.wasm": "5a98f16de3a1d00851f7d2d75530849dc82b5f9a7f80a8f27d85d331339f51cb",
+  "resources/suites/polybench/trisolv.wasm": "b5b4044632634998b20e97a3615b01631848101b9e81736b0cbcfba1615b127e",
+  "resources/suites/polybench/trmm.wasm": "a09b0a94dcc8fff536bf307ec878084008d214e175216fd3fbe0dc1d76423d4d",
+  "resources/monitors/whamm/utils/cache.wasm": "691d64405a2955300b699ecbe371c7ec3b85549c8f8be60fd39522cb15b3bb6a",
+  "resources/monitors/whamm/utils/call.wasm": "1d14e094dd29042f237f5a217f9bac7d0c01fdeadbfb1d7f78d4faafa97d4342",
+  "resources/monitors/whamm/utils/mem.wasm": "61eb45ce50d100e0a159122d376c24f3d4c11c49e1a4664bb6c11daf394618e7",
+  "resources/monitors/whamm/utils/tracer.wasm": "fb95747ce39b8a1321798a5f4e6bc6ae6cd4851fcd4806858f19cba86d563a96",
+  "resources/monitors/whamm/utils/whamm_core.wasm": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+  "resources/monitors/whamm/dsl/basic-blocks.mm": "a68cb010b2a7c85f33a63feefb1e69d4558e9ade196d8ce7848e788462e720cc",
+  "resources/monitors/whamm/dsl/branches.mm": "39a16e11f0e2377bc3eb5f9e44df8b3f830e2d2a41446797d3106ec071f5ebd2",
+  "resources/monitors/whamm/dsl/cache-sim.mm": "afb47a3f3a9084e337508a4df61f8ff3bcc2f0b9396b995593fbd9fc250f0653",
+  "resources/monitors/whamm/dsl/call-graph.mm": "f5fbbb353f14274b4e99989780dbee414824669e51e9a8d8ac8dc1e94b939334",
+  "resources/monitors/whamm/dsl/hotness.mm": "516db66fd2739e7db485ce612a89043e29ab733b7e92ef82be2d88d4b5af35cc",
+  "resources/monitors/whamm/dsl/icount.mm": "81d7e6d9dcdbee091e054cba78ff1638afadd93a3e043494f988b95fa8316dcf",
+  "resources/monitors/whamm/dsl/imix.mm": "8ec5e19711bbb175240094225ee8b038f9d3ae56c13803faf1ae4e26b8e41b40",
+  "resources/monitors/whamm/dsl/instr-coverage-block_remove.mm": "2476eed8fca4fe144da480d4e5a72682bb9c22af8f14f0588cb06886fb867f56",
+  "resources/monitors/whamm/dsl/instr-coverage-remove.mm": "4a6d47d62896459dcb21ff338a5aea0c5100e6854cdc6bcdabc987a03d1d23b7",
+  "resources/monitors/whamm/dsl/instr-coverage.mm": "88249730e32011557722b19ac5cc0f060717f140c16cca27c78e86db76e62590",
+  "resources/monitors/whamm/dsl/loop-tracer.mm": "c53cef4c53a474317e50d2970a6474bf9da7e8a28f18bdc50de2a3fa62de42dc",
+  "resources/monitors/whamm/dsl/mem-access.mm": "91faeb53f963dce6de46e458df9e9038052f71a9b3d1449fe8d710d9215abadd"
+ },
+ "literature_note": "Related papers were used for the novelty check only; SOURCES.md says for each one whether a passage was read or only a keyword search was run."
+}

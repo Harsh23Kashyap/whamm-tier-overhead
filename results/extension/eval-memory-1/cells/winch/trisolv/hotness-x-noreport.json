@@ -1,0 +1,33 @@
+{
+ "tool": "wt_memory.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "app": "private/out/control/hotness-x/trisolv-noreport.wasm",
+ "app_sha256": "dafb18549e3359f45c177b51a637e62a41fa18b25ded64e366ea7389ed3a2f17",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25"
+  }
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "memories": {
+  "memory": {
+   "bytes": 8388608,
+   "sha256": "bbe696e349fd7572590768d22db2f02fec8e322c7bc772f1352adbbdb3353f86"
+  },
+  "mem1": {
+   "bytes": 65536,
+   "sha256": "ee35d019084437fe39d8fa18b813006de9b667558d717d1ae610e238ca2612fb"
+  },
+  "mem2": {
+   "bytes": 327680,
+   "sha256": "faf957b706450df9fd3495b8c3b568cefb157a16ac205cc841b9704df216f80f"
+  }
+ },
+ "finished_at": "2026-11-30T23:36:16+0530"
+}

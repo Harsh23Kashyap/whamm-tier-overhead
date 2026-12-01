@@ -1,0 +1,50 @@
+{
+ "timer": "v8_time.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--expose-gc",
+  "--no-wasm-lazy-compilation",
+  "--liftoff-only"
+ ],
+ "tier": "liftoff",
+ "app": "private/out/whamm/cache-sim/cholesky-noreport.wasm",
+ "app_sha256": "c4891dc04c55a33642074eb140c3a8c697faca0c4b0c838b2c41eaa064f4cb56",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 3182792
+  },
+  {
+   "name": "cache",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/cache.wasm",
+   "sha256": "691d64405a2955300b699ecbe371c7ec3b85549c8f8be60fd39522cb15b3bb6a",
+   "compile_ns": 556292
+  }
+ ],
+ "app_compile_ns": 663667,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  6984133584,
+  7027504250,
+  7062008083,
+  6998648375,
+  7129904083,
+  6996165708,
+  7110861959
+ ],
+ "warmup_ns": [
+  6996475333,
+  6990066500,
+  7038486750
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T18:59:55.811Z"
+}

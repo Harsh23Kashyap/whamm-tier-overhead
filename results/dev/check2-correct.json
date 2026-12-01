@@ -1,0 +1,745 @@
+{
+ "cell_seconds": {
+  "results/dev/check2-correct-2026-11-30": 148.325,
+  "results/dev/check2-memory-2026-11-30": 199.963
+ },
+ "cohort": "dev",
+ "correct_run": "results/dev/check2-correct-2026-11-30",
+ "counts": {
+  "control_pairs": 15,
+  "control_pairs_ok": 15,
+  "dense_ok": 5,
+  "monitor_pairs": 45,
+  "monitor_pairs_ok": 45,
+  "programs": 5
+ },
+ "memory_run": "results/dev/check2-memory-2026-11-30",
+ "passed": true,
+ "programs": {
+  "adi": {
+   "base_ok": true,
+   "base_output_identical_across_tiers": true,
+   "controls": {
+    "basic-blocks": {
+     "exit_ok": true,
+     "export_variants_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "probe_memory_identical_to_whamm": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_equals_whamm_report": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "hotness": {
+     "exit_ok": true,
+     "export_variants_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "probe_memory_identical_to_whamm": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_equals_whamm_report": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "instr-coverage": {
+     "exit_ok": true,
+     "export_variants_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "probe_memory_identical_to_whamm": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_equals_whamm_report": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    }
+   },
+   "dense": {
+    "exit_ok": true,
+    "export_variants_ok": true,
+    "ok": true,
+    "output_equals_uninstrumented": true,
+    "program_memory_equals_uninstrumented": true,
+    "same_counters_as_whamm": true
+   },
+   "monitors": {
+    "basic-blocks": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "branches": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "cache-sim": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "call-graph": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "hotness": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "icount": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "imix": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "instr-coverage": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "loop-tracer": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    }
+   }
+  },
+  "gesummv": {
+   "base_ok": true,
+   "base_output_identical_across_tiers": true,
+   "controls": {
+    "basic-blocks": {
+     "exit_ok": true,
+     "export_variants_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "probe_memory_identical_to_whamm": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_equals_whamm_report": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "hotness": {
+     "exit_ok": true,
+     "export_variants_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "probe_memory_identical_to_whamm": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_equals_whamm_report": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "instr-coverage": {
+     "exit_ok": true,
+     "export_variants_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "probe_memory_identical_to_whamm": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_equals_whamm_report": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    }
+   },
+   "dense": {
+    "exit_ok": true,
+    "export_variants_ok": true,
+    "ok": true,
+    "output_equals_uninstrumented": true,
+    "program_memory_equals_uninstrumented": true,
+    "same_counters_as_whamm": true
+   },
+   "monitors": {
+    "basic-blocks": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "branches": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "cache-sim": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "call-graph": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "hotness": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "icount": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "imix": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "instr-coverage": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "loop-tracer": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    }
+   }
+  },
+  "lu": {
+   "base_ok": true,
+   "base_output_identical_across_tiers": true,
+   "controls": {
+    "basic-blocks": {
+     "exit_ok": true,
+     "export_variants_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "probe_memory_identical_to_whamm": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_equals_whamm_report": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "hotness": {
+     "exit_ok": true,
+     "export_variants_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "probe_memory_identical_to_whamm": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_equals_whamm_report": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "instr-coverage": {
+     "exit_ok": true,
+     "export_variants_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "probe_memory_identical_to_whamm": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_equals_whamm_report": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    }
+   },
+   "dense": {
+    "exit_ok": true,
+    "export_variants_ok": true,
+    "ok": true,
+    "output_equals_uninstrumented": true,
+    "program_memory_equals_uninstrumented": true,
+    "same_counters_as_whamm": true
+   },
+   "monitors": {
+    "basic-blocks": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "branches": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "cache-sim": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "call-graph": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "hotness": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "icount": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "imix": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "instr-coverage": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "loop-tracer": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    }
+   }
+  },
+  "syr2k": {
+   "base_ok": true,
+   "base_output_identical_across_tiers": true,
+   "controls": {
+    "basic-blocks": {
+     "exit_ok": true,
+     "export_variants_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "probe_memory_identical_to_whamm": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_equals_whamm_report": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "hotness": {
+     "exit_ok": true,
+     "export_variants_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "probe_memory_identical_to_whamm": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_equals_whamm_report": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "instr-coverage": {
+     "exit_ok": true,
+     "export_variants_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "probe_memory_identical_to_whamm": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_equals_whamm_report": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    }
+   },
+   "dense": {
+    "exit_ok": true,
+    "export_variants_ok": true,
+    "ok": true,
+    "output_equals_uninstrumented": true,
+    "program_memory_equals_uninstrumented": true,
+    "same_counters_as_whamm": true
+   },
+   "monitors": {
+    "basic-blocks": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "branches": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "cache-sim": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "call-graph": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "hotness": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "icount": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "imix": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "instr-coverage": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "loop-tracer": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    }
+   }
+  },
+  "trmm": {
+   "base_ok": true,
+   "base_output_identical_across_tiers": true,
+   "controls": {
+    "basic-blocks": {
+     "exit_ok": true,
+     "export_variants_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "probe_memory_identical_to_whamm": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_equals_whamm_report": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "hotness": {
+     "exit_ok": true,
+     "export_variants_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "probe_memory_identical_to_whamm": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_equals_whamm_report": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "instr-coverage": {
+     "exit_ok": true,
+     "export_variants_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "probe_memory_identical_to_whamm": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_equals_whamm_report": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    }
+   },
+   "dense": {
+    "exit_ok": true,
+    "export_variants_ok": true,
+    "ok": true,
+    "output_equals_uninstrumented": true,
+    "program_memory_equals_uninstrumented": true,
+    "same_counters_as_whamm": true
+   },
+   "monitors": {
+    "basic-blocks": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "branches": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "cache-sim": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "call-graph": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "hotness": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "icount": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "imix": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "instr-coverage": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    },
+    "loop-tracer": {
+     "exit_ok": true,
+     "ok": true,
+     "output_equals_uninstrumented": true,
+     "program_memory_equals_uninstrumented": true,
+     "report_all_tiers": true,
+     "report_exit_ok": true,
+     "report_identical_across_tiers": true,
+     "report_nonempty": true
+    }
+   }
+  }
+ }
+}

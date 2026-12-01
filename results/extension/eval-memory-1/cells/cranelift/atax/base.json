@@ -1,0 +1,19 @@
+{
+ "tool": "wt_memory.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "app": "private/src-clone/artifact/resources/suites/polybench/atax.wasm",
+ "app_sha256": "d06dfdb064e42b8cbcf9a842b869982420262be4ff9beab2f38addcdce03a09f",
+ "libs": [],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "memories": {
+  "memory": {
+   "bytes": 8388608,
+   "sha256": "b1385c8b404a1b64dd33b0ea71dd31f0ad93ee80f7fa54b0fc8bb0ce94cecc05"
+  }
+ },
+ "finished_at": "2026-11-30T23:37:20+0530"
+}

@@ -1,0 +1,39 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/out/whamm/hotness/heat-3d-noreport.wasm",
+ "app_sha256": "ffbf48acfd03a7e734582ef4639cc413ee042ceeec5f09e7bc5a24b7891852a9",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 26340250
+  }
+ ],
+ "app_compile_ns": 24367167,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  293625208,
+  293225667,
+  303829542,
+  318529625,
+  302923417,
+  294541084,
+  294945375
+ ],
+ "warmup_ns": [
+  293578667,
+  293244042,
+  293315416
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-12-01T00:25:12+0530"
+}

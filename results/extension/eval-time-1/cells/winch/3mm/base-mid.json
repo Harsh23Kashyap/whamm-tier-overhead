@@ -1,0 +1,32 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/src-clone/artifact/resources/suites/polybench/3mm.wasm",
+ "app_sha256": "402102fe590d5749ba8f2e98a7bb931096220fd9b0571c1b6a2751a918fc9599",
+ "libs": [],
+ "app_compile_ns": 2689167,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  40929500,
+  41743709,
+  41624541,
+  41742583,
+  41443000,
+  41017333,
+  40734625
+ ],
+ "warmup_ns": [
+  41124542,
+  41406125,
+  41283041
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-12-01T00:09:26+0530"
+}

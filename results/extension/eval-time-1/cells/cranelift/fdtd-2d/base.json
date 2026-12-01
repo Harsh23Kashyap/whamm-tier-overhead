@@ -1,0 +1,32 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/src-clone/artifact/resources/suites/polybench/fdtd-2d.wasm",
+ "app_sha256": "4c9b0ec75a55b13020d4c17ddbb917e1e12e99e1c217c02f2f7a74d8545e944a",
+ "libs": [],
+ "app_compile_ns": 5070792,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  9385875,
+  9325416,
+  9215750,
+  9211834,
+  9333542,
+  9435250,
+  9267167
+ ],
+ "warmup_ns": [
+  9241292,
+  9061667,
+  9220292
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-12-01T00:11:28+0530"
+}

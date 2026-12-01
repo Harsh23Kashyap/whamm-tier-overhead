@@ -1,0 +1,31 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-11-30T22:45:17+0530",
+ "files": {
+  "PROTOCOL.md": "c357eb93b01d2fab6a153e460ac481e580950c65595f7fe56adf6b80e440325c",
+  "environment/inputs.lock.json": "b8de7fdb18c4ef68ffe9f2cbdda91bf8aa424d708d3a18e44bf33886779d9a7e",
+  "environment/package-lock.json": "80a8f6d07f0a493f4c40823e49afed576cf0cdf9efb2b0bdcda2eba5a073586d",
+  "environment/package.json": "faaa53268dc0c61e2530077d086e361594d030fd12b7ce6441cd5673fe743af0",
+  "environment/pyproject.toml": "5d31ed0c3fcc2c8bdb90029664fee79baa9633cc37a79eea7908f106db1b47a2",
+  "environment/tools.lock.json": "086f3d473b3f756ea8bede63aa3102708082fe5cf3213e7633cca3b32abffbaa",
+  "environment/uv.lock": "7552942c5840411d63857ec468c789a8bcdd74cc979b4f31528c9f612f8919c7",
+  "environment/whamm-f7ffe1b10f68.Cargo.lock": "31395602e7189d41573ff52a27515000d745e35e52d84a74480663b0c7c921d7",
+  "environment/whamm_core-f7ffe1b10f68.Cargo.lock": "5a92677d8c407ffb196dd011243038524d4404f773d5180613a6257d40cf5ab3",
+  "scripts/eval_analyze.py": "23890fc71ab80a74fe898e1ee6b34b9476cfa1f0b9a1e1e5ddb807c583047acc",
+  "scripts/eval_run.py": "b0768ba287cb3b7b52cde063283a85a4e0f7d04a4870449cbbd2ec598412bfc3",
+  "scripts/instrument.py": "6f6eb5f0aa671c25677d2fc2aafb26f46bf8f32a62aaf4956ea403d78a0ba66d",
+  "scripts/minprobe.py": "867866fe704d16b74fc6e564a0ebdbd9484e4c7f43dc5b4e52abc976b1c325b0",
+  "scripts/protocol_common.py": "88bc0ca935b1a697c750041577e34e58a0938f33a254f7292e261e0e704abc67",
+  "scripts/receipt.py": "7343e4924ff8c441ee3b79ddae8b1e2c19af7f9a5a41853e5c24661dbf97d25a",
+  "scripts/v8_memory.mjs": "dbe7a23058d1791e3265e644d7c2081a56074d93ccbf435a91f6e8ceb4b9a6c9",
+  "scripts/v8_time.mjs": "38ece584f5cf398e463ab9e90e6a773d354abd587dd432818e0ea0885c3c8729",
+  "scripts/wt_memory.py": "fe08aa2ce466a460a3ec278f21ff30e2ff7f8ebf1764b4243dc33343ea4f48ff",
+  "scripts/wt_time.py": "771d17caa6cde86f774d2ed5010cfd450d758c389302ffa5c7e9799b03de8ae1",
+  "tests/fixtures/probe_counters.wat": "f1855596a745b512603e5781fdbb91b67b1f7ce04b945105debf536e69a10656",
+  "tests/fixtures/probe_ok.wat": "a1ee4b139971eef33c9413e77e1398d3ed0f6dba1430b612b6b389fb3e8421a5",
+  "tests/fixtures/probe_shared_local.wat": "a6d71728a6a9822d00f1721c45da2a4440b740111ec67fae446b03606cbaeca3",
+  "tests/test_eval_analyze.py": "d42ec97234745ce74c92ad446a69ace3fc1fe549329197907e09b1cc5949bc6e",
+  "tests/test_eval_run.py": "5de3b1c237eccfdba4ae5396188a909277e7600c66d1e840077fa85f7ae7c0ab",
+  "tests/test_minprobe.py": "c15d114fd2678cf394f2d914f5f2c672052e21d9c07600ec1ee6deb8f71de03c"
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/src-clone/artifact/resources/suites/polybench/doitgen.wasm",
+ "app_sha256": "bf991cbbf8dc54650053667c01e2769f93797f15326e623bc84a6475cf376001",
+ "libs": [],
+ "app_compile_ns": 2654417,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  11337542,
+  11125667,
+  10848125,
+  10610250,
+  10582750,
+  10669792,
+  10658000
+ ],
+ "warmup_ns": [
+  10970667,
+  10687750,
+  10615167
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T23:55:16+0530"
+}

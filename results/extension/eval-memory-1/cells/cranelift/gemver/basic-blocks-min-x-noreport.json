@@ -1,0 +1,33 @@
+{
+ "tool": "wt_memory.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "app": "private/out/control/basic-blocks-min-x/gemver-noreport.wasm",
+ "app_sha256": "b91297a1fef6fdb04289c159bfb41bebf8d5207ecae5fef6e319d5e9dd82f27b",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25"
+  }
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "memories": {
+  "memory": {
+   "bytes": 8388608,
+   "sha256": "cde9c7ef01e4d6bd57736ae186a97fcda4104dd97c74f40ca16a66c837126104"
+  },
+  "mem1": {
+   "bytes": 65536,
+   "sha256": "363408bbc4cdee8d8fb820fc3775a0b103dbc14588ab4af44ba75c781cb75e19"
+  },
+  "mem2": {
+   "bytes": 65536,
+   "sha256": "e763583b95c28d3aae8dd1684f331210227a420c3aa79257d20ad788953b9f47"
+  }
+ },
+ "finished_at": "2026-11-30T23:37:52+0530"
+}

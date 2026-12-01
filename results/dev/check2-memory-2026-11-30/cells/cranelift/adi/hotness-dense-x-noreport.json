@@ -1,0 +1,33 @@
+{
+ "tool": "wt_memory.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "app": "private/out/control/hotness-dense-x/adi-noreport.wasm",
+ "app_sha256": "d7691f90899b0f041d65938257cc17822160e0d55599036a418e6141615d0408",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25"
+  }
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "memories": {
+  "memory": {
+   "bytes": 8388608,
+   "sha256": "22654251b551586c23939407fe4b978e30c92014e47d118ae93e82cb9d8e9c95"
+  },
+  "mem1": {
+   "bytes": 65536,
+   "sha256": "dabe4a12fb26af3bed09d47b2221fb3e963f8e900906ff5b00a2ab53da66c56b"
+  },
+  "mem2": {
+   "bytes": 327680,
+   "sha256": "947ed48d09381a7c4d751fc5464167ea146569c3a81c3b1aad044ea139271e0e"
+  }
+ },
+ "finished_at": "2026-11-30T22:13:00+0530"
+}

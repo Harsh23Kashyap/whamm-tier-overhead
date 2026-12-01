@@ -1,0 +1,1939 @@
+{
+ "runs": [
+  "results/preflight/correct-2026-11-30",
+  "results/preflight/correct-pulley-2026-11-30"
+ ],
+ "pairs": 95,
+ "failed": [],
+ "passed": true,
+ "checks": [
+  {
+   "program": "adi",
+   "variant": "base",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "ok": true
+  },
+  {
+   "program": "adi",
+   "variant": "basic-blocks-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "adi",
+   "variant": "basic-blocks-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    1247
+   ],
+   "stdout_bytes": [
+    106128
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "adi",
+   "variant": "branches-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "adi",
+   "variant": "branches-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    623
+   ],
+   "stdout_bytes": [
+    52990
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "adi",
+   "variant": "cache-sim-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "adi",
+   "variant": "cache-sim-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    5
+   ],
+   "stdout_bytes": [
+    290
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "adi",
+   "variant": "call-graph-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "adi",
+   "variant": "call-graph-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    10
+   ],
+   "stdout_bytes": [
+    126
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "adi",
+   "variant": "hotness-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "adi",
+   "variant": "hotness-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    9622
+   ],
+   "stdout_bytes": [
+    864830
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "adi",
+   "variant": "icount-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "adi",
+   "variant": "icount-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    4
+   ],
+   "stdout_bytes": [
+    235
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "adi",
+   "variant": "imix-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "adi",
+   "variant": "imix-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    18
+   ],
+   "stdout_bytes": [
+    990
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "adi",
+   "variant": "instr-coverage-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "adi",
+   "variant": "instr-coverage-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    9622
+   ],
+   "stdout_bytes": [
+    927995
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "adi",
+   "variant": "loop-tracer-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "adi",
+   "variant": "loop-tracer-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    16
+   ],
+   "stdout_bytes": [
+    1699
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "gesummv",
+   "variant": "base",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "ok": true
+  },
+  {
+   "program": "gesummv",
+   "variant": "basic-blocks-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "gesummv",
+   "variant": "basic-blocks-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    1290
+   ],
+   "stdout_bytes": [
+    109777
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "gesummv",
+   "variant": "branches-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "gesummv",
+   "variant": "branches-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    629
+   ],
+   "stdout_bytes": [
+    53499
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "gesummv",
+   "variant": "cache-sim-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "gesummv",
+   "variant": "cache-sim-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    5
+   ],
+   "stdout_bytes": [
+    285
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "gesummv",
+   "variant": "call-graph-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "gesummv",
+   "variant": "call-graph-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    10
+   ],
+   "stdout_bytes": [
+    127
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "gesummv",
+   "variant": "hotness-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "gesummv",
+   "variant": "hotness-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    9901
+   ],
+   "stdout_bytes": [
+    888314
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "gesummv",
+   "variant": "icount-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "gesummv",
+   "variant": "icount-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    4
+   ],
+   "stdout_bytes": [
+    233
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "gesummv",
+   "variant": "imix-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "gesummv",
+   "variant": "imix-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    18
+   ],
+   "stdout_bytes": [
+    977
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "gesummv",
+   "variant": "instr-coverage-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "gesummv",
+   "variant": "instr-coverage-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    9901
+   ],
+   "stdout_bytes": [
+    955735
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "gesummv",
+   "variant": "loop-tracer-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "gesummv",
+   "variant": "loop-tracer-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    14
+   ],
+   "stdout_bytes": [
+    972
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "lu",
+   "variant": "base",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "ok": true
+  },
+  {
+   "program": "lu",
+   "variant": "basic-blocks-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "lu",
+   "variant": "basic-blocks-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    1257
+   ],
+   "stdout_bytes": [
+    107023
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "lu",
+   "variant": "branches-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "lu",
+   "variant": "branches-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    621
+   ],
+   "stdout_bytes": [
+    52851
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "lu",
+   "variant": "cache-sim-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "lu",
+   "variant": "cache-sim-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    5
+   ],
+   "stdout_bytes": [
+    291
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "lu",
+   "variant": "call-graph-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "lu",
+   "variant": "call-graph-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    11
+   ],
+   "stdout_bytes": [
+    138
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "lu",
+   "variant": "hotness-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "lu",
+   "variant": "hotness-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    9497
+   ],
+   "stdout_bytes": [
+    853756
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "lu",
+   "variant": "icount-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "lu",
+   "variant": "icount-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    4
+   ],
+   "stdout_bytes": [
+    236
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "lu",
+   "variant": "imix-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "lu",
+   "variant": "imix-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    18
+   ],
+   "stdout_bytes": [
+    993
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "lu",
+   "variant": "instr-coverage-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "lu",
+   "variant": "instr-coverage-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    9497
+   ],
+   "stdout_bytes": [
+    915990
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "lu",
+   "variant": "loop-tracer-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "lu",
+   "variant": "loop-tracer-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    1599
+   ],
+   "stdout_bytes": [
+    265329
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "syr2k",
+   "variant": "base",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "ok": true
+  },
+  {
+   "program": "syr2k",
+   "variant": "basic-blocks-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "syr2k",
+   "variant": "basic-blocks-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    1312
+   ],
+   "stdout_bytes": [
+    111667
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "syr2k",
+   "variant": "branches-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "syr2k",
+   "variant": "branches-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    641
+   ],
+   "stdout_bytes": [
+    54539
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "syr2k",
+   "variant": "cache-sim-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "syr2k",
+   "variant": "cache-sim-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    5
+   ],
+   "stdout_bytes": [
+    288
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "syr2k",
+   "variant": "call-graph-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "syr2k",
+   "variant": "call-graph-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    10
+   ],
+   "stdout_bytes": [
+    126
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "syr2k",
+   "variant": "hotness-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "syr2k",
+   "variant": "hotness-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    10080
+   ],
+   "stdout_bytes": [
+    904843
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "syr2k",
+   "variant": "icount-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "syr2k",
+   "variant": "icount-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    4
+   ],
+   "stdout_bytes": [
+    235
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "syr2k",
+   "variant": "imix-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "syr2k",
+   "variant": "imix-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    18
+   ],
+   "stdout_bytes": [
+    986
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "syr2k",
+   "variant": "instr-coverage-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "syr2k",
+   "variant": "instr-coverage-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    10080
+   ],
+   "stdout_bytes": [
+    972845
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "syr2k",
+   "variant": "loop-tracer-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "syr2k",
+   "variant": "loop-tracer-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    490
+   ],
+   "stdout_bytes": [
+    77278
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "trmm",
+   "variant": "base",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "ok": true
+  },
+  {
+   "program": "trmm",
+   "variant": "basic-blocks-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "trmm",
+   "variant": "basic-blocks-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    1316
+   ],
+   "stdout_bytes": [
+    112014
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "trmm",
+   "variant": "branches-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "trmm",
+   "variant": "branches-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    641
+   ],
+   "stdout_bytes": [
+    54528
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "trmm",
+   "variant": "cache-sim-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "trmm",
+   "variant": "cache-sim-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    5
+   ],
+   "stdout_bytes": [
+    287
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "trmm",
+   "variant": "call-graph-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "trmm",
+   "variant": "call-graph-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    10
+   ],
+   "stdout_bytes": [
+    126
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "trmm",
+   "variant": "hotness-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "trmm",
+   "variant": "hotness-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    10105
+   ],
+   "stdout_bytes": [
+    907026
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "trmm",
+   "variant": "icount-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "trmm",
+   "variant": "icount-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    4
+   ],
+   "stdout_bytes": [
+    235
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "trmm",
+   "variant": "imix-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "trmm",
+   "variant": "imix-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    18
+   ],
+   "stdout_bytes": [
+    983
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "trmm",
+   "variant": "instr-coverage-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "trmm",
+   "variant": "instr-coverage-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "pulley",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    10105
+   ],
+   "stdout_bytes": [
+    975320
+   ],
+   "prints_report": true,
+   "ok": true
+  },
+  {
+   "program": "trmm",
+   "variant": "loop-tracer-noreport",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    0
+   ],
+   "stdout_bytes": [
+    0
+   ],
+   "matches_uninstrumented_output": true,
+   "ok": true
+  },
+  {
+   "program": "trmm",
+   "variant": "loop-tracer-report",
+   "tiers": [
+    "cranelift",
+    "liftoff",
+    "turbofan",
+    "winch"
+   ],
+   "identical_across_tiers": true,
+   "exit_ok": true,
+   "stdout_lines": [
+    602
+   ],
+   "stdout_bytes": [
+    65669
+   ],
+   "prints_report": true,
+   "ok": true
+  }
+ ]
+}

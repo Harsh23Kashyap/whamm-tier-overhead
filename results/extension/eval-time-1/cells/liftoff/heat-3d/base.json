@@ -1,0 +1,37 @@
+{
+ "timer": "v8_time.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--expose-gc",
+  "--no-wasm-lazy-compilation",
+  "--liftoff-only"
+ ],
+ "tier": "liftoff",
+ "app": "private/src-clone/artifact/resources/suites/polybench/heat-3d.wasm",
+ "app_sha256": "cba962d57f1bb3208aec2e15ced7543b68e7f8e9e53aa99e6f50116f621560c9",
+ "libs": [],
+ "app_compile_ns": 1042666,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  33576333,
+  33703208,
+  33583792,
+  33663625,
+  34105791,
+  33515125,
+  33772750
+ ],
+ "warmup_ns": [
+  33564792,
+  33370333,
+  33841042
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T18:51:27.025Z"
+}

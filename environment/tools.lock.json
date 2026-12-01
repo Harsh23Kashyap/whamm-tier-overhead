@@ -1,0 +1,39 @@
+{
+ "note": "Pinned release binaries. fetch_tools.py downloads each file into the shared cache, refuses a sha256 mismatch and unpacks it. Digests are the ones GitHub publishes for each release asset, checked again after download.",
+ "cache_dir": "../../../cache",
+ "binaries": [
+  {
+   "name": "wasmtime",
+   "version": "51.0.0",
+   "url": "https://github.com/bytecodealliance/wasmtime/releases/download/v51.0.0/wasmtime-v51.0.0-aarch64-macos.tar.xz",
+   "file": "wasmtime-v51.0.0-aarch64-macos.tar.xz",
+   "sha256": "61dd882b44bcf854b301518781f407b9f6db4c6bd157a55f8f44b1f1357f93dc",
+   "unpacks_to": "wasmtime-v51.0.0-aarch64-macos",
+   "executable": "wasmtime-v51.0.0-aarch64-macos/wasmtime",
+   "license": "Apache-2.0 WITH LLVM-exception"
+  },
+  {
+   "name": "wasm-tools",
+   "version": "1.263.0",
+   "url": "https://github.com/bytecodealliance/wasm-tools/releases/download/v1.263.0/wasm-tools-1.263.0-aarch64-macos.tar.gz",
+   "file": "wasm-tools-1.263.0-aarch64-macos.tar.gz",
+   "sha256": "b568f04746a699c4068b8d751779b60b501cf2cab6d259a3bc973eb5eeb1f62b",
+   "unpacks_to": "wasm-tools-1.263.0-aarch64-macos",
+   "executable": "wasm-tools-1.263.0-aarch64-macos/wasm-tools",
+   "license": "Apache-2.0 WITH LLVM-exception"
+  }
+ ],
+ "rust": {
+  "toolchain": "1.97.1",
+  "profile": "minimal",
+  "targets": ["aarch64-apple-darwin", "wasm32-wasip1"],
+  "rustup_home": "../../../cache/rustup",
+  "cargo_home": "../../../cache/cargo-home"
+ },
+ "system": {
+  "node": "24.18.0 (Homebrew node@24), V8 13.6.233.17-node.50",
+  "python": "3.14.6 (Homebrew)",
+  "uv": "0.11.31 (Homebrew)",
+  "rustup": "1.29.0"
+ }
+}

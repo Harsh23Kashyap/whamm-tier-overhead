@@ -1,0 +1,32 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/src-clone/artifact/resources/suites/polybench/atax.wasm",
+ "app_sha256": "d06dfdb064e42b8cbcf9a842b869982420262be4ff9beab2f38addcdce03a09f",
+ "libs": [],
+ "app_compile_ns": 5728667,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  429125,
+  419542,
+  434792,
+  412208,
+  410167,
+  416500,
+  409375
+ ],
+ "warmup_ns": [
+  519125,
+  436666,
+  434125
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T23:54:48+0530"
+}

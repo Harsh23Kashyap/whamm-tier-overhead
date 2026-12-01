@@ -1,0 +1,37 @@
+{
+ "timer": "v8_time.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--expose-gc",
+  "--no-wasm-lazy-compilation",
+  "--no-liftoff"
+ ],
+ "tier": "turbofan",
+ "app": "private/src-clone/artifact/resources/suites/polybench/gramschmidt.wasm",
+ "app_sha256": "a4ede00a4210e90688df11716e8f4f8853b523c06406c0a61d9c181fbbc3e0af",
+ "libs": [],
+ "app_compile_ns": 26323292,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  10370667,
+  10230125,
+  10115500,
+  10025375,
+  10009500,
+  9983625,
+  9987458
+ ],
+ "warmup_ns": [
+  10518250,
+  10169417,
+  10231583
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T18:34:03.400Z"
+}

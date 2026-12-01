@@ -1,0 +1,37 @@
+{
+ "timer": "v8_time.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--expose-gc",
+  "--no-wasm-lazy-compilation",
+  "--no-liftoff"
+ ],
+ "tier": "turbofan",
+ "app": "private/src-clone/artifact/resources/suites/polybench/jacobi-1d.wasm",
+ "app_sha256": "9078ddbe1ec4efdfb60d1f6c7729fb3dd4453d20ab0bd9ec2cd492f749f066b4",
+ "libs": [],
+ "app_compile_ns": 16909416,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  53125,
+  54375,
+  44333,
+  47916,
+  52542,
+  54125,
+  77834
+ ],
+ "warmup_ns": [
+  126750,
+  49000,
+  52250
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T18:23:32.074Z"
+}

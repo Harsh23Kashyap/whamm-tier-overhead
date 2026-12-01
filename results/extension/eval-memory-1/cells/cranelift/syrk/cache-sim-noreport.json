@@ -1,0 +1,30 @@
+{
+ "tool": "wt_memory.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "app": "private/out/whamm/cache-sim/syrk-noreport.wasm",
+ "app_sha256": "e8f8bbcbc9e3fad7c631c2470605b58c2735924dfbaa28e4ad200e67ccbfa1df",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25"
+  },
+  {
+   "name": "cache",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/cache.wasm",
+   "sha256": "691d64405a2955300b699ecbe371c7ec3b85549c8f8be60fd39522cb15b3bb6a"
+  }
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "memories": {
+  "memory": {
+   "bytes": 8388608,
+   "sha256": "b37734492bd8388edbf5c0273f093a8a6bd61807e0af354f4c5f53032427a68f"
+  }
+ },
+ "finished_at": "2026-11-30T23:38:21+0530"
+}

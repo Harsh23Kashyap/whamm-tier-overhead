@@ -1,0 +1,44 @@
+{
+ "timer": "v8_time.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--expose-gc",
+  "--no-wasm-lazy-compilation",
+  "--liftoff-only"
+ ],
+ "tier": "liftoff",
+ "app": "private/out/whamm/basic-blocks/seidel-2d-noreport.wasm",
+ "app_sha256": "eafc1b75c84648570abbb8eb10ec9235c76403a4a7bb223e076a059c63743716",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 2502625
+  }
+ ],
+ "app_compile_ns": 437042,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  143737833,
+  144139375,
+  143080167,
+  144875917,
+  148019500,
+  142951500,
+  141665125
+ ],
+ "warmup_ns": [
+  143889375,
+  143457416,
+  143468625
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T18:49:45.646Z"
+}

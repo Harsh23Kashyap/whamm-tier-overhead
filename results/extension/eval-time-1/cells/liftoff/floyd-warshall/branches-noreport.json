@@ -1,0 +1,44 @@
+{
+ "timer": "v8_time.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--expose-gc",
+  "--no-wasm-lazy-compilation",
+  "--liftoff-only"
+ ],
+ "tier": "liftoff",
+ "app": "private/out/whamm/branches/floyd-warshall-noreport.wasm",
+ "app_sha256": "9d0d41e5ec4fe73d2d050b0474c90cd54f61a0fce3396d93608d91a9da582f7e",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 3520709
+  }
+ ],
+ "app_compile_ns": 394625,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  226539834,
+  223266666,
+  226935167,
+  222892750,
+  226654750,
+  223574250,
+  226549375
+ ],
+ "warmup_ns": [
+  224418500,
+  226157250,
+  227437291
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T19:16:30.944Z"
+}

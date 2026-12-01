@@ -1,0 +1,44 @@
+{
+ "timer": "v8_time.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--expose-gc",
+  "--no-wasm-lazy-compilation",
+  "--no-liftoff"
+ ],
+ "tier": "turbofan",
+ "app": "private/out/control/instr-coverage-min/syr2k-noreport.wasm",
+ "app_sha256": "1d1494092cf74e9e9b2b0fb49ebde86377f6920b1004377dc93eb4b5c985b55f",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 85729209
+  }
+ ],
+ "app_compile_ns": 36990125,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  51699000,
+  51567209,
+  51708958,
+  51685792,
+  51758250,
+  51606792,
+  51514459
+ ],
+ "warmup_ns": [
+  51647959,
+  51614459,
+  51791250
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T16:47:23.766Z"
+}

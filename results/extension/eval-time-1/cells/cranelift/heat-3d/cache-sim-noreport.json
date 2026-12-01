@@ -1,0 +1,45 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/out/whamm/cache-sim/heat-3d-noreport.wasm",
+ "app_sha256": "d038b866569536fe272cea3c8702b2e8e577d625336565568e2570abb794e521",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 24059417
+  },
+  {
+   "name": "cache",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/cache.wasm",
+   "sha256": "691d64405a2955300b699ecbe371c7ec3b85549c8f8be60fd39522cb15b3bb6a",
+   "compile_ns": 8118416
+  }
+ ],
+ "app_compile_ns": 10222792,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  1057102083,
+  1082494375,
+  1085751500,
+  1094581583,
+  1079878334,
+  1047328458,
+  1051334709
+ ],
+ "warmup_ns": [
+  1077795542,
+  1047550750,
+  1065944791
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-12-01T00:23:35+0530"
+}

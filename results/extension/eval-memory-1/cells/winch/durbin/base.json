@@ -1,0 +1,19 @@
+{
+ "tool": "wt_memory.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "app": "private/src-clone/artifact/resources/suites/polybench/durbin.wasm",
+ "app_sha256": "c30b8022103b08f3358e030f8e85ae895cbed1278773d2965a475e0d49f67fe7",
+ "libs": [],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "memories": {
+  "memory": {
+   "bytes": 8388608,
+   "sha256": "9eca9d43fd5b173ea0add8035a416b3e47676b1c86c230eb3641862328f1add8"
+  }
+ },
+ "finished_at": "2026-11-30T23:36:21+0530"
+}

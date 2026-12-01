@@ -1,0 +1,13 @@
+{
+ "violations": [],
+ "incomplete": [
+  {
+   "id": "color-contrast",
+   "nodes": 40
+  },
+  {
+   "id": "th-has-data-cells",
+   "nodes": 1
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "tool": "v8_memory.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--no-wasm-lazy-compilation",
+  "--no-liftoff"
+ ],
+ "tier": "turbofan",
+ "app": "private/out/control/hotness-dense-x/bicg-noreport.wasm",
+ "app_sha256": "37c9ee0e53cef465bd2b89ff3a65909d3f5b1dc958385b4b23dbe4c64e7027db",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25"
+  }
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "memories": {
+  "memory": {
+   "bytes": 8388608,
+   "sha256": "45e8f8dac0336491ffebccd8365407140421f818aef2108bc0d03caa5bfd7812"
+  },
+  "mem1": {
+   "bytes": 65536,
+   "sha256": "72a91ac515914978787bef0f2b1672f2e97b713720183801171b2c63b651b915"
+  },
+  "mem2": {
+   "bytes": 327680,
+   "sha256": "9902403c52fc6800c4c933144a56a19f0398aa4cc05cf5806aa42a6fd690029a"
+  }
+ },
+ "finished_at": "2026-11-30T18:06:55.006Z"
+}

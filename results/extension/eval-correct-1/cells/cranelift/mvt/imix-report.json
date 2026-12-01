@@ -1,0 +1,29 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/out/whamm/imix/mvt-report.wasm",
+ "app_sha256": "ad717234d2baaa0f0ad61157c7a4759aac95e811310e438d8db08b3b8b1c02f4",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 25327125
+  }
+ ],
+ "app_compile_ns": 20226417,
+ "warmup": 0,
+ "runs": 1,
+ "run_ns": [
+  3683833
+ ],
+ "warmup_ns": [],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T23:08:26+0530"
+}

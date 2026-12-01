@@ -1,0 +1,32 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/src-clone/artifact/resources/suites/polybench/atax.wasm",
+ "app_sha256": "d06dfdb064e42b8cbcf9a842b869982420262be4ff9beab2f38addcdce03a09f",
+ "libs": [],
+ "app_compile_ns": 2390750,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  874333,
+  886417,
+  861666,
+  888250,
+  866500,
+  884833,
+  874292
+ ],
+ "warmup_ns": [
+  994791,
+  884666,
+  881750
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T23:54:40+0530"
+}

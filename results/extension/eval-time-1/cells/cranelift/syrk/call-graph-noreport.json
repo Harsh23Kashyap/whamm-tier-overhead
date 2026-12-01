@@ -1,0 +1,39 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/out/whamm/call-graph/syrk-noreport.wasm",
+ "app_sha256": "aff5ab45b3feafa8e3e164e987c9f5ecf3958a370f5fbc36576d9c3352b81a2a",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 22254291
+  }
+ ],
+ "app_compile_ns": 7207417,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  3420625,
+  3428917,
+  3431084,
+  3438125,
+  3467584,
+  3434875,
+  3474875
+ ],
+ "warmup_ns": [
+  3586000,
+  3465917,
+  3455791
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T23:57:08+0530"
+}

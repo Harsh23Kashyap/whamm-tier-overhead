@@ -1,0 +1,19 @@
+{
+ "tool": "wt_memory.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "app": "private/src-clone/artifact/resources/suites/polybench/fdtd-2d.wasm",
+ "app_sha256": "4c9b0ec75a55b13020d4c17ddbb917e1e12e99e1c217c02f2f7a74d8545e944a",
+ "libs": [],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "memories": {
+  "memory": {
+   "bytes": 8388608,
+   "sha256": "db0221636ee5b4a304e415a9ce41144a5b45d0d8d8db11ef57042ad4dfc6430f"
+  }
+ },
+ "finished_at": "2026-11-30T23:42:37+0530"
+}

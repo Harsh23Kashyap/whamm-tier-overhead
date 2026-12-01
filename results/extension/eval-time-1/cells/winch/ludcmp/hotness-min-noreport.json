@@ -1,0 +1,39 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/out/control/hotness-min/ludcmp-noreport.wasm",
+ "app_sha256": "ee3ff8a5ac5d3114e3105b1d542a53b28402543d3a3df5fffe479caf3d73cccf",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 8650708
+  }
+ ],
+ "app_compile_ns": 3531500,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  1124051291,
+  1417866708,
+  1171608000,
+  1108722500,
+  1119998500,
+  1120724959,
+  1126626250
+ ],
+ "warmup_ns": [
+  1120318208,
+  1110160292,
+  1108004542
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-12-01T00:38:24+0530"
+}

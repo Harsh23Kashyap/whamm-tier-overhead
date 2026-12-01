@@ -1,0 +1,25 @@
+{
+ "tool": "wt_memory.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "app": "private/out/control/instr-coverage-min/cholesky-noreport.wasm",
+ "app_sha256": "70bf74768b0d2f2786ecd0176100b685d51b4bca7424259c94c4f6caa41e34b0",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25"
+  }
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "memories": {
+  "memory": {
+   "bytes": 8388608,
+   "sha256": "10ef8b0c71bce27ea7c35adda26180c8793661c4c06c7f88050da8c94f1f89e6"
+  }
+ },
+ "finished_at": "2026-11-30T23:45:36+0530"
+}

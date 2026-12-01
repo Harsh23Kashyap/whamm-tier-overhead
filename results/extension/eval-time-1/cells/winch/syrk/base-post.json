@@ -1,0 +1,32 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/src-clone/artifact/resources/suites/polybench/syrk.wasm",
+ "app_sha256": "5a98f16de3a1d00851f7d2d75530849dc82b5f9a7f80a8f27d85d331339f51cb",
+ "libs": [],
+ "app_compile_ns": 2585666,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  11548042,
+  11538709,
+  11529167,
+  11535125,
+  11539292,
+  11524458,
+  11322959
+ ],
+ "warmup_ns": [
+  11675625,
+  11597834,
+  11550542
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T23:57:14+0530"
+}

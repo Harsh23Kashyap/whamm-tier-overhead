@@ -1,0 +1,19 @@
+{
+ "disposition": "non-match reported",
+ "affected_claims": [
+  "C6",
+  "C14",
+  "C15",
+  "C16"
+ ],
+ "decided": "orchestrator, 1 Dec 2026",
+ "rerun_record": "results/rerun.json",
+ "rerun_record_sha256": "53f3633fd8c411b45319b9c150f921ac4f4c61e177490dbb7ddf143346e872f5",
+ "retried": false,
+ "non_matching_rules": [
+  "label of each of the 8 primary cells: wasmtime/instr-coverage lower in the first run, inconclusive in the rerun (discordant-pair floor)",
+  "every report and stdout hash: 8 of 3264 differ, the instr-coverage report and minimal-probe report of symm on 4 tiers (AMENDMENT-1, Whamm report-module build)",
+  "every M3 value within 0.10 in log terms: basic-blocks G on Winch (1.584 against 2.000) and Liftoff (1.559 against 1.776), descriptive values without a test"
+ ],
+ "note": "results/rerun.json is the first rerun record and is not edited. FINDINGS.md states the non-match beside each affected result, and no affected claim is labelled fresh reproduced."
+}

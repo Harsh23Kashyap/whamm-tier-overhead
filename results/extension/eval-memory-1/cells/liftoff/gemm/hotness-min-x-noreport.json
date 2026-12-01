@@ -1,0 +1,39 @@
+{
+ "tool": "v8_memory.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--no-wasm-lazy-compilation",
+  "--liftoff-only"
+ ],
+ "tier": "liftoff",
+ "app": "private/out/control/hotness-min-x/gemm-noreport.wasm",
+ "app_sha256": "1b7cb7104068a712cd56468a130ee7ec71e5c2cff7c2ed31467d7fc665ef7a6e",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25"
+  }
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "memories": {
+  "memory": {
+   "bytes": 8388608,
+   "sha256": "254276e775c9c3461d4500d4dca320b0199bd80e0828667d0de979908bf1381e"
+  },
+  "mem1": {
+   "bytes": 65536,
+   "sha256": "fa4ed041bc0eba67fd5f5cc474dfc6536ee8aabcbbdeff580283d241c1d2dcd9"
+  },
+  "mem2": {
+   "bytes": 327680,
+   "sha256": "2d7b260b54f7d6c1ea6f06c822f8f34c664ffabd9323b14f28e1dcad78c1c18d"
+  }
+ },
+ "finished_at": "2026-11-30T18:10:00.520Z"
+}

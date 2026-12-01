@@ -1,0 +1,69 @@
+{
+ "label": "actual local execution, static code size, development slice",
+ "program": "gesummv",
+ "probe_sites": {
+  "hotness": 9898,
+  "basic-blocks": 1287,
+  "instr-coverage": 9898,
+  "icount": 9898,
+  "imix": 9898
+ },
+ "instructions": {
+  "base/winch": 17271,
+  "base/cranelift": 6786,
+  "base/liftoff": 12931,
+  "base/turbofan": 36620,
+  "icount/winch": 46483,
+  "icount/cranelift": 26593,
+  "icount/liftoff": 62210,
+  "icount/turbofan": 74531,
+  "imix/winch": 46756,
+  "imix/cranelift": 28312,
+  "imix/liftoff": 62371,
+  "imix/turbofan": 133039,
+  "hotness/winch": 181888,
+  "hotness/cranelift": 69634,
+  "hotness/liftoff": 81771,
+  "hotness/turbofan": 140028,
+  "basic-blocks/winch": 38491,
+  "basic-blocks/cranelift": 12210,
+  "basic-blocks/liftoff": 21924,
+  "basic-blocks/turbofan": 45759,
+  "instr-coverage/winch": 120388,
+  "instr-coverage/cranelift": 34983,
+  "instr-coverage/liftoff": 55992,
+  "instr-coverage/turbofan": 95656
+ },
+ "per_probe": {
+  "icount": {
+   "winch": 2.9513032935946657,
+   "cranelift": 2.0011113356233583,
+   "liftoff": 4.9786825621337645,
+   "turbofan": 3.830167710648616
+  },
+  "imix": {
+   "winch": 2.978884623156193,
+   "cranelift": 2.174782784400889,
+   "liftoff": 4.994948474439281,
+   "turbofan": 9.741260860779956
+  },
+  "hotness": {
+   "winch": 16.631339664578704,
+   "cranelift": 6.349565568801778,
+   "liftoff": 6.954940391998384,
+   "turbofan": 10.447363103657304
+  },
+  "basic-blocks": {
+   "winch": 16.487956487956488,
+   "cranelift": 4.214452214452215,
+   "liftoff": 6.987567987567988,
+   "turbofan": 7.101010101010101
+  },
+  "instr-coverage": {
+   "winch": 10.417963224893917,
+   "cranelift": 2.848757324712063,
+   "liftoff": 4.350474843402708,
+   "turbofan": 5.964437260052536
+  }
+ }
+}

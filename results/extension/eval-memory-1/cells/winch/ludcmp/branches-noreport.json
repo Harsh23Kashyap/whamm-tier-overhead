@@ -1,0 +1,25 @@
+{
+ "tool": "wt_memory.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "app": "private/out/whamm/branches/ludcmp-noreport.wasm",
+ "app_sha256": "17914f907a5ba70696ae626c8bdad5c9c23df0a2d488c9fd1179f729e6640951",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25"
+  }
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "memories": {
+  "memory": {
+   "bytes": 8388608,
+   "sha256": "a566689bade7daa2f489e7af15c76d44ecd5651cdad391d7d7ef754477118b85"
+  }
+ },
+ "finished_at": "2026-11-30T23:48:29+0530"
+}

@@ -1,0 +1,45 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/out/whamm/loop-tracer/3mm-noreport.wasm",
+ "app_sha256": "4f5b2cca35ae23e23d41205a2c55e1a25e1a67ce11add021ba2e5162d7c797b6",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 32891417
+  },
+  {
+   "name": "tracer",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/tracer.wasm",
+   "sha256": "fb95747ce39b8a1321798a5f4e6bc6ae6cd4851fcd4806858f19cba86d563a96",
+   "compile_ns": 24506792
+  }
+ ],
+ "app_compile_ns": 5765042,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  98691792,
+  99085042,
+  99175792,
+  99264333,
+  99882333,
+  98802833,
+  98808041
+ ],
+ "warmup_ns": [
+  103052458,
+  106124458,
+  99914042
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-12-01T00:09:51+0530"
+}

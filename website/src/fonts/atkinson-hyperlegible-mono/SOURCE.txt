@@ -1,0 +1,12 @@
+Font: Atkinson Hyperlegible Mono
+Designer: Braille Institute, Applied Design Works, Elliott Scott, Megan Eiswerth, Letters From Sweden
+Licence: SIL Open Font License 1.1 (ofl/)
+Licence file: LICENSE (the SIL Open Font License 1.1 text as distributed with the font, OFL.txt upstream)
+Source: https://fonts.google.com/specimen/Atkinson+Hyperlegible+Mono
+CSS2 request: https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@200..800&display=swap
+Retrieved: 2026-12-01 (UTC) from the Google Fonts CSS2 API
+Files:
+  atkinson-hyperlegible-mono-normal-200-800-latin.woff2  (normal 200 800, latin)
+  LICENSE  (licence)
+
+Licence reminder: keep the licence file with the fonts; do not sell the fonts on their own.

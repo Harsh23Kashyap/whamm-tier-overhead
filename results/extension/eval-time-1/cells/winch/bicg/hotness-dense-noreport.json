@@ -1,0 +1,39 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/out/control/hotness-dense/bicg-noreport.wasm",
+ "app_sha256": "3ed3d15855eddef614a868e8a5a0a2863f5805012e97781c3744e1f49cab19dc",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 12350166
+  }
+ ],
+ "app_compile_ns": 3011333,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  4722250,
+  4743167,
+  5056792,
+  4737792,
+  4710792,
+  4687875,
+  4752750
+ ],
+ "warmup_ns": [
+  4905083,
+  4716459,
+  4802541
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T23:54:14+0530"
+}

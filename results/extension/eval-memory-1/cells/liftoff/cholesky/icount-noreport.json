@@ -1,0 +1,31 @@
+{
+ "tool": "v8_memory.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--no-wasm-lazy-compilation",
+  "--liftoff-only"
+ ],
+ "tier": "liftoff",
+ "app": "private/out/whamm/icount/cholesky-noreport.wasm",
+ "app_sha256": "2247a8e84a1befeed3cba1f7386745f299b241c72e786146806f34f4e931f514",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25"
+  }
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "memories": {
+  "memory": {
+   "bytes": 8388608,
+   "sha256": "10ef8b0c71bce27ea7c35adda26180c8793661c4c06c7f88050da8c94f1f89e6"
+  }
+ },
+ "finished_at": "2026-11-30T18:16:11.566Z"
+}

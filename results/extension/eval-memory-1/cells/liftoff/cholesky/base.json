@@ -1,0 +1,25 @@
+{
+ "tool": "v8_memory.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--no-wasm-lazy-compilation",
+  "--liftoff-only"
+ ],
+ "tier": "liftoff",
+ "app": "private/src-clone/artifact/resources/suites/polybench/cholesky.wasm",
+ "app_sha256": "d67f516f6d6d208e8370b72ad9559b9b37bdc933819635456c3d4358ea4adac8",
+ "libs": [],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "memories": {
+  "memory": {
+   "bytes": 8388608,
+   "sha256": "10ef8b0c71bce27ea7c35adda26180c8793661c4c06c7f88050da8c94f1f89e6"
+  }
+ },
+ "finished_at": "2026-11-30T18:15:33.415Z"
+}

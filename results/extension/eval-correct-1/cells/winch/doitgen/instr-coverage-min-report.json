@@ -1,0 +1,29 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/out/control/instr-coverage-min/doitgen-report.wasm",
+ "app_sha256": "e17b6909bd045a2d7ac20b6f590e9b6e903a93b4b4a8c5238972c2ae12a1b7dc",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 8445500
+  }
+ ],
+ "app_compile_ns": 2258250,
+ "warmup": 0,
+ "runs": 1,
+ "run_ns": [
+  231651833
+ ],
+ "warmup_ns": [],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T23:09:06+0530"
+}

@@ -1,0 +1,37 @@
+{
+ "timer": "v8_time.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--expose-gc",
+  "--no-wasm-lazy-compilation",
+  "--liftoff-only"
+ ],
+ "tier": "liftoff",
+ "app": "private/src-clone/artifact/resources/suites/polybench/cholesky.wasm",
+ "app_sha256": "d67f516f6d6d208e8370b72ad9559b9b37bdc933819635456c3d4358ea4adac8",
+ "libs": [],
+ "app_compile_ns": 418792,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  108599458,
+  112355209,
+  112270500,
+  109055250,
+  112239791,
+  116017583,
+  112631583
+ ],
+ "warmup_ns": [
+  110324166,
+  111923625,
+  111614875
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T18:57:43.398Z"
+}

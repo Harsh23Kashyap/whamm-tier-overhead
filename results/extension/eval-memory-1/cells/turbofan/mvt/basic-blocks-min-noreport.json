@@ -1,0 +1,31 @@
+{
+ "tool": "v8_memory.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--no-wasm-lazy-compilation",
+  "--no-liftoff"
+ ],
+ "tier": "turbofan",
+ "app": "private/out/control/basic-blocks-min/mvt-noreport.wasm",
+ "app_sha256": "a3b9a5ed3ce151958a59bba5c5286abfd3d6a65077e7aa5e714923b730a78dc3",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25"
+  }
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "memories": {
+  "memory": {
+   "bytes": 8388608,
+   "sha256": "4b971236ea827d610d18cbe11257305d3c7248d9b5843a84aa098e54c37a350a"
+  }
+ },
+ "finished_at": "2026-11-30T18:07:00.132Z"
+}

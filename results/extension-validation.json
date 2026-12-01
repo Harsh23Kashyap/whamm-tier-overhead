@@ -1,0 +1,763 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "scope": "PROTOCOL.md, Validation scope; S3 compile-time summaries are outside it and are not compared",
+ "independence": "Written by a separate agent from PROTOCOL.md, the raw outputs and the paper's RO definition, and run on the first outputs before that agent opened any producer script. It imports no producer module and reuses no producer code; its bootstrap streams use their own seeds. Points the protocol leaves open (base-cell drift over the usable base cells, discordance envelopes from the geometric means of each base cell's fastest and slowest run, the order of exclusion reasons) were fixed before the first comparison. The agent had read the stage 9 summary in CONTINUATION.md, so it was not blind to the claimed results. Separate context, not independent replication.",
+ "inputs": {
+  "PROTOCOL.md": "c357eb93b01d2fab6a153e460ac481e580950c65595f7fe56adf6b80e440325c",
+  "AMENDMENT-1.md": "a72ced4309cb8d3b4188bb65ef2f5b57b2874149444de94416cbe5f8e6561805",
+  "results/freeze.json": "fe67d10dbe853aeff4f9549ab5c936a67a8e943b8abed68cd8c64ded5c6b5e42",
+  "environment/inputs.lock.json": "b8de7fdb18c4ef68ffe9f2cbdda91bf8aa424d708d3a18e44bf33886779d9a7e",
+  "results/extension/analysis.json": "e6533f459a1853a19376ae3d476464c21b4a39d966ca1c88e0cfedcb21196fbe",
+  "results/extension/correct.json": "f9828ad877c4a80f16ed146d03c4e816571ec953a62f5190c92b1f8fe6d8390f",
+  "results/extension/instrument-eval.json": "699efd8ef7de81d06bcbad4affbea2c625406626215627004670c9bcfbb4cda6",
+  "results/extension/controls-eval.json": "f6c61381d203c975a5a564150a101f7195ebd72b32604cc896132990f2af32a4",
+  "results/extension/eval-correct-1/plan.json": "25c1df2abc96d01c249e179e5d6deb6e1b2c74915efec0f45d89d52de75280ed",
+  "results/extension/eval-correct-1/progress.jsonl": "5801fd368ae53ce7afa686cfb8c58030762bab4415068375bf32bcdcd64d7535",
+  "results/extension/eval-correct-1/summary.json": "915ff85012260c608ef8cbff385bbdfa86f3c90a94fa5d9d50fda2d7f28f404e",
+  "results/extension/eval-memory-1/plan.json": "68ce58adc85efb4518d5f74138d5da15ef6ab9205d30cf24a607eef78aa86d78",
+  "results/extension/eval-memory-1/progress.jsonl": "24844d8ef53574e88b77e9afedcbf99d00714a81c03be613ee92d0dba0f10139",
+  "results/extension/eval-memory-1/summary.json": "509cef2392f7bdd20a77fe555a9d1cfd8466b181f4135d86ff0ce5195dd7caa3",
+  "results/extension/eval-time-1/plan.json": "9bc3f6d623d94f15ad62089f560fb22654d76458ee4644007fec403280101b89",
+  "results/extension/eval-time-1/progress.jsonl": "e61a7f49b605ca0455b1bddbc2fb48412580600827071b1d1cb0ddf5a8c2f569",
+  "results/extension/eval-time-1/summary.json": "35ff8581e62e63fa9fe3fc786738065a7298ecc84c0475b1a0bf5378fa1522cd",
+  "results/extension/eval-correct-1/cells/ (tree of 1248 files)": "78ef4eb34b2447f1d2d1ebca01b9d8561ba656356cfea89744ef9eda61c78dd7",
+  "results/extension/eval-memory-1/cells/ (tree of 2016 files)": "725e2ccbd6b3175902ff170ba9e6390a0eab891f5946cad7177a875d3572c3f9",
+  "results/extension/eval-time-1/cells/ (tree of 1577 files)": "7d3a53b65d9b0a54dd4751d35f682971d60da24a6e6d21cb837e6411907de88d",
+  "results/extension/eval-correct-1/receipts/ (tree of 1248 files)": "423ba3e9e1690bb5bea121d62648913a15cf2857e89e6959905a8d8f16600910",
+  "results/extension/eval-memory-1/receipts/ (tree of 2016 files)": "806f88e57e6946d62d2e40b7c192f77c33a73e82ea45585106b378956b987713",
+  "results/extension/eval-time-1/receipts/ (tree of 1577 files)": "6d1bb5fe50578dbb8836d17a8b83a19012ea9f33a9260e65851b072316b1aed4",
+  "private/scratch/eval-correct-1/ (tree of 1248 files, private)": "1d4b0cdbc512455593f7eb092592bef401540924d1e244867bf7b94600cb714f",
+  "private/scratch/eval-memory-1/ (tree of 3360 files, private)": "7eabf386d988cc24e4d722c2339be95580fb5fb4bdbc9b68c12592de2fa52f02"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "seal: every file in results/freeze.json has its sealed sha256",
+   "ok": true,
+   "detail": "25 sealed files; changed or missing: none"
+  },
+  {
+   "name": "inputs: every locked input has its sha256 in environment/inputs.lock.json",
+   "ok": true,
+   "detail": "47 inputs; mismatched or missing: none"
+  },
+  {
+   "name": "cohort: sorted.txt has the sealed sha256 and 29 distinct programs",
+   "ok": true,
+   "detail": "29 names"
+  },
+  {
+   "name": "cohort: positions 3, 9, 15, 21, 27 give the dev slice and the other 24 the evaluation cohort of PROTOCOL.md",
+   "ok": true,
+   "detail": "dev ['gesummv', 'trmm', 'syr2k', 'adi', 'lu']; 24 evaluation programs"
+  },
+  {
+   "name": "builds: 432 Whamm modules logged once each with the artifact's own whamm instr call and exit 0",
+   "ok": true,
+   "detail": "432 records; problems: none"
+  },
+  {
+   "name": "builds: 336 control modules logged once each, built from the logged Whamm module and exit 0",
+   "ok": true,
+   "detail": "336 records; problems: none"
+  },
+  {
+   "name": "builds: 71 of 72 control build checks pass; the one failure is symm instr-coverage, 10,173 report sites against 10,176 (AMENDMENT-1)",
+   "ok": true,
+   "detail": "72 checks; failing: ('symm', 'instr-coverage', [0, 10173], [0, 10176])"
+  },
+  {
+   "name": "builds: every module on disk has the sha256 its build log recorded",
+   "ok": true,
+   "detail": "792 modules (24 programs, 432 Whamm, 336 control); mismatched: none"
+  },
+  {
+   "name": "correct run: plan.json holds the 24 programs, the 1248 cells in the seeded order of PROTOCOL.md, the logged module hashes, the sealed tool hashes and the network-denied environment",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "name": "correct run: progress.jsonl has one exit-0 first attempt per planned cell, in plan order, whose cell file has the logged sha256",
+   "ok": true,
+   "detail": "1248 records; missing none; problems: none"
+  },
+  {
+   "name": "correct run: every cell file names its tier, module, sha256 and libraries as planned, exits 0 with no error and has the planned run counts and engine flags",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "name": "correct run: the cells folder holds no file that progress.jsonl does not account for",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "name": "correct run: one receipt per attempt, each a sandboxed call with the planned tier, module, output and exit 0",
+   "ok": true,
+   "detail": "1248 receipts; problems: none"
+  },
+  {
+   "name": "correct run: every captured stdout has the sha256 and size progress.jsonl recorded",
+   "ok": true,
+   "detail": "1248 captures; mismatched: none"
+  },
+  {
+   "name": "correct run: summary.json counts match the progress log",
+   "ok": true,
+   "detail": "cells 1248, retries 0 against 0 retry records"
+  },
+  {
+   "name": "memory run: plan.json holds the 24 programs, the 2016 cells in the seeded order of PROTOCOL.md, the logged module hashes, the sealed tool hashes and the network-denied environment",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "name": "memory run: progress.jsonl has one exit-0 first attempt per planned cell, in plan order, whose cell file has the logged sha256",
+   "ok": true,
+   "detail": "2016 records; missing none; problems: none"
+  },
+  {
+   "name": "memory run: every cell file names its tier, module, sha256 and libraries as planned, exits 0 with no error and has the planned run counts and engine flags",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "name": "memory run: the cells folder holds no file that progress.jsonl does not account for",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "name": "memory run: one receipt per attempt, each a sandboxed call with the planned tier, module, output and exit 0",
+   "ok": true,
+   "detail": "2016 receipts; problems: none"
+  },
+  {
+   "name": "memory run: every captured stdout has the sha256 and size progress.jsonl recorded",
+   "ok": true,
+   "detail": "2016 captures; mismatched: none"
+  },
+  {
+   "name": "memory run: every probe-memory dump decompresses to the size and sha256 its cell recorded",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "name": "memory run: summary.json counts match the progress log",
+   "ok": true,
+   "detail": "cells 2016, retries 0 against 0 retry records"
+  },
+  {
+   "name": "time run: plan.json holds the 24 programs, the 1536 cells in the seeded order of PROTOCOL.md, the logged module hashes, the sealed tool hashes and the network-denied environment",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "name": "time run: progress.jsonl has one exit-0 first attempt per planned cell, in plan order, whose cell file has the logged sha256",
+   "ok": true,
+   "detail": "1577 records; missing none; problems: none"
+  },
+  {
+   "name": "time run: every cell file names its tier, module, sha256 and libraries as planned, exits 0 with no error and has the planned run counts and engine flags",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "name": "time run: the cells folder holds no file that progress.jsonl does not account for",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "name": "time run: one receipt per attempt, each a sandboxed call with the planned tier, module, output and exit 0",
+   "ok": true,
+   "detail": "1577 receipts; problems: none"
+  },
+  {
+   "name": "time run: summary.json counts match the progress log",
+   "ok": true,
+   "detail": "cells 1536, retries 41 against 41 retry records"
+  },
+  {
+   "name": "correctness: every flag in correct.json equals the flag recomputed from report, stdout and memory hashes and the dumps",
+   "ok": true,
+   "detail": "24 programs; differing flags: none"
+  },
+  {
+   "name": "correctness: counts and the pass flag of correct.json equal the recomputation",
+   "ok": true,
+   "detail": "recomputed {'programs': 24, 'monitor_pairs': 216, 'monitor_pairs_ok': 216, 'control_pairs': 72, 'control_pairs_ok': 72, 'dense_ok': 24}, passed True"
+  },
+  {
+   "name": "correctness: run names, cohort and cell seconds of correct.json match the two runs",
+   "ok": true,
+   "detail": "656.416 s and 923.710 s"
+  },
+  {
+   "name": "correctness: no field of correct.json was left uncompared",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "name": "time run: a retry exists exactly for the cells whose first robust spread is above 5%",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "name": "M1: the stored M2 predictions are the sealed ones (PROTOCOL.md, Secondary measures)",
+   "ok": true,
+   "detail": "recomputed signs of D: {'wasmtime': 'per-site below global', 'v8': 'global below per-site'}"
+  },
+  {
+   "name": "analysis: every deterministic value (Tu, RO, k, exclusions, K, n, discordance counts, sign tests, t tests, G, L, M1, ratios, geometric-mean RO, quality, failure flags, settings, hashes) equals the recomputation",
+   "ok": true,
+   "detail": "0 differences: none"
+  },
+  {
+   "name": "analysis: every bootstrap interval and bootstrap spread is within 0.03 in log terms of the validator's own streams",
+   "ok": true,
+   "detail": "67 intervals, largest gap 0.0103; outside: none"
+  },
+  {
+   "name": "analysis: every bootstrap and Holm-adjusted test decision at alpha 0.05 equals the validator's, apart from p-values within Monte Carlo error of the validator's 400,000-resample value",
+   "ok": true,
+   "detail": "112 p-values, largest gap 0.0198; differing decisions: none; within Monte Carlo error: none"
+  },
+  {
+   "name": "analysis: the 8 primary labels and reasons, the t-test labels, both engine readings and the M3 readings equal the recomputation",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "name": "analysis: no field of analysis.json outside S3 was left uncompared",
+   "ok": true,
+   "detail": "none"
+  }
+ ],
+ "notes": [],
+ "corruption_tests": [
+  {
+   "name": "reorder: the Winch hotness cells of gemm and 2mm swapped, with their progress hashes swapped too",
+   "rejected": true,
+   "failed_checks": [
+    "time run: every cell file names its tier, module, sha256 and libraries as planned, exits 0 with no error and has the planned run counts and engine flags",
+    "analysis: every deterministic value (Tu, RO, k, exclusions, K, n, discordance counts, sign tests, t tests, G, L, M1, ratios, geometric-mean RO, quality, failure flags, settings, hashes) equals the recomputation"
+   ]
+  },
+  {
+   "name": "label flip in a raw cell: the tier of a Cranelift icount cell changed to winch, progress hash updated",
+   "rejected": true,
+   "failed_checks": [
+    "time run: every cell file names its tier, module, sha256 and libraries as planned, exits 0 with no error and has the planned run counts and engine flags"
+   ]
+  },
+  {
+   "name": "score change: the median timed run of a Winch hotness cell scaled by 1.5, progress hash and spread updated",
+   "rejected": true,
+   "failed_checks": [
+    "analysis: every deterministic value (Tu, RO, k, exclusions, K, n, discordance counts, sign tests, t tests, G, L, M1, ratios, geometric-mean RO, quality, failure flags, settings, hashes) equals the recomputation"
+   ]
+  },
+  {
+   "name": "membership: symm dropped from the timing run (plan, progress, cells and receipts)",
+   "rejected": true,
+   "failed_checks": [
+    "time run: plan.json holds the 24 programs, the 1536 cells in the seeded order of PROTOCOL.md, the logged module hashes, the sealed tool hashes and the network-denied environment",
+    "time run: progress.jsonl has one exit-0 first attempt per planned cell, in plan order, whose cell file has the logged sha256",
+    "time run: summary.json counts match the progress log",
+    "analysis: every deterministic value (Tu, RO, k, exclusions, K, n, discordance counts, sign tests, t tests, G, L, M1, ratios, geometric-mean RO, quality, failure flags, settings, hashes) equals the recomputation",
+    "analysis: every bootstrap interval and bootstrap spread is within 0.03 in log terms of the validator's own streams",
+    "analysis: every bootstrap and Holm-adjusted test decision at alpha 0.05 equals the validator's, apart from p-values within Monte Carlo error of the validator's 400,000-resample value"
+   ]
+  },
+  {
+   "name": "membership in the producer output: symm removed from the V8 hotness cell of analysis.json and n lowered",
+   "rejected": true,
+   "failed_checks": [
+    "analysis: every deterministic value (Tu, RO, k, exclusions, K, n, discordance counts, sign tests, t tests, G, L, M1, ratios, geometric-mean RO, quality, failure flags, settings, hashes) equals the recomputation"
+   ]
+  },
+  {
+   "name": "cell duplicated: a Liftoff icount cell copied over the imix cell of the same program, progress hash updated",
+   "rejected": true,
+   "failed_checks": [
+    "time run: every cell file names its tier, module, sha256 and libraries as planned, exits 0 with no error and has the planned run counts and engine flags",
+    "analysis: every deterministic value (Tu, RO, k, exclusions, K, n, discordance counts, sign tests, t tests, G, L, M1, ratios, geometric-mean RO, quality, failure flags, settings, hashes) equals the recomputation",
+    "analysis: every bootstrap interval and bootstrap spread is within 0.03 in log terms of the validator's own streams"
+   ]
+  },
+  {
+   "name": "report hash altered: one stdout_sha256 of a TurboFan hotness report changed in the correctness progress log",
+   "rejected": true,
+   "failed_checks": [
+    "correct run: every captured stdout has the sha256 and size progress.jsonl recorded",
+    "correctness: every flag in correct.json equals the flag recomputed from report, stdout and memory hashes and the dumps",
+    "correctness: counts and the pass flag of correct.json equal the recomputation",
+    "analysis: every deterministic value (Tu, RO, k, exclusions, K, n, discordance counts, sign tests, t tests, G, L, M1, ratios, geometric-mean RO, quality, failure flags, settings, hashes) equals the recomputation",
+    "analysis: every bootstrap interval and bootstrap spread is within 0.03 in log terms of the validator's own streams"
+   ]
+  },
+  {
+   "name": "report altered consistently: one byte of a captured report flipped and its logged hash updated",
+   "rejected": true,
+   "failed_checks": [
+    "correctness: every flag in correct.json equals the flag recomputed from report, stdout and memory hashes and the dumps",
+    "correctness: counts and the pass flag of correct.json equal the recomputation",
+    "analysis: every deterministic value (Tu, RO, k, exclusions, K, n, discordance counts, sign tests, t tests, G, L, M1, ratios, geometric-mean RO, quality, failure flags, settings, hashes) equals the recomputation",
+    "analysis: every bootstrap interval and bootstrap spread is within 0.03 in log terms of the validator's own streams"
+   ]
+  },
+  {
+   "name": "memory hash altered: the program-memory sha256 of a Liftoff imix cell changed, progress hash updated",
+   "rejected": true,
+   "failed_checks": [
+    "correctness: every flag in correct.json equals the flag recomputed from report, stdout and memory hashes and the dumps",
+    "correctness: counts and the pass flag of correct.json equal the recomputation",
+    "analysis: every deterministic value (Tu, RO, k, exclusions, K, n, discordance counts, sign tests, t tests, G, L, M1, ratios, geometric-mean RO, quality, failure flags, settings, hashes) equals the recomputation",
+    "analysis: every bootstrap and Holm-adjusted test decision at alpha 0.05 equals the validator's, apart from p-values within Monte Carlo error of the validator's 400,000-resample value"
+   ]
+  },
+  {
+   "name": "memory dump altered: one counter of a dense probe-memory dump changed, with the cell and progress hashes updated",
+   "rejected": true,
+   "failed_checks": [
+    "correctness: every flag in correct.json equals the flag recomputed from report, stdout and memory hashes and the dumps",
+    "correctness: counts and the pass flag of correct.json equal the recomputation",
+    "analysis: every deterministic value (Tu, RO, k, exclusions, K, n, discordance counts, sign tests, t tests, G, L, M1, ratios, geometric-mean RO, quality, failure flags, settings, hashes) equals the recomputation"
+   ]
+  },
+  {
+   "name": "label flip in the producer output: wasmtime hotness relabelled lower in analysis.json",
+   "rejected": true,
+   "failed_checks": [
+    "analysis: the 8 primary labels and reasons, the t-test labels, both engine readings and the M3 readings equal the recomputation"
+   ]
+  },
+  {
+   "name": "label flip in the producer output: one correctness flag set to false in correct.json",
+   "rejected": true,
+   "failed_checks": [
+    "correctness: every flag in correct.json equals the flag recomputed from report, stdout and memory hashes and the dumps",
+    "analysis: every deterministic value (Tu, RO, k, exclusions, K, n, discordance counts, sign tests, t tests, G, L, M1, ratios, geometric-mean RO, quality, failure flags, settings, hashes) equals the recomputation"
+   ]
+  },
+  {
+   "name": "score change in the producer output: K of the V8 imix cell raised by 1%",
+   "rejected": true,
+   "failed_checks": [
+    "analysis: every deterministic value (Tu, RO, k, exclusions, K, n, discordance counts, sign tests, t tests, G, L, M1, ratios, geometric-mean RO, quality, failure flags, settings, hashes) equals the recomputation"
+   ]
+  },
+  {
+   "name": "retry choice: one retry file and its progress record and receipt removed",
+   "rejected": true,
+   "failed_checks": [
+    "time run: a retry exists exactly for the cells whose first robust spread is above 5%",
+    "analysis: every deterministic value (Tu, RO, k, exclusions, K, n, discordance counts, sign tests, t tests, G, L, M1, ratios, geometric-mean RO, quality, failure flags, settings, hashes) equals the recomputation"
+   ]
+  },
+  {
+   "name": "interval moved: the lower 95% bound of wasmtime imix in analysis.json lowered by 0.05 in log terms",
+   "rejected": true,
+   "failed_checks": [
+    "analysis: every bootstrap interval and bootstrap spread is within 0.03 in log terms of the validator's own streams"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "wasmtime/icount": {
+    "K": 0.453349,
+    "ci95": [
+     0.352054,
+     0.553392
+    ],
+    "n": 23,
+    "discordant_lower": 22,
+    "discordant_higher": 0,
+    "sign_test_p": 4.76837158203125e-07,
+    "p_dir_holm": 0.0016,
+    "p_eq_holm": 1.0,
+    "label": "lower",
+    "beyond_margin": true,
+    "excluded": {
+     "jacobi-1d": "uninstrumented"
+    }
+   },
+   "wasmtime/imix": {
+    "K": 1.530747,
+    "ci95": [
+     1.197123,
+     1.875647
+    ],
+    "n": 23,
+    "discordant_lower": 2,
+    "discordant_higher": 19,
+    "sign_test_p": 0.00022125244140625,
+    "p_dir_holm": 0.005199,
+    "p_eq_holm": 1.0,
+    "label": "higher",
+    "beyond_margin": false,
+    "excluded": {
+     "jacobi-1d": "uninstrumented"
+    }
+   },
+   "wasmtime/hotness": {
+    "K": 0.838109,
+    "ci95": [
+     0.695429,
+     0.990693
+    ],
+    "n": 23,
+    "discordant_lower": 13,
+    "discordant_higher": 8,
+    "sign_test_p": 0.38331031799316406,
+    "p_dir_holm": 0.036396,
+    "p_eq_holm": 1.0,
+    "label": "inconclusive",
+    "beyond_margin": false,
+    "excluded": {
+     "jacobi-1d": "uninstrumented"
+    }
+   },
+   "wasmtime/instr-coverage": {
+    "K": 0.739915,
+    "ci95": [
+     0.585903,
+     0.900035
+    ],
+    "n": 23,
+    "discordant_lower": 15,
+    "discordant_higher": 5,
+    "sign_test_p": 0.04138946533203125,
+    "p_dir_holm": 0.0024,
+    "p_eq_holm": 1.0,
+    "label": "lower",
+    "beyond_margin": false,
+    "excluded": {
+     "jacobi-1d": "uninstrumented"
+    }
+   },
+   "v8/icount": {
+    "K": 0.29809,
+    "ci95": [
+     0.265075,
+     0.329491
+    ],
+    "n": 23,
+    "discordant_lower": 23,
+    "discordant_higher": 0,
+    "sign_test_p": 2.384185791015625e-07,
+    "p_dir_holm": 0.0016,
+    "p_eq_holm": 1.0,
+    "label": "lower",
+    "beyond_margin": true,
+    "excluded": {
+     "jacobi-1d": "uninstrumented"
+    }
+   },
+   "v8/imix": {
+    "K": 0.381582,
+    "ci95": [
+     0.319797,
+     0.434733
+    ],
+    "n": 23,
+    "discordant_lower": 23,
+    "discordant_higher": 0,
+    "sign_test_p": 2.384185791015625e-07,
+    "p_dir_holm": 0.0016,
+    "p_eq_holm": 1.0,
+    "label": "lower",
+    "beyond_margin": true,
+    "excluded": {
+     "jacobi-1d": "uninstrumented"
+    }
+   },
+   "v8/hotness": {
+    "K": 2.118748,
+    "ci95": [
+     1.94041,
+     2.315203
+    ],
+    "n": 23,
+    "discordant_lower": 0,
+    "discordant_higher": 23,
+    "sign_test_p": 2.384185791015625e-07,
+    "p_dir_holm": 0.0016,
+    "p_eq_holm": 1.0,
+    "label": "higher",
+    "beyond_margin": true,
+    "excluded": {
+     "jacobi-1d": "uninstrumented"
+    }
+   },
+   "v8/instr-coverage": {
+    "K": 2.237751,
+    "ci95": [
+     2.049925,
+     2.441633
+    ],
+    "n": 23,
+    "discordant_lower": 0,
+    "discordant_higher": 23,
+    "sign_test_p": 2.384185791015625e-07,
+    "p_dir_holm": 0.0016,
+    "p_eq_holm": 1.0,
+    "label": "higher",
+    "beyond_margin": true,
+    "excluded": {
+     "jacobi-1d": "uninstrumented"
+    }
+   }
+  },
+  "engine_reading": {
+   "wasmtime": "mixed",
+   "v8": "state-traffic account supported"
+  },
+  "t_test_labels": {
+   "wasmtime/icount": "lower",
+   "wasmtime/imix": "higher",
+   "wasmtime/hotness": "inconclusive",
+   "wasmtime/instr-coverage": "lower",
+   "v8/icount": "lower",
+   "v8/imix": "lower",
+   "v8/hotness": "higher",
+   "v8/instr-coverage": "higher"
+  },
+  "m1_ratio_per_site_over_global": {
+   "wasmtime": {
+    "ratio": 0.945308,
+    "ci95": [
+     0.909606,
+     0.994137
+    ],
+    "p_dir_holm": 0.034397
+   },
+   "v8": {
+    "ratio": 6.45621,
+    "ci95": [
+     6.007602,
+     7.039564
+    ],
+    "p_dir_holm": 0.0004
+   }
+  },
+  "m3_G": {
+   "hotness/winch": {
+    "G": 1.60828,
+    "n": 24,
+    "ci95": [
+     1.512718,
+     1.707316
+    ]
+   },
+   "hotness/cranelift": {
+    "G": 0.999377,
+    "n": 23,
+    "ci95": [
+     0.9936,
+     1.004226
+    ]
+   },
+   "hotness/liftoff": {
+    "G": 1.014544,
+    "n": 24,
+    "ci95": [
+     1.004541,
+     1.026165
+    ]
+   },
+   "hotness/turbofan": {
+    "G": 0.999533,
+    "n": 23,
+    "ci95": [
+     0.994569,
+     1.006316
+    ]
+   },
+   "instr-coverage/winch": {
+    "G": 2.254838,
+    "n": 24,
+    "ci95": [
+     2.084215,
+     2.439502
+    ]
+   },
+   "instr-coverage/cranelift": {
+    "G": 0.979345,
+    "n": 23,
+    "ci95": [
+     0.930219,
+     1.00828
+    ]
+   },
+   "instr-coverage/liftoff": {
+    "G": 1.021411,
+    "n": 24,
+    "ci95": [
+     1.008899,
+     1.033353
+    ]
+   },
+   "instr-coverage/turbofan": {
+    "G": 0.997914,
+    "n": 23,
+    "ci95": [
+     0.988262,
+     1.006669
+    ]
+   },
+   "basic-blocks/winch": {
+    "G": 1.583611,
+    "n": 20,
+    "ci95": [
+     1.34622,
+     1.817824
+    ]
+   },
+   "basic-blocks/cranelift": {
+    "G": 0.961561,
+    "n": 19,
+    "ci95": [
+     0.726818,
+     1.265001
+    ]
+   },
+   "basic-blocks/liftoff": {
+    "G": 1.559128,
+    "n": 17,
+    "ci95": [
+     1.030971,
+     2.172061
+    ]
+   },
+   "basic-blocks/turbofan": {
+    "G": 1.006304,
+    "n": 19,
+    "ci95": [
+     0.876845,
+     1.138949
+    ]
+   }
+  },
+  "m3_readings": {
+   "wasmtime/hotness": {
+    "whamm_sequence_costs_time_on_baseline_tier": true,
+    "approaches_minimal_probe_on_optimizing_tier": true,
+    "emitter_fix_is_next_step": true
+   },
+   "wasmtime/instr-coverage": {
+    "whamm_sequence_costs_time_on_baseline_tier": true,
+    "approaches_minimal_probe_on_optimizing_tier": true,
+    "emitter_fix_is_next_step": true
+   },
+   "v8/hotness": {
+    "whamm_sequence_costs_time_on_baseline_tier": true,
+    "approaches_minimal_probe_on_optimizing_tier": true,
+    "emitter_fix_is_next_step": true
+   },
+   "v8/instr-coverage": {
+    "whamm_sequence_costs_time_on_baseline_tier": true,
+    "approaches_minimal_probe_on_optimizing_tier": true,
+    "emitter_fix_is_next_step": true
+   }
+  },
+  "s2_L": {
+   "winch": {
+    "L": 1.159916,
+    "n": 24
+   },
+   "cranelift": {
+    "L": 1.411851,
+    "n": 23
+   },
+   "liftoff": {
+    "L": 1.081924,
+    "n": 24
+   },
+   "turbofan": {
+    "L": 1.315023,
+    "n": 23
+   }
+  },
+  "correctness": {
+   "programs": 24,
+   "monitor_pairs": 216,
+   "monitor_pairs_ok": 216,
+   "control_pairs": 72,
+   "control_pairs_ok": 72,
+   "dense_ok": 24
+  },
+  "quality": {
+   "winch": {
+    "cells": 384,
+    "failed": 0,
+    "noisy": 1,
+    "ok_after_retry": 6,
+    "ok_first": 377,
+    "drift_max": 1.14564048771056,
+    "drift_median": 1.0230335784322826,
+    "drift_over_1.10": 1
+   },
+   "cranelift": {
+    "cells": 384,
+    "failed": 0,
+    "noisy": 5,
+    "ok_after_retry": 10,
+    "ok_first": 369,
+    "drift_max": 1.5095516079523874,
+    "drift_median": 1.0197295218414557,
+    "drift_over_1.10": 3
+   },
+   "liftoff": {
+    "cells": 384,
+    "failed": 0,
+    "noisy": 0,
+    "ok_after_retry": 8,
+    "ok_first": 376,
+    "drift_max": 1.2441482399706374,
+    "drift_median": 1.0244190545347562,
+    "drift_over_1.10": 2
+   },
+   "turbofan": {
+    "cells": 384,
+    "failed": 0,
+    "noisy": 4,
+    "ok_after_retry": 7,
+    "ok_first": 373,
+    "drift_max": 1.6493725980906033,
+    "drift_median": 1.0219413624212552,
+    "drift_over_1.10": 4
+   }
+  },
+  "failure_conditions": {
+   "usable_programs": 23,
+   "F1_fewer_than_15_usable_programs": false,
+   "F2_wasmtime_noisy_or_failed_share": 0.0,
+   "F2_wasmtime_over_25_percent": false,
+   "F2_v8_noisy_or_failed_share": 0.0,
+   "F2_v8_over_25_percent": false,
+   "F3_icount_correctness_failures": 0,
+   "F3_icount_over_25_percent": false,
+   "F3_imix_correctness_failures": 0,
+   "F3_imix_over_25_percent": false,
+   "F3_hotness_correctness_failures": 0,
+   "F3_hotness_over_25_percent": false,
+   "F3_instr-coverage_correctness_failures": 0,
+   "F3_instr-coverage_over_25_percent": false,
+   "F4_control_check_failures": {
+    "hotness": 0,
+    "instr-coverage": 0,
+    "basic-blocks": 0
+   },
+   "F4_m3_not_reported": false
+  }
+ },
+ "cell_seconds": {
+  "results/extension/eval-correct-1": 656.416,
+  "results/extension/eval-memory-1": 923.71,
+  "results/extension/eval-time-1": 4188.32
+ },
+ "resamples": 10000,
+ "seconds": 135.5
+}

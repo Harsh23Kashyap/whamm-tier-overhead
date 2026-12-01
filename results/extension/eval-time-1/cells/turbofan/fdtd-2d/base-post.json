@@ -1,0 +1,37 @@
+{
+ "timer": "v8_time.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--expose-gc",
+  "--no-wasm-lazy-compilation",
+  "--no-liftoff"
+ ],
+ "tier": "turbofan",
+ "app": "private/src-clone/artifact/resources/suites/polybench/fdtd-2d.wasm",
+ "app_sha256": "4c9b0ec75a55b13020d4c17ddbb917e1e12e99e1c217c02f2f7a74d8545e944a",
+ "libs": [],
+ "app_compile_ns": 25199167,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  8811708,
+  8809292,
+  8905041,
+  8962583,
+  9008791,
+  8877375,
+  9119958
+ ],
+ "warmup_ns": [
+  8925583,
+  9433000,
+  8846666
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T18:44:05.132Z"
+}

@@ -1,0 +1,45 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/out/whamm/loop-tracer/bicg-noreport.wasm",
+ "app_sha256": "c8524b9136d4ac2fcc901f669a27875f0e68d6630828e22d4ea507755c4fcaa3",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 28894875
+  },
+  {
+   "name": "tracer",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/tracer.wasm",
+   "sha256": "fb95747ce39b8a1321798a5f4e6bc6ae6cd4851fcd4806858f19cba86d563a96",
+   "compile_ns": 3310708
+  }
+ ],
+ "app_compile_ns": 1364125,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  5166167,
+  5055458,
+  5099125,
+  5086916,
+  5107875,
+  5105958,
+  5117583
+ ],
+ "warmup_ns": [
+  5278167,
+  5157125,
+  5128917
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T23:54:19+0530"
+}

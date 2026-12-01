@@ -1,0 +1,32 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/src-clone/artifact/resources/suites/polybench/durbin.wasm",
+ "app_sha256": "c30b8022103b08f3358e030f8e85ae895cbed1278773d2965a475e0d49f67fe7",
+ "libs": [],
+ "app_compile_ns": 11177708,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  397375,
+  399958,
+  398375,
+  391708,
+  387375,
+  392916,
+  410625
+ ],
+ "warmup_ns": [
+  560084,
+  409292,
+  398458
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T23:53:56+0530"
+}

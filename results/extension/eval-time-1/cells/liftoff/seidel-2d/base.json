@@ -1,0 +1,37 @@
+{
+ "timer": "v8_time.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--expose-gc",
+  "--no-wasm-lazy-compilation",
+  "--liftoff-only"
+ ],
+ "tier": "liftoff",
+ "app": "private/src-clone/artifact/resources/suites/polybench/seidel-2d.wasm",
+ "app_sha256": "22846e64533d0e17fff37339209259d94f4fce0ff4cf1f7ae744ffcf7d0f846e",
+ "libs": [],
+ "app_compile_ns": 1022250,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  183199791,
+  182139500,
+  182015458,
+  182404667,
+  183905209,
+  196443625,
+  189771542
+ ],
+ "warmup_ns": [
+  179290917,
+  179193833,
+  179135208
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T18:47:12.638Z"
+}

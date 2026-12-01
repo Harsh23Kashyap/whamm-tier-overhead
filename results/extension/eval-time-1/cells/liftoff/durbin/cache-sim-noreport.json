@@ -1,0 +1,50 @@
+{
+ "timer": "v8_time.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--expose-gc",
+  "--no-wasm-lazy-compilation",
+  "--liftoff-only"
+ ],
+ "tier": "liftoff",
+ "app": "private/out/whamm/cache-sim/durbin-noreport.wasm",
+ "app_sha256": "d0348a7230d72b2e568472cf0ec121c7cb3e7787defead52c48c32c0bc5b4d39",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 2395542
+  },
+  {
+   "name": "cache",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/cache.wasm",
+   "sha256": "691d64405a2955300b699ecbe371c7ec3b85549c8f8be60fd39522cb15b3bb6a",
+   "compile_ns": 645708
+  }
+ ],
+ "app_compile_ns": 664042,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  14562708,
+  14930792,
+  14893625,
+  14842125,
+  14931958,
+  14422667,
+  14666375
+ ],
+ "warmup_ns": [
+  14916125,
+  14870125,
+  14845041
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T18:23:57.986Z"
+}

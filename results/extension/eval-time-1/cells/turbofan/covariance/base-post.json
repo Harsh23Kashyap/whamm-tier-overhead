@@ -1,0 +1,37 @@
+{
+ "timer": "v8_time.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--expose-gc",
+  "--no-wasm-lazy-compilation",
+  "--no-liftoff"
+ ],
+ "tier": "turbofan",
+ "app": "private/src-clone/artifact/resources/suites/polybench/covariance.wasm",
+ "app_sha256": "cdf86e59a5d7b66c7ca7358c03adb5e5272044ecb6168b47b2c3e02ab1300def",
+ "libs": [],
+ "app_compile_ns": 24051916,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  6093916,
+  6034625,
+  6159625,
+  6033458,
+  6032083,
+  6035125,
+  6036500
+ ],
+ "warmup_ns": [
+  6117042,
+  6118916,
+  6042250
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T18:28:17.956Z"
+}

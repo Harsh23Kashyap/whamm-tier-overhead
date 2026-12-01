@@ -1,0 +1,84 @@
+{
+ "C1": {
+  "budget_seconds": 14400,
+  "cell_seconds": {
+   "results/dev/check2-correct-2026-11-30": 148.325,
+   "results/dev/check2-memory-2026-11-30": 199.963,
+   "results/dev/check2-time-2026-11-30": 1015.246
+  },
+  "pass": true,
+  "projected_eval_cell_seconds": 6544.9632,
+  "total_cell_seconds": 1363.5339999999999
+ },
+ "P2r": {
+  "cells": {
+   "v8/hotness": {
+    "half_width_log_24": 0.12800260452105505,
+    "within": true
+   },
+   "v8/icount": {
+    "half_width_log_24": 0.1908577254185601,
+    "within": true
+   },
+   "v8/imix": {
+    "half_width_log_24": 0.19562060661627348,
+    "within": true
+   },
+   "v8/instr-coverage": {
+    "half_width_log_24": 0.1033364033227397,
+    "within": true
+   },
+   "wasmtime/hotness": {
+    "half_width_log_24": 0.17619150457056965,
+    "within": true
+   },
+   "wasmtime/icount": {
+    "half_width_log_24": 0.22195266135343975,
+    "within": true
+   },
+   "wasmtime/imix": {
+    "half_width_log_24": 0.18223784099071055,
+    "within": true
+   },
+   "wasmtime/instr-coverage": {
+    "half_width_log_24": 0.18911247630841566,
+    "within": true
+   }
+  },
+  "limit_log": 0.22314355131420976,
+  "pass": true
+ },
+ "Q1": {
+  "cells": {
+   "results/dev/check2-correct-2026-11-30": 260,
+   "results/dev/check2-memory-2026-11-30": 420,
+   "results/dev/check2-time-2026-11-30": 320
+  },
+  "control_build_checks_passed": true,
+  "controls_built": 70,
+  "controls_total": 70,
+  "correctness_counts": {
+   "control_pairs": 15,
+   "control_pairs_ok": 15,
+   "dense_ok": 5,
+   "monitor_pairs": 45,
+   "monitor_pairs_ok": 45,
+   "programs": 5
+  },
+  "correctness_passed": true,
+  "failed_attempts": {
+   "results/dev/check2-correct-2026-11-30": 0,
+   "results/dev/check2-memory-2026-11-30": 0,
+   "results/dev/check2-time-2026-11-30": 0
+  },
+  "pass": true,
+  "retries": {
+   "results/dev/check2-correct-2026-11-30": 0,
+   "results/dev/check2-memory-2026-11-30": 0,
+   "results/dev/check2-time-2026-11-30": 13
+  }
+ },
+ "label": "pre-seal check on the development slice; design data, not evidence",
+ "pass": true,
+ "plan": "results/dev/PLAN-2.md"
+}

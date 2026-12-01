@@ -1,0 +1,37 @@
+{
+ "timer": "v8_time.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--expose-gc",
+  "--no-wasm-lazy-compilation",
+  "--liftoff-only"
+ ],
+ "tier": "liftoff",
+ "app": "private/src-clone/artifact/resources/suites/polybench/trisolv.wasm",
+ "app_sha256": "b5b4044632634998b20e97a3615b01631848101b9e81736b0cbcfba1615b127e",
+ "libs": [],
+ "app_compile_ns": 1091083,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  343750,
+  333875,
+  360958,
+  372750,
+  343167,
+  376500,
+  353084
+ ],
+ "warmup_ns": [
+  433250,
+  354834,
+  346666
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T18:23:33.708Z"
+}

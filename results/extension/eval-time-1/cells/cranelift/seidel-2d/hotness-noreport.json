@@ -1,0 +1,39 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/out/whamm/hotness/seidel-2d-noreport.wasm",
+ "app_sha256": "fa05146b5048a568e8bb5f62a56078f6f23b3a8c67d5c5b98a8a5e2360b767ef",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 25211541
+  }
+ ],
+ "app_compile_ns": 37311208,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  263008833,
+  271106959,
+  263644916,
+  262012875,
+  263009250,
+  262143334,
+  266803916
+ ],
+ "warmup_ns": [
+  263969000,
+  263426333,
+  261971042
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-12-01T00:20:04+0530"
+}

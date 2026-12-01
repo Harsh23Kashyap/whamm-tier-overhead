@@ -1,0 +1,8 @@
+{
+ "file": "BASELINE_FIDELITY.md",
+ "sha256": "57fdc8020dc31a17305a3c1d61d055c67aa5d699ff1ec34b7acdc769c28524e0",
+ "bytes": 6474,
+ "recorded_at": "2026-11-30T20:37:51+0530",
+ "note": "Hash of BASELINE_FIDELITY.md with Reported, Ours and Tolerance written and Verdict empty, taken before any instrumented module was timed.",
+ "copy": "results/baseline/BASELINE_FIDELITY.prestated.md"
+}

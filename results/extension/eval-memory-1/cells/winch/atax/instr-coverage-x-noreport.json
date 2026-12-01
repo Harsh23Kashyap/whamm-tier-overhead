@@ -1,0 +1,33 @@
+{
+ "tool": "wt_memory.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "app": "private/out/control/instr-coverage-x/atax-noreport.wasm",
+ "app_sha256": "152530ac5b3f7bdcc0c7765cec03fe5107102c18b030943700d32e1e4dfc2249",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25"
+  }
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "memories": {
+  "memory": {
+   "bytes": 8388608,
+   "sha256": "b1385c8b404a1b64dd33b0ea71dd31f0ad93ee80f7fa54b0fc8bb0ce94cecc05"
+  },
+  "mem1": {
+   "bytes": 65536,
+   "sha256": "3baa8ee520518bc910285390a4a9d4f8fd383883b7718e157c8cabe7f0658aea"
+  },
+  "mem2": {
+   "bytes": 327680,
+   "sha256": "61b056c28769b07651b47069fb5f1e6be8eeba769c3c20b8532142d159073b9d"
+  }
+ },
+ "finished_at": "2026-11-30T23:37:32+0530"
+}

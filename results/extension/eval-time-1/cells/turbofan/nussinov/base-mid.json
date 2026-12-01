@@ -1,0 +1,37 @@
+{
+ "timer": "v8_time.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--expose-gc",
+  "--no-wasm-lazy-compilation",
+  "--no-liftoff"
+ ],
+ "tier": "turbofan",
+ "app": "private/src-clone/artifact/resources/suites/polybench/nussinov.wasm",
+ "app_sha256": "6591cb5f69884ab5289ef57e538c3d5e7016963833006d4fa1a16cac10b901b5",
+ "libs": [],
+ "app_compile_ns": 25122792,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  10252625,
+  10191417,
+  10230875,
+  10185667,
+  10198458,
+  10051500,
+  10235958
+ ],
+ "warmup_ns": [
+  10499667,
+  10380167,
+  10332208
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T18:36:39.001Z"
+}

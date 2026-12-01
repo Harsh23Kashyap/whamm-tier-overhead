@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Whamm's inline monitors on baseline and optimizing WebAssembly compilers</title>
+  <meta name="description" content="An independent study of the Whamm paper: the same Whamm-rewritten modules timed on the baseline and optimizing compilers of wasmtime and V8, with a minimal-probe control and a replay inspector of the saved timings.">
+  <link rel="preload" href="/whamm-tier-overhead/src/fonts/atkinson-hyperlegible-next/atkinson-hyperlegible-next-normal-200-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" src="/whamm-tier-overhead/src/main.ts"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="wordmark" href="#main">Whamm across compiler tiers</a>
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="#finding">Finding</a></li>
+          <li><a href="#inspector">Inspector</a></li>
+          <li><a href="#paper">The paper</a></li>
+          <li><a href="#extension">Extension</a></li>
+          <li><a href="#rerun">Rerun</a></li>
+          <li><a href="#limits">Limits</a></li>
+          <li><a href="#evidence">Evidence</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="finding" class="finding wrap" aria-labelledby="page-title">
+      <div class="finding-text">
+        <h1 id="page-title">Whamm's inline monitors on baseline and optimizing WebAssembly compilers</h1>
+        <p class="byline">An independent study of "Debugging WebAssembly? Put Some Whamm on It!" (Gilbert, Schneider, An, Thalanki, Bowman, Bai, Titzer and Miller, OOPSLA 2025)</p>
+        <p id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+        <div id="error" class="error" hidden>
+          <p><strong>The saved results could not be loaded:</strong> <span id="error-reason">the request failed</span>. Nothing on this page works without them, because every number here comes from that one file.</p>
+          <button id="retry" class="button" type="button">Retry</button>
+        </div>
+        <div id="finding-claims" hidden>
+          <div class="slot lede" data-claim="C1"></div>
+          <h2 class="kicker">Result in V8</h2>
+          <div class="slot" data-claim="C3"></div>
+          <h2 class="kicker">The control</h2>
+          <div class="slot" data-claim="C8"></div>
+          <p class="aside">In wasmtime the four cells did not all move the same way (<a href="#claim-C5">C5</a>, <a href="#claim-C6">C6</a>). The inspector below shows every cell, program by program, and the extension section gives each result in full.</p>
+          <p class="actions">
+            <a class="button primary" href="#inspector">Inspect a program</a>
+            <a class="text-link" href="#case">See how one k is computed</a>
+          </p>
+        </div>
+      </div>
+      <figure class="saved-case" id="saved-case" aria-labelledby="saved-case-title" hidden>
+        <figcaption id="saved-case-title">Saved case</figcaption>
+        <div id="saved-case-body"></div>
+      </figure>
+    </section>
+
+    <div id="app" hidden>
+      <section id="inspector" class="inspector" aria-labelledby="inspector-title">
+        <div class="wrap">
+          <h2 id="inspector-title">Inspect a saved case</h2>
+          <p class="section-lead">Pick an engine, a monitor and a program to see the saved timings behind that program's k, from the first run or from the clean rerun. The page replays saved measurements; nothing runs in your browser.</p>
+
+          <div class="controls" id="controls">
+            <div class="control-group" role="group" aria-labelledby="engine-label">
+              <span class="control-label" id="engine-label">Engine</span>
+              <div class="segments" id="engine-buttons"></div>
+            </div>
+            <div class="control-group" role="group" aria-labelledby="monitor-label">
+              <span class="control-label" id="monitor-label">Monitor</span>
+              <div class="segments" id="monitor-buttons"></div>
+            </div>
+            <div class="control-group" role="group" aria-labelledby="run-label">
+              <span class="control-label" id="run-label">Run</span>
+              <div class="segments" id="run-buttons"></div>
+            </div>
+          </div>
+
+          <figure class="lanes-figure" aria-labelledby="lanes-title">
+            <figcaption>
+              <span id="lanes-title" class="figure-title">k for every program, in all eight cells</span>
+              <span class="figure-note">Click a lane to select the program nearest to that point, or use the program table. The same program is marked in every lane.</span>
+            </figcaption>
+            <div class="lanes" id="lanes"></div>
+            <ul class="legend" id="legend">
+              <li><span class="swatch tick-lower" aria-hidden="true"></span>k stayed below 1 for every choice of each cell's value within its timed runs</li>
+              <li><span class="swatch tick-higher" aria-hidden="true"></span>k stayed above 1 in the same test</li>
+              <li><span class="swatch tick-noise" aria-hidden="true"></span>within run-to-run noise</li>
+              <li><span class="swatch kbar" aria-hidden="true"></span>the cell's K with its 95% interval</li>
+              <li><span class="swatch band" aria-hidden="true"></span>tie margin, 0.80 to 1.25, around k = 1</li>
+              <li><span class="swatch sel" aria-hidden="true"></span>the selected program</li>
+            </ul>
+            <p class="lane-note" id="lane-note"></p>
+          </figure>
+
+          <div class="workbench">
+            <section class="case" id="case" aria-labelledby="case-title" tabindex="-1">
+              <h3 id="case-title" class="case-title"></h3>
+              <p class="case-status" id="case-status"></p>
+              <div class="bars" id="case-bars"></div>
+              <ol class="derivation" id="derivation"></ol>
+              <div class="stepper" id="stepper">
+                <div class="stepper-buttons">
+                  <button type="button" class="button" id="play"></button>
+                  <button type="button" class="button" id="reset"></button>
+                  <button type="button" class="button icon-only" id="step-prev" aria-label="Previous step"></button>
+                  <button type="button" class="button icon-only" id="step-next" aria-label="Next step"></button>
+                </div>
+                <p class="playstate" id="playstate" aria-live="polite"></p>
+              </div>
+              <div class="compare" id="compare"></div>
+              <details class="runs-details" id="runs-details">
+                <summary>The timed runs behind these values</summary>
+                <div class="scroll-region" role="region" aria-label="Timed runs" tabindex="0" id="runs-table"></div>
+              </details>
+              <div class="export">
+                <button type="button" class="button primary" id="export"></button>
+                <p class="fine">A JSON record with the saved runs, the values derived from them, their source files and the data file's sha256. <code>website/tools/check_case_record.py</code> recomputes it and accepts it or names the difference.</p>
+              </div>
+            </section>
+
+            <section class="programs" aria-labelledby="programs-title">
+              <h3 id="programs-title">Programs in this cell</h3>
+              <div class="filter">
+                <label for="program-filter">Filter programs</label>
+                <div class="filter-row">
+                  <input id="program-filter" type="search" autocomplete="off" spellcheck="false">
+                  <button type="button" class="button" id="filter-clear">Clear filter</button>
+                </div>
+              </div>
+              <p class="table-empty" id="table-empty" hidden></p>
+              <div class="scroll-region" role="region" aria-label="Program table" tabindex="0">
+                <table class="program-table" id="program-table">
+                  <thead>
+                    <tr>
+                      <th scope="col" aria-sort="none" id="th-program"><button type="button" class="sort" id="sort-program">Program</button></th>
+                      <th scope="col" class="num" aria-sort="none" id="th-k"><button type="button" class="sort" id="sort-k">k, first run</button></th>
+                      <th scope="col">Moved</th>
+                      <th scope="col" class="num">k, clean rerun</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section id="paper" class="wrap prose-section" aria-labelledby="paper-title">
+        <h2 id="paper-title">The paper</h2>
+        <p class="section-lead">Whamm is a language for writing WebAssembly monitors: small programs that count instructions, record which code ran or simulate a cache while another program runs. A monitor written once compiles two ways. The rewriting target inserts the probes into the program's own module, so the result runs on any engine. The engine target, wei, hands the same match rules to an engine that implements its interface, Wizard in the paper.</p>
+        <details>
+          <summary>What the paper set out to do</summary>
+          <div class="details-body">
+            <p>It argues that one general-purpose framework can express the monitors people otherwise write by hand, run them on any engine through rewriting, and still stay competitive with hand-written rewriting monitors on both targets. It compares Whamm's monitors with hand-written ones, with Wasabi and with Pin.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Its method, in plain terms</summary>
+          <div class="details-body">
+            <p>The evaluation runs the PolyBench/C programs with the medium dataset. Each time is the mean of five whole-process runs, so engine start-up and compilation are inside it. Relative overhead is the instrumented time over the uninstrumented time, and absolute overhead is their difference.</p>
+            <p>Every number for Whamm's rewriting target comes from one engine, Wizard: its interpreter and its single-pass JIT, on x86-64. Section 5.2.4 attributes a significant portion of the gap to Pin on long-running programs to that JIT's code quality, and expects monitor code to approach optimal speed in an engine with a more optimizing compiler. This study's extension tests that expectation in a different setup.</p>
+          </div>
+        </details>
+        <details>
+          <summary>What this study reproduced, and how close it came</summary>
+          <div class="details-body">
+            <div class="slot" data-claim="C21"></div>
+            <div class="slot" data-claim="C22"></div>
+          </div>
+        </details>
+      </section>
+
+      <section id="extension" class="wrap prose-section" aria-labelledby="extension-title">
+        <h2 id="extension-title">The extension: one module, two compilers</h2>
+        <p class="section-lead">The study keeps Whamm's own rewriting output and changes only the compiler. The same rewritten module of each program runs on the baseline and on the optimizing compiler of two production engines, and the program alone is timed on the same tiers. If code quality makes a monitor expensive, the optimizing tier should cut the monitor's cost by more than it cuts the program's own time. If the loads and stores of the monitor's state set the cost, it should not, at least for the monitors that keep one record per probe site.</p>
+        <div class="slot" data-claim="C2"></div>
+        <div class="slot" data-claim="C27"></div>
+        <div class="slot" data-claim="C28"></div>
+        <div class="scroll-region results-region" role="region" aria-label="Results of the eight cells" tabindex="0">
+          <table class="results-table" id="results-table">
+            <caption>The eight cells of the primary endpoint, first run, with the clean rerun beside them</caption>
+            <thead>
+              <tr><th scope="col">Engine</th><th scope="col">Monitor</th><th scope="col" class="num">K</th><th scope="col">95% interval</th><th scope="col">Label</th><th scope="col">Clean rerun</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="slot" data-claim="C4"></div>
+        <div class="slot" data-claim="C5"></div>
+        <div class="slot" data-claim="C6"></div>
+        <details id="control-details">
+          <summary>The control: a minimal probe at Whamm's own sites</summary>
+          <div class="details-body">
+            <p>To separate Whamm's emitted sequence from the work that any per-site probe has to do, the control rewrites each of Whamm's per-site probes into the minimal form at the same record address. B is the record's address, L the local Whamm uses, M the probe memory and F the field's offset inside the record.</p>
+            <figure class="listing" aria-labelledby="listing-title">
+              <figcaption id="listing-title">Whamm's probes and the minimal probes, as Wasm instructions. Struck lines are the ones the control removes; the marked line replaces them.</figcaption>
+              <div class="listing-grid">
+                <div class="listing-col">
+                  <p class="listing-head">Counter (hotness), Whamm</p>
+<pre><code>i32.const B
+<del>local.set L</del>
+<del>local.get L</del>
+<del>local.get L</del>
+i32.load M offset=F
+i32.const 1
+i32.add
+i32.store M offset=F</code></pre>
+                </div>
+                <div class="listing-col">
+                  <p class="listing-head">Counter, minimal probe</p>
+<pre><code>i32.const B
+<ins>i32.const B</ins>
+i32.load M offset=F
+i32.const 1
+i32.add
+i32.store M offset=F</code></pre>
+                </div>
+                <div class="listing-col">
+                  <p class="listing-head">Flag (instr-coverage), Whamm</p>
+<pre><code>i32.const B
+<del>local.set L</del>
+<del>local.get L</del>
+i32.const 1
+i32.store M offset=F</code></pre>
+                </div>
+                <div class="listing-col">
+                  <p class="listing-head">Flag, minimal probe</p>
+<pre><code>i32.const B
+i32.const 1
+i32.store M offset=F</code></pre>
+                </div>
+              </div>
+            </figure>
+            <div class="slot" data-claim="C20"></div>
+            <div class="slot" data-claim="C8"></div>
+            <div class="slot" data-claim="C9"></div>
+            <div class="slot" data-claim="C10"></div>
+            <div class="slot" data-claim="C11"></div>
+          </div>
+        </details>
+        <details>
+          <summary>Mechanism checks</summary>
+          <div class="details-body">
+            <div class="slot" data-claim="C18"></div>
+            <div class="slot" data-claim="C19"></div>
+          </div>
+        </details>
+        <details>
+          <summary>Where K comes from: an authored diagnostic</summary>
+          <div class="details-body">
+            <p>This split was written after the results were seen, and no separate validator has checked it. Its two factors multiply back to each program's k exactly, so it describes the result and adds no test of it.</p>
+            <div class="slot" data-claim="C12"></div>
+            <div class="slot" data-claim="C13"></div>
+          </div>
+        </details>
+        <details>
+          <summary>Other monitors and secondary measures</summary>
+          <div class="details-body">
+            <div class="slot" data-claim="C29"></div>
+            <div class="slot" data-claim="C26"></div>
+            <div class="slot" data-claim="C30"></div>
+            <div class="slot" data-claim="C34"></div>
+            <div class="slot" data-claim="C35"></div>
+          </div>
+        </details>
+      </section>
+
+      <section id="rerun" class="wrap prose-section" aria-labelledby="rerun-title">
+        <h2 id="rerun-title">Validation and the clean rerun</h2>
+        <p class="section-lead">A separately written validator recomputed the analysis from the raw files, and a clean rerun repeated every evaluation command in a fresh copy. The rerun did not match on three of its sealed rules. It was not run again to get a match; the differences are reported here and beside each result they touch.</p>
+        <div class="slot" data-claim="C31"></div>
+        <div class="slot" data-claim="C16"></div>
+        <div class="slot" data-claim="C17"></div>
+        <div class="slot" data-claim="C14"></div>
+        <div class="slot" data-claim="C15"></div>
+      </section>
+
+      <section id="limits" class="wrap prose-section" aria-labelledby="limits-title">
+        <h2 id="limits-title">Methods and limits</h2>
+        <div class="slot" data-claim="C32"></div>
+        <div class="slot" data-claim="C33"></div>
+        <div class="slot" data-claim="C24"></div>
+        <div class="slot" data-claim="C23"></div>
+        <ul class="limits">
+          <li>Execution only. Compilation, start-up and report flushing are outside every number here, so no result describes whole-process overhead as the paper's Fig. 8 does.</li>
+          <li>K is a share of run time, not a speed. It compares each monitor's cost with the program's own time on the same tier.</li>
+          <li>The minimal probe is the aarch64 sequence of a load, an add and a store. Footnote 9 of the paper describes x86-64, where an optimizing compiler could fold a counter update into one instruction; that case is untested.</li>
+          <li>Other processes on the laptop were not stopped during the runs, and the load average was recorded beside each timing run.</li>
+          <li>An inconclusive cell is not a tie. With this cohort, only one cell had the power to show a tie.</li>
+          <li>Whamm at the artifact's commit has no licence file, so its binary, the modules it emits, the control modules and the captured reports stay private. The numbers here come from them.</li>
+        </ul>
+        <details id="setup-details">
+          <summary>Difference in setup from the paper</summary>
+          <div class="details-body">
+            <p>The paper's measurements of Whamm's rewriting target and this study differ in four ways.</p>
+            <ul>
+              <li>Compilers: Winch to Cranelift and Liftoff to TurboFan, compared inside each engine. The paper measured Wizard's interpreter and single-pass JIT and compared Whamm with Pin.</li>
+              <li>Instruction set: aarch64 instead of x86-64.</li>
+              <li>Timing: execution only, where the paper timed whole processes.</li>
+              <li>Endpoint: K for four inline monitors. The paper's sentence in Section 5.2.4 concerns icount, imix and cache-sim against Pin.</li>
+            </ul>
+            <div class="slot" data-claim="C25"></div>
+            <div class="slot" data-claim="C7"></div>
+            <p>Taken word for word, with the minimal probe at the same addresses standing in for optimal code, the expectation agrees with the control: on both optimizing tiers Whamm's per-site probes cost what the minimal probe costs. The stronger prediction, that an optimizing tier cuts every inline monitor's cost by more than the program's own time, did not hold in this setup.</p>
+          </div>
+        </details>
+        <details>
+          <summary>What is unrun</summary>
+          <div class="details-body">
+            <ul>
+              <li>The paper's own experiments: the artifact's scripts need Wizard, V8 and Pin in a Docker setup on x86-64 Linux, and this laptop is arm64 and uses no Docker.</li>
+              <li>The wei engine target, Wizard's own monitors, Pin and the mem-access monitor.</li>
+              <li>Any run on another machine. The route is the section "Another machine" in <code>environment/README.md</code>: the same binaries with the same hashes, or a dated amendment with copies of the runner, lock and seal under new names, new run directories and an exploratory label.</li>
+              <li>The emitter change that the control's reading points to (idea 4 in <code>IDEAS.md</code>). It is not written, so no command for it exists yet.</li>
+              <li>Separate validation of the two authored diagnostics.</li>
+              <li>A spoken screen-reader session and a usability study of this page.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section id="evidence" class="wrap prose-section" aria-labelledby="evidence-title">
+        <h2 id="evidence-title">Evidence and sources</h2>
+        <details id="evidence-labels">
+          <summary>What the evidence labels mean</summary>
+          <div class="details-body">
+            <dl class="glossary">
+              <dt>locally frozen</dt><dd>Fixed in <code>PROTOCOL.md</code> and sealed by hash before the evaluation runs. The seal is local; nothing was pre-registered in public.</dd>
+              <dt>actual local execution</dt><dd>Computed from runs made on this laptop under the sealed protocol.</dd>
+              <dt>separately implemented local validation</dt><dd>Recomputed from the raw files by a validator written apart from the analysis, which imports none of its code.</dd>
+              <dt>clean rerun</dt><dd>From the rerun in a fresh copy of the sealed files and a new environment, on the same laptop.</dd>
+              <dt>fresh reproduced</dt><dd>A first-run value that the clean rerun matched within the tolerance fixed in the protocol.</dd>
+              <dt>authored diagnostic</dt><dd>An analysis written after the results were seen. No separate validator has checked it.</dd>
+              <dt>released-output replay</dt><dd>The authors' released results, re-scored here.</dd>
+            </dl>
+          </div>
+        </details>
+        <details>
+          <summary>Every claim on this page, with its evidence</summary>
+          <div class="details-body" id="evidence-list"></div>
+        </details>
+        <details>
+          <summary>Sources and licences</summary>
+          <div class="details-body">
+            <ul class="sources">
+              <li>The paper: E. Gilbert, M. Schneider, Z. An, S. Thalanki, W. Bowman, A. Y. Bai, B. L. Titzer and H. Miller, "Debugging WebAssembly? Put Some Whamm on It!", PACMPL 9 (OOPSLA2), Article 346, 2025, <a href="https://doi.org/10.1145/3763124">doi.org/10.1145/3763124</a>. CC-BY-4.0. This page quotes no figure and redraws none.</li>
+              <li>The artifact: <a href="https://github.com/ejrgilbert/oopsla2025-whamm-artifact">github.com/ejrgilbert/oopsla2025-whamm-artifact</a> at commit <code>e393f5eb6d82</code>, Apache-2.0: the PolyBench/C binaries, the monitor scripts and the released results.</li>
+              <li>PolyBench/C: distributed under the Ohio State University terms in the artifact, notice kept, no endorsement implied.</li>
+              <li>Whamm: <a href="https://github.com/ejrgilbert/whamm">github.com/ejrgilbert/whamm</a> at the artifact's commit <code>f7ffe1b10f68</code>, built here. That commit has no licence file, so nothing built from it is published.</li>
+              <li>wasmtime 51.0.0 through its Python wheel (Apache-2.0 WITH LLVM-exception); V8 13.6 in Node 24.18.0 (Node.js under MIT, V8 under BSD-3-Clause).</li>
+              <li>Fonts: Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono by the Braille Institute, OFL-1.1, from <a href="https://github.com/google/fonts">github.com/google/fonts</a>.</li>
+              <li>Icons: six Lucide icons, ISC; three of them derive from Feather, MIT.</li>
+              <li>Design review guidance: Unslop by Damir Sokolovsky, <a href="https://github.com/heydamir/unslop">github.com/heydamir/unslop</a>, CC-BY-4.0. No Unslop code or image is included.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>The data file and how to check it</summary>
+          <div class="details-body" id="data-facts"></div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Built by Harsh Kashyap.</p>
+      <p>An independent study of "Debugging WebAssembly? Put Some Whamm on It!"; not affiliated with or endorsed by its authors.</p>
+    </div>
+  </footer>
+</body>
+</html>

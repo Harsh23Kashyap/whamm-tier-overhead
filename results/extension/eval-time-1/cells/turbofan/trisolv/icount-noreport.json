@@ -1,0 +1,44 @@
+{
+ "timer": "v8_time.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--expose-gc",
+  "--no-wasm-lazy-compilation",
+  "--no-liftoff"
+ ],
+ "tier": "turbofan",
+ "app": "private/out/whamm/icount/trisolv-noreport.wasm",
+ "app_sha256": "f8cbe22ba733413320ac92a712802484f1b0d4a56566136fcb52e590ae2ac640",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 93903709
+  }
+ ],
+ "app_compile_ns": 66229917,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  2180750,
+  1995542,
+  1949000,
+  1955000,
+  1997584,
+  1961959,
+  1959208
+ ],
+ "warmup_ns": [
+  2242666,
+  2129750,
+  2230209
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T18:23:46.784Z"
+}

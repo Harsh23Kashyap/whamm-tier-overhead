@@ -1,0 +1,411 @@
+{
+ "cli_run": "results/baseline/cli-2026-11-30-run2",
+ "drift_A": {
+  "liftoff": {
+   "adi": 0.9995865902697689,
+   "gesummv": 1.0158882881130835,
+   "lu": 0.9870339784415901,
+   "syr2k": 0.9701151448478181,
+   "trmm": 0.961892031376529
+  },
+  "winch": {
+   "adi": 1.0096124327572154,
+   "gesummv": 0.9994568169473113,
+   "lu": 0.9767651890173751,
+   "syr2k": 1.0332258507135017,
+   "trmm": 1.0221066475902474
+  }
+ },
+ "exec_run": "results/baseline/exec-2026-11-30",
+ "label": "actual local execution, development slice",
+ "released": "results/baseline/released-dev-slice.json",
+ "spread_A": {
+  "liftoff": {
+   "cells": 55,
+   "max_cv_first5": 0.08779275226768414,
+   "median_cv_first5": 0.010269777644245508,
+   "median_cv_pairs_of_2": 0.007770571057725599,
+   "share_cv_le_5pct_first5": 0.9454545454545454,
+   "share_cv_le_5pct_pairs_of_2": 0.9818181818181818
+  },
+  "winch": {
+   "cells": 55,
+   "max_cv_first5": 0.051300345724424316,
+   "median_cv_first5": 0.007779005638755968,
+   "median_cv_pairs_of_2": 0.007284069514272502,
+   "share_cv_le_5pct_first5": 0.9818181818181818,
+   "share_cv_le_5pct_pairs_of_2": 0.9818181818181818
+  }
+ },
+ "timing_A": {
+  "liftoff": {
+   "checks": {
+    "A1_spearman_ge_0.71": true,
+    "A2_cache_sim_most_expensive": true,
+    "A3_basic_blocks_and_branches_cheapest": true,
+    "A4_level_within_third_to_3": true
+   },
+   "fidelity": {
+    "cheapest": [
+     "branches",
+     "basic-blocks"
+    ],
+    "level_ours_over_released": 0.8688290011041319,
+    "monitors": [
+     "cache-sim",
+     "hotness",
+     "icount",
+     "imix",
+     "loop-tracer",
+     "branches",
+     "basic-blocks"
+    ],
+    "our_order": [
+     "cache-sim",
+     "icount",
+     "imix",
+     "loop-tracer",
+     "hotness",
+     "branches",
+     "basic-blocks"
+    ],
+    "ours": {
+     "basic-blocks": 1.2277318331689102,
+     "branches": 1.3453334824677476,
+     "cache-sim": 40.52645998248525,
+     "hotness": 4.3667701419685,
+     "icount": 38.66663752020694,
+     "imix": 13.636272858437607,
+     "loop-tracer": 5.845822086716751
+    },
+    "released": {
+     "basic-blocks": 1.0652347041733334,
+     "branches": 2.024051944809784,
+     "cache-sim": 53.19525708244602,
+     "hotness": 15.008749482715329,
+     "icount": 15.559765723368747,
+     "imix": 11.804828853428862,
+     "loop-tracer": 7.624701730961939
+    },
+    "released_order": [
+     "cache-sim",
+     "icount",
+     "hotness",
+     "imix",
+     "loop-tracer",
+     "branches",
+     "basic-blocks"
+    ],
+    "spearman": 0.8928571428571429
+   },
+   "per_monitor_ro": {
+    "basic-blocks": 1.2277318331689102,
+    "branches": 1.3453334824677476,
+    "cache-sim": 40.52645998248525,
+    "call-graph": 1.0175975824000232,
+    "hotness": 4.3667701419685,
+    "icount": 38.66663752020694,
+    "imix": 13.636272858437607,
+    "instr-coverage": 3.275241062427835,
+    "loop-tracer": 5.845822086716751
+   },
+   "per_program_ro": {
+    "adi/basic-blocks": 1.0851731685865442,
+    "adi/branches": 1.1133300013573313,
+    "adi/cache-sim": 20.233416697748716,
+    "adi/call-graph": 0.9845971935598499,
+    "adi/hotness": 2.4716287127718473,
+    "adi/icount": 28.191126421774737,
+    "adi/imix": 8.484471605533601,
+    "adi/instr-coverage": 1.8758782405789942,
+    "adi/loop-tracer": 2.3338152938144305,
+    "gesummv/basic-blocks": 1.2721611798030035,
+    "gesummv/branches": 1.4744216131271553,
+    "gesummv/cache-sim": 36.44131713598323,
+    "gesummv/call-graph": 1.0838668132783569,
+    "gesummv/hotness": 4.650593613657865,
+    "gesummv/icount": 35.1050481298297,
+    "gesummv/imix": 12.352327259523948,
+    "gesummv/instr-coverage": 3.659185666168341,
+    "gesummv/loop-tracer": 5.951743077539535,
+    "lu/basic-blocks": 1.2200334089695481,
+    "lu/branches": 1.4222140805150592,
+    "lu/cache-sim": 60.015288307055386,
+    "lu/call-graph": 1.053767970037788,
+    "lu/hotness": 5.458344071402903,
+    "lu/icount": 48.31611704609211,
+    "lu/imix": 18.435455346913226,
+    "lu/instr-coverage": 4.073096605439009,
+    "lu/loop-tracer": 6.94479973572574,
+    "syr2k/basic-blocks": 1.1933493672791229,
+    "syr2k/branches": 1.398930329600488,
+    "syr2k/cache-sim": 59.09242696057352,
+    "syr2k/call-graph": 0.9834489698795906,
+    "syr2k/hotness": 6.079786450211876,
+    "syr2k/icount": 50.38929871475076,
+    "syr2k/imix": 18.406831663103983,
+    "syr2k/instr-coverage": 4.3224922958435466,
+    "syr2k/loop-tracer": 12.801620721855603,
+    "trmm/basic-blocks": 1.3878325408290657,
+    "trmm/branches": 1.3494074206613518,
+    "trmm/cache-sim": 41.80578011101672,
+    "trmm/call-graph": 0.986617913761834,
+    "trmm/hotness": 4.162562856155786,
+    "trmm/icount": 35.873164985064165,
+    "trmm/imix": 13.257813777843467,
+    "trmm/instr-coverage": 3.1186620858195613,
+    "trmm/loop-tracer": 5.528313069033672
+   },
+   "within_tolerance": true
+  },
+  "winch": {
+   "checks": {
+    "A1_spearman_ge_0.71": true,
+    "A2_cache_sim_most_expensive": true,
+    "A3_basic_blocks_and_branches_cheapest": true,
+    "A4_level_within_third_to_3": true
+   },
+   "fidelity": {
+    "cheapest": [
+     "branches",
+     "basic-blocks"
+    ],
+    "level_ours_over_released": 0.8073850360332887,
+    "monitors": [
+     "cache-sim",
+     "hotness",
+     "icount",
+     "imix",
+     "loop-tracer",
+     "branches",
+     "basic-blocks"
+    ],
+    "our_order": [
+     "cache-sim",
+     "icount",
+     "hotness",
+     "loop-tracer",
+     "imix",
+     "branches",
+     "basic-blocks"
+    ],
+    "ours": {
+     "basic-blocks": 1.1501154657607318,
+     "branches": 1.364170918409543,
+     "cache-sim": 62.640264885036224,
+     "hotness": 10.741367275978304,
+     "icount": 16.692320988734657,
+     "imix": 4.429699681430215,
+     "loop-tracer": 6.907493231270279
+    },
+    "released": {
+     "basic-blocks": 1.0652347041733334,
+     "branches": 2.024051944809784,
+     "cache-sim": 53.19525708244602,
+     "hotness": 15.008749482715329,
+     "icount": 15.559765723368747,
+     "imix": 11.804828853428862,
+     "loop-tracer": 7.624701730961939
+    },
+    "released_order": [
+     "cache-sim",
+     "icount",
+     "hotness",
+     "imix",
+     "loop-tracer",
+     "branches",
+     "basic-blocks"
+    ],
+    "spearman": 0.9642857142857143
+   },
+   "per_monitor_ro": {
+    "basic-blocks": 1.1501154657607318,
+    "branches": 1.364170918409543,
+    "cache-sim": 62.640264885036224,
+    "call-graph": 1.0495912318564533,
+    "hotness": 10.741367275978304,
+    "icount": 16.692320988734657,
+    "imix": 4.429699681430215,
+    "instr-coverage": 8.563152566671215,
+    "loop-tracer": 6.907493231270279
+   },
+   "per_program_ro": {
+    "adi/basic-blocks": 0.9247200011925653,
+    "adi/branches": 0.9412804719169365,
+    "adi/cache-sim": 32.67381646328468,
+    "adi/call-graph": 0.9339080840315729,
+    "adi/hotness": 7.631060782031163,
+    "adi/icount": 12.540256313806532,
+    "adi/imix": 3.09878848473622,
+    "adi/instr-coverage": 5.6447976267446265,
+    "adi/loop-tracer": 3.016007239535257,
+    "gesummv/basic-blocks": 1.2080956707684989,
+    "gesummv/branches": 1.4630981251661248,
+    "gesummv/cache-sim": 54.3615885313988,
+    "gesummv/call-graph": 1.0849400020022502,
+    "gesummv/hotness": 9.958978905937126,
+    "gesummv/icount": 14.736667753795363,
+    "gesummv/imix": 4.2661430533772196,
+    "gesummv/instr-coverage": 8.28461426930757,
+    "gesummv/loop-tracer": 5.950917905006516,
+    "lu/basic-blocks": 1.1558454997714196,
+    "lu/branches": 1.435087877531205,
+    "lu/cache-sim": 85.26783971955284,
+    "lu/call-graph": 1.050678738335896,
+    "lu/hotness": 11.94942839818342,
+    "lu/icount": 17.563174978995804,
+    "lu/imix": 4.855375939471824,
+    "lu/instr-coverage": 9.32808607938512,
+    "lu/loop-tracer": 7.389591700990432,
+    "syr2k/basic-blocks": 1.2114960338587875,
+    "syr2k/branches": 1.5100954427254567,
+    "syr2k/cache-sim": 83.71195044933125,
+    "syr2k/call-graph": 1.01007876254925,
+    "syr2k/hotness": 12.243844647348604,
+    "syr2k/icount": 18.940412728818,
+    "syr2k/imix": 5.099160365456701,
+    "syr2k/instr-coverage": 9.909712621197492,
+    "syr2k/loop-tracer": 13.561040538842953,
+    "trmm/basic-blocks": 1.2863935536422801,
+    "trmm/branches": 1.5829548919011482,
+    "trmm/cache-sim": 76.06821099264131,
+    "trmm/call-graph": 1.184584182882222,
+    "trmm/hotness": 12.859768944618558,
+    "trmm/icount": 21.08072123626736,
+    "trmm/imix": 5.2110175720617375,
+    "trmm/instr-coverage": 10.65109196192327,
+    "trmm/loop-tracer": 8.743242907494393
+   },
+   "within_tolerance": true
+  }
+ },
+ "timing_B": {
+  "checks": {
+   "B1_spearman_ge_0.60": true,
+   "B2_basic_blocks_and_branches_in_cheapest_three": true
+  },
+  "fidelity": {
+   "cheapest": [
+    "basic-blocks",
+    "branches",
+    "call-graph"
+   ],
+   "level_ours_over_released": 0.4145496556131876,
+   "monitors": [
+    "cache-sim",
+    "hotness",
+    "icount",
+    "imix",
+    "loop-tracer",
+    "branches",
+    "basic-blocks",
+    "instr-coverage",
+    "call-graph"
+   ],
+   "our_order": [
+    "cache-sim",
+    "hotness",
+    "instr-coverage",
+    "icount",
+    "loop-tracer",
+    "imix",
+    "basic-blocks",
+    "branches",
+    "call-graph"
+   ],
+   "ours": {
+    "basic-blocks": 1.8907336594450235,
+    "branches": 1.7475248546660824,
+    "cache-sim": 24.67599804482596,
+    "call-graph": 1.3100074528444239,
+    "hotness": 11.355873120266727,
+    "icount": 7.984789228931465,
+    "imix": 2.9564493253386748,
+    "instr-coverage": 10.150525626974021,
+    "loop-tracer": 4.256114934256929
+   },
+   "released": {
+    "basic-blocks": 3.160378701649514,
+    "branches": 3.8563880423024592,
+    "cache-sim": 36.57957762245062,
+    "call-graph": 7.942775937947447,
+    "hotness": 20.43826560641348,
+    "icount": 13.677713537436967,
+    "imix": 10.864896987160472,
+    "instr-coverage": 39.11545293865946,
+    "loop-tracer": 8.13218254092688
+   },
+   "released_order": [
+    "instr-coverage",
+    "cache-sim",
+    "hotness",
+    "icount",
+    "imix",
+    "loop-tracer",
+    "call-graph",
+    "branches",
+    "basic-blocks"
+   ],
+   "spearman": 0.8666666666666667
+  },
+  "per_monitor_ro": {
+   "basic-blocks": 1.8907336594450235,
+   "branches": 1.7475248546660824,
+   "cache-sim": 24.67599804482596,
+   "call-graph": 1.3100074528444239,
+   "hotness": 11.355873120266727,
+   "icount": 7.984789228931465,
+   "imix": 2.9564493253386748,
+   "instr-coverage": 10.150525626974021,
+   "loop-tracer": 4.256114934256929
+  },
+  "per_program_ro": {
+   "adi/basic-blocks": 1.2589123622956477,
+   "adi/branches": 1.1809687620626077,
+   "adi/cache-sim": 27.808710402240035,
+   "adi/call-graph": 1.129454068766556,
+   "adi/hotness": 8.200276679550868,
+   "adi/icount": 10.737628793837207,
+   "adi/imix": 2.864662737648224,
+   "adi/instr-coverage": 6.652713435132287,
+   "adi/loop-tracer": 2.870807607831823,
+   "gesummv/basic-blocks": 3.217283646263898,
+   "gesummv/branches": 2.391001842107106,
+   "gesummv/cache-sim": 3.7707096149256327,
+   "gesummv/call-graph": 1.691777257237264,
+   "gesummv/hotness": 13.443315949865797,
+   "gesummv/icount": 2.1843916259407195,
+   "gesummv/imix": 1.8195148883335879,
+   "gesummv/instr-coverage": 13.642486367615811,
+   "gesummv/loop-tracer": 2.1222356153257493,
+   "lu/basic-blocks": 1.2610255505733665,
+   "lu/branches": 1.5233214963693111,
+   "lu/cache-sim": 74.84251808260314,
+   "lu/call-graph": 1.0430065261692645,
+   "lu/hotness": 11.634196490548444,
+   "lu/icount": 15.795668892972373,
+   "lu/imix": 4.4654374481991645,
+   "lu/instr-coverage": 9.314036118643028,
+   "lu/loop-tracer": 6.801212523828977,
+   "syr2k/basic-blocks": 2.046801116243166,
+   "syr2k/branches": 1.9271204430170228,
+   "syr2k/cache-sim": 46.063649639195944,
+   "syr2k/call-graph": 1.3676661396250485,
+   "syr2k/hotness": 12.336115862887459,
+   "syr2k/icount": 11.222683698171139,
+   "syr2k/imix": 3.6037292098932645,
+   "syr2k/instr-coverage": 11.172659734315502,
+   "syr2k/loop-tracer": 8.429011744517124,
+   "trmm/basic-blocks": 2.3113589588518613,
+   "trmm/branches": 1.966065836242661,
+   "trmm/cache-sim": 25.308299354547653,
+   "trmm/call-graph": 1.4154350795584643,
+   "trmm/hotness": 11.935837894765903,
+   "trmm/icount": 7.806271471619377,
+   "trmm/imix": 2.6928175214849426,
+   "trmm/instr-coverage": 11.409216588032432,
+   "trmm/loop-tracer": 3.998582352072939
+  }
+ },
+ "verdict_within_tolerance": true
+}

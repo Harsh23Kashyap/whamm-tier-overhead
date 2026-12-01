@@ -1,0 +1,39 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/out/whamm/call-graph/bicg-noreport.wasm",
+ "app_sha256": "37f614290a88ce94e7b2de19d0b684387dd9be953a6653464736331bf6147254",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 28599750
+  }
+ ],
+ "app_compile_ns": 4732666,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  389750,
+  402500,
+  391333,
+  384000,
+  403917,
+  395416,
+  383708
+ ],
+ "warmup_ns": [
+  501042,
+  421292,
+  395334
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T23:54:22+0530"
+}

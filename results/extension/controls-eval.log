@@ -1,0 +1,40 @@
+start 2026-11-30T23:03:02+0530 load averages: 5.30 6.02 6.09
+returncode=1 timed_out=False seconds=71.144
+tched=0
+cholesky        instr-coverage-min-x-noreport rc=0 counters=0 flags=9513 unmatched=0
+cholesky        basic-blocks-min-noreport    rc=0 counters=1255 flags=0 unmatched=0
+cholesky        basic-blocks-min-report      rc=0 counters=1255 flags=0 unmatched=11
+cholesky        basic-blocks-x-noreport      rc=0 counters=0 flags=0 unmatched=0
+cholesky        basic-blocks-min-x-noreport  rc=0 counters=1255 flags=0 unmatched=0
+cholesky        hotness-dense-noreport       rc=0 counters=9513 flags=0 unmatched=0
+cholesky        hotness-dense-x-noreport     rc=0 counters=9513 flags=0 unmatched=0
+ludcmp          hotness-min-noreport         rc=0 counters=10773 flags=0 unmatched=0
+ludcmp          hotness-min-report           rc=0 counters=10773 flags=0 unmatched=11
+ludcmp          hotness-x-noreport           rc=0 counters=0 flags=0 unmatched=0
+ludcmp          hotness-min-x-noreport       rc=0 counters=10773 flags=0 unmatched=0
+ludcmp          instr-coverage-min-noreport  rc=0 counters=0 flags=10773 unmatched=0
+ludcmp          instr-coverage-min-report    rc=0 counters=0 flags=10773 unmatched=11
+ludcmp          instr-coverage-x-noreport    rc=0 counters=0 flags=0 unmatched=0
+ludcmp          instr-coverage-min-x-noreport rc=0 counters=0 flags=10773 unmatched=0
+ludcmp          basic-blocks-min-noreport    rc=0 counters=1365 flags=0 unmatched=0
+ludcmp          basic-blocks-min-report      rc=0 counters=1365 flags=0 unmatched=11
+ludcmp          basic-blocks-x-noreport      rc=0 counters=0 flags=0 unmatched=0
+ludcmp          basic-blocks-min-x-noreport  rc=0 counters=1365 flags=0 unmatched=0
+ludcmp          hotness-dense-noreport       rc=0 counters=10773 flags=0 unmatched=0
+ludcmp          hotness-dense-x-noreport     rc=0 counters=10773 flags=0 unmatched=0
+floyd-warshall  hotness-min-noreport         rc=0 counters=7422 flags=0 unmatched=0
+floyd-warshall  hotness-min-report           rc=0 counters=7422 flags=0 unmatched=11
+floyd-warshall  hotness-x-noreport           rc=0 counters=0 flags=0 unmatched=0
+floyd-warshall  hotness-min-x-noreport       rc=0 counters=7422 flags=0 unmatched=0
+floyd-warshall  instr-coverage-min-noreport  rc=0 counters=0 flags=7422 unmatched=0
+floyd-warshall  instr-coverage-min-report    rc=0 counters=0 flags=7422 unmatched=11
+floyd-warshall  instr-coverage-x-noreport    rc=0 counters=0 flags=0 unmatched=0
+floyd-warshall  instr-coverage-min-x-noreport rc=0 counters=0 flags=7422 unmatched=0
+floyd-warshall  basic-blocks-min-noreport    rc=0 counters=1010 flags=0 unmatched=0
+floyd-warshall  basic-blocks-min-report      rc=0 counters=1010 flags=0 unmatched=11
+floyd-warshall  basic-blocks-x-noreport      rc=0 counters=0 flags=0 unmatched=0
+floyd-warshall  basic-blocks-min-x-noreport  rc=0 counters=1010 flags=0 unmatched=0
+floyd-warshall  hotness-dense-noreport       rc=0 counters=7422 flags=0 unmatched=0
+floyd-warshall  hotness-dense-x-noreport     rc=0 counters=7422 flags=0 unmatched=0
+336 of 336 control modules built; checks passed: False
+minprobe exit=1 2026-11-30T23:04:14+0530

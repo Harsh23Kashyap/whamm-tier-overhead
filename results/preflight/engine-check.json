@@ -1,0 +1,53 @@
+{
+ "wasmtime": {
+  "winch": {
+   "result": 7,
+   "instructions": 35,
+   "uses_x28": true
+  },
+  "cranelift": {
+   "result": 7,
+   "instructions": 11,
+   "uses_x28": false
+  },
+  "pulley": {
+   "result": 7
+  }
+ },
+ "v8": {
+  "liftoff-only": {
+   "returncode": 0,
+   "compilers": [
+    "Liftoff"
+   ],
+   "printed_result": true
+  },
+  "no-liftoff": {
+   "returncode": 0,
+   "compilers": [
+    "TurboFan"
+   ],
+   "printed_result": true
+  },
+  "wasm-jitless": {
+   "returncode": 0,
+   "compilers": [
+    "Liftoff"
+   ],
+   "printed_result": true
+  },
+  "jitless": {
+   "returncode": 1,
+   "stderr_tail": [
+    "Node.js v24.18.0"
+   ]
+  }
+ },
+ "checks": {
+  "all_wasmtime_tiers_return_7": true,
+  "winch_code_differs_from_cranelift": true,
+  "liftoff_only_compiles_with_liftoff": true,
+  "no_liftoff_compiles_with_turbofan": true,
+  "wasm_jitless_has_no_interpreter_here": true
+ }
+}

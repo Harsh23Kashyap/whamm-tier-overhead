@@ -1,0 +1,10 @@
+{
+ "slug": "wasm-monitor-overhead-across-compiler-tiers",
+ "institution": "Carnegie Mellon University",
+ "area": "WebAssembly engines, compilers and dynamic instrumentation",
+ "accent": "#9a5a12",
+ "type_pairing": "Atkinson Hyperlegible Next text and headings / Atkinson Hyperlegible Mono code and identifiers",
+ "archetype": "two-column first screen with the title and finding beside one saved case drawn to scale, then an inspector with eight full-width k lanes above a case sheet and a program table, then labelled disclosures",
+ "signature": "k lanes: each of 24 programs a tick on a log k axis around the k = 1 spine and the 0.80 to 1.25 tie band, blue or ochre beyond run-to-run noise, short grey within it, with the cell K and its interval; the selected program marked in all eight lanes",
+ "motion": "user-started finite five-step replay of how one case's k is computed, transform and opacity only, pause, reset and direct stepping; no entrance motion"
+}

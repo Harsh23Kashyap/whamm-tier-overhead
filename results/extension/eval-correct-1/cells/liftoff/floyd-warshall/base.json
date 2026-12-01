@@ -1,0 +1,27 @@
+{
+ "timer": "v8_time.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--expose-gc",
+  "--no-wasm-lazy-compilation",
+  "--liftoff-only"
+ ],
+ "tier": "liftoff",
+ "app": "private/src-clone/artifact/resources/suites/polybench/floyd-warshall.wasm",
+ "app_sha256": "f2a8b568be9e743c060a81638eac608f298a4642c32500d4c2e30b567c812e86",
+ "libs": [],
+ "app_compile_ns": 456125,
+ "warmup": 0,
+ "runs": 1,
+ "run_ns": [
+  137464959
+ ],
+ "warmup_ns": [],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T17:46:46.741Z"
+}

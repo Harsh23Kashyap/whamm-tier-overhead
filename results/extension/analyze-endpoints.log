@@ -1,0 +1,12 @@
+returncode=0 timed_out=False seconds=8.28
+wasmtime/icount          n=23 K=0.453 ci=[0.354, 0.556] lower (direction test rejects K = 1)
+wasmtime/imix            n=23 K=1.531 ci=[1.204, 1.872] higher (direction test rejects K = 1)
+wasmtime/hotness         n=23 K=0.838 ci=[0.696, 0.997] inconclusive (discordant-pair floor not met)
+wasmtime/instr-coverage  n=23 K=0.74 ci=[0.586, 0.897] lower (direction test rejects K = 1)
+v8/icount                n=23 K=0.298 ci=[0.266, 0.329] lower (direction test rejects K = 1)
+v8/imix                  n=23 K=0.382 ci=[0.32, 0.434] lower (direction test rejects K = 1)
+v8/hotness               n=23 K=2.119 ci=[1.938, 2.311] higher (direction test rejects K = 1)
+v8/instr-coverage        n=23 K=2.238 ci=[2.05, 2.435] higher (direction test rejects K = 1)
+wasmtime mixed
+v8 state-traffic account supported
+exit=0

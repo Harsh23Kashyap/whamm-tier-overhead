@@ -1,0 +1,37 @@
+{
+ "timer": "v8_time.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--expose-gc",
+  "--no-wasm-lazy-compilation",
+  "--no-liftoff"
+ ],
+ "tier": "turbofan",
+ "app": "private/src-clone/artifact/resources/suites/polybench/adi.wasm",
+ "app_sha256": "9319a373e1ea05be2b36cfccb8338450f537deb859189c1a86276edcaedfa753",
+ "libs": [],
+ "app_compile_ns": 17293166,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  55685875,
+  55631417,
+  55332709,
+  57246584,
+  57042875,
+  58304916,
+  56308833
+ ],
+ "warmup_ns": [
+  55553875,
+  56047750,
+  55220417
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T16:49:29.677Z"
+}

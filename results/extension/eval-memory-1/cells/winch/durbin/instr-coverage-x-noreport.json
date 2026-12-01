@@ -1,0 +1,33 @@
+{
+ "tool": "wt_memory.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "app": "private/out/control/instr-coverage-x/durbin-noreport.wasm",
+ "app_sha256": "8eb1745747845339c5601a510e16d3f0ecb7a2474c8157c034632ef6c2e6db04",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25"
+  }
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "memories": {
+  "memory": {
+   "bytes": 8388608,
+   "sha256": "9eca9d43fd5b173ea0add8035a416b3e47676b1c86c230eb3641862328f1add8"
+  },
+  "mem1": {
+   "bytes": 65536,
+   "sha256": "90bb5716b555b0cc9fa29f4e1a048accf31fc505490f8169919b5763d655bb04"
+  },
+  "mem2": {
+   "bytes": 327680,
+   "sha256": "b168d40aebe5e2f61727ce671fdfd333ca812ccdbda726f65b44819c7aacbf3e"
+  }
+ },
+ "finished_at": "2026-11-30T23:36:34+0530"
+}

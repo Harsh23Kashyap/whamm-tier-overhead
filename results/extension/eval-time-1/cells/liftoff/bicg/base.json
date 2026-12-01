@@ -1,0 +1,37 @@
+{
+ "timer": "v8_time.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--expose-gc",
+  "--no-wasm-lazy-compilation",
+  "--liftoff-only"
+ ],
+ "tier": "liftoff",
+ "app": "private/src-clone/artifact/resources/suites/polybench/bicg.wasm",
+ "app_sha256": "8aaf7b172a23c7542defe56df27033d6789a486122e35b9cd3655babe58472d0",
+ "libs": [],
+ "app_compile_ns": 512292,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  641750,
+  661041,
+  638958,
+  634416,
+  648041,
+  663500,
+  640209
+ ],
+ "warmup_ns": [
+  735667,
+  649417,
+  667292
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T18:24:08.415Z"
+}

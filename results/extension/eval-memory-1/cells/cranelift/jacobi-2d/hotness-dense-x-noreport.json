@@ -1,0 +1,33 @@
+{
+ "tool": "wt_memory.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "app": "private/out/control/hotness-dense-x/jacobi-2d-noreport.wasm",
+ "app_sha256": "f17593dcecfeecfb2d4d5e13df2be8017ff6ecf422c7056a90d85080b88fa67e",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25"
+  }
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "memories": {
+  "memory": {
+   "bytes": 8388608,
+   "sha256": "1a123c24fd6ec4e99594a1d8d6cf5ca2f31f3467a4272d80b93f7d9178433965"
+  },
+  "mem1": {
+   "bytes": 65536,
+   "sha256": "1294b3f34373df1d7492a96d98356656fc8ae77152878dd4c8e15019273983dc"
+  },
+  "mem2": {
+   "bytes": 327680,
+   "sha256": "eda0706a91a96a4417a5970f4ea57d131b6bc44099e491f198b13edb9c2b76a6"
+  }
+ },
+ "finished_at": "2026-11-30T23:43:27+0530"
+}

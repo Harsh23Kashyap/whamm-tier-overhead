@@ -1,0 +1,32 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/src-clone/artifact/resources/suites/polybench/cholesky.wasm",
+ "app_sha256": "d67f516f6d6d208e8370b72ad9559b9b37bdc933819635456c3d4358ea4adac8",
+ "libs": [],
+ "app_compile_ns": 2391416,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  144637708,
+  144802584,
+  144605625,
+  144721084,
+  146010125,
+  145635750,
+  145871208
+ ],
+ "warmup_ns": [
+  153754042,
+  146802500,
+  144836833
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-12-01T00:27:41+0530"
+}

@@ -1,0 +1,39 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/out/control/basic-blocks-min/floyd-warshall-noreport.wasm",
+ "app_sha256": "a3e691f40a1bba4b1707746c75201176539408f5c05d233dce2c31b88ec1ef88",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 8622208
+  }
+ ],
+ "app_compile_ns": 1277833,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  309485208,
+  309430209,
+  308792917,
+  311964708,
+  312331334,
+  309092875,
+  310312291
+ ],
+ "warmup_ns": [
+  308961458,
+  310820584,
+  306618041
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-12-01T00:47:58+0530"
+}

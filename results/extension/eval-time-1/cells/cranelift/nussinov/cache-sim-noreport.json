@@ -1,0 +1,45 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/out/whamm/cache-sim/nussinov-noreport.wasm",
+ "app_sha256": "08add00611c483908e2c819220ccd7cd6c824d52cc78699049586113f8d83416",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 26120166
+  },
+  {
+   "name": "cache",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/cache.wasm",
+   "sha256": "691d64405a2955300b699ecbe371c7ec3b85549c8f8be60fd39522cb15b3bb6a",
+   "compile_ns": 5772833
+  }
+ ],
+ "app_compile_ns": 11352583,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  792420083,
+  789684083,
+  783387709,
+  783638500,
+  796507583,
+  811451292,
+  784504500
+ ],
+ "warmup_ns": [
+  792875125,
+  790430750,
+  795818792
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-12-01T00:07:14+0530"
+}

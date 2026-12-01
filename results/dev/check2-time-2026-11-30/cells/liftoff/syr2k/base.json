@@ -1,0 +1,37 @@
+{
+ "timer": "v8_time.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--expose-gc",
+  "--no-wasm-lazy-compilation",
+  "--liftoff-only"
+ ],
+ "tier": "liftoff",
+ "app": "private/src-clone/artifact/resources/suites/polybench/syr2k.wasm",
+ "app_sha256": "3f50522c8676449f7b17215ebd0ed5470e49b7ebd2909c5d13c2ce89d862e8ec",
+ "libs": [],
+ "app_compile_ns": 1049916,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  13633541,
+  13474084,
+  13614083,
+  13652250,
+  13649709,
+  13625584,
+  13571334
+ ],
+ "warmup_ns": [
+  13831959,
+  13590250,
+  13630667
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T16:46:09.809Z"
+}

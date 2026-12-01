@@ -1,0 +1,32 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/src-clone/artifact/resources/suites/polybench/trmm.wasm",
+ "app_sha256": "a09b0a94dcc8fff536bf307ec878084008d214e175216fd3fbe0dc1d76423d4d",
+ "libs": [],
+ "app_compile_ns": 6049375,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  3989916,
+  4013125,
+  4005584,
+  3913459,
+  4017250,
+  3926708,
+  3924375
+ ],
+ "warmup_ns": [
+  3975958,
+  3897375,
+  3940792
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T22:15:19+0530"
+}

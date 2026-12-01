@@ -1,0 +1,32 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/src-clone/artifact/resources/suites/polybench/ludcmp.wasm",
+ "app_sha256": "e376329a99d0028b5c37c2a764acb7eb2930990a66f169ef0a88c408e414bc58",
+ "libs": [],
+ "app_compile_ns": 4893875,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  48231542,
+  48404083,
+  48066292,
+  48089875,
+  48105833,
+  47943041,
+  48520209
+ ],
+ "warmup_ns": [
+  48327125,
+  48062125,
+  48179209
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-12-01T00:37:30+0530"
+}

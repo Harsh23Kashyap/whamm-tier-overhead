@@ -1,0 +1,32 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/src-clone/artifact/resources/suites/polybench/floyd-warshall.wasm",
+ "app_sha256": "f2a8b568be9e743c060a81638eac608f298a4642c32500d4c2e30b567c812e86",
+ "libs": [],
+ "app_compile_ns": 4108916,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  295801958,
+  295590417,
+  292731041,
+  293530875,
+  293275458,
+  290241583,
+  292721916
+ ],
+ "warmup_ns": [
+  294728084,
+  294884750,
+  294881708
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-12-01T00:46:18+0530"
+}

@@ -1,0 +1,39 @@
+{
+ "tool": "v8_memory.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--no-wasm-lazy-compilation",
+  "--liftoff-only"
+ ],
+ "tier": "liftoff",
+ "app": "private/out/control/basic-blocks-min-x/floyd-warshall-noreport.wasm",
+ "app_sha256": "3a298fe1ccd4ef7e8cde39b61cff977dbeedf0dd04f4a1ebb201a9fa58acfcb6",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25"
+  }
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "memories": {
+  "memory": {
+   "bytes": 8388608,
+   "sha256": "d8c6bbf70eb44bec1c2e0ba04effc33560517aa0cc58fa7639d1c8bf648c1286"
+  },
+  "mem1": {
+   "bytes": 65536,
+   "sha256": "35f6533d311759ee2ef98964c9c216fb1b1d3599d96386470a8ad2f5ca6aff04"
+  },
+  "mem2": {
+   "bytes": 65536,
+   "sha256": "e3f7eda9b89a3c06e76ad9302d436a0ddc5a3819973b520a21ca17b9eb8b2321"
+  }
+ },
+ "finished_at": "2026-11-30T18:19:22.039Z"
+}

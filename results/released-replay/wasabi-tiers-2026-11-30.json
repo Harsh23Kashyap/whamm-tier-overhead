@@ -1,0 +1,69 @@
+{
+ "input": {
+  "polybench-fmks.csv": "49e9bbc086ebe62b5c0748fedbfd3abac25fac87ebb43772da88ecb9ee152b4e"
+ },
+ "monitors": {
+  "basic-blocks": {
+   "geomean_prod_over_liftoff": 1.004384164984919,
+   "max": 1.0340006475329018,
+   "min": 0.9867965570606901,
+   "n": 29,
+   "skipped": 0
+  },
+  "branches": {
+   "geomean_prod_over_liftoff": 0.998484378098458,
+   "max": 1.051310620770057,
+   "min": 0.8926256071011349,
+   "n": 29,
+   "skipped": 0
+  },
+  "cache-sim": {
+   "geomean_prod_over_liftoff": 1.0049402343486404,
+   "max": 1.0373922871749885,
+   "min": 0.9840626613533571,
+   "n": 29,
+   "skipped": 0
+  },
+  "call-graph": {
+   "n": 0,
+   "skipped": 29
+  },
+  "hotness": {
+   "geomean_prod_over_liftoff": 1.0002728855541372,
+   "max": 1.0129179174440677,
+   "min": 0.9769035595466405,
+   "n": 29,
+   "skipped": 0
+  },
+  "icount": {
+   "geomean_prod_over_liftoff": 1.0006365038906206,
+   "max": 1.1594937183752794,
+   "min": 0.9410692247860417,
+   "n": 29,
+   "skipped": 0
+  },
+  "imix": {
+   "geomean_prod_over_liftoff": 1.0060070158096823,
+   "max": 1.053001852677444,
+   "min": 0.9706325260881224,
+   "n": 29,
+   "skipped": 0
+  },
+  "instr-coverage": {
+   "n": 0,
+   "skipped": 29
+  },
+  "loop-tracer": {
+   "geomean_prod_over_liftoff": 0.8982814272146674,
+   "max": 0.9680094692279758,
+   "min": 0.8613896083092285,
+   "n": 29,
+   "skipped": 0
+  },
+  "mem-access": {
+   "n": 0,
+   "skipped": 29
+  }
+ },
+ "rows": 493
+}

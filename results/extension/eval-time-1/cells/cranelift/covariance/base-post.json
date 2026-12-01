@@ -1,0 +1,32 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/src-clone/artifact/resources/suites/polybench/covariance.wasm",
+ "app_sha256": "cdf86e59a5d7b66c7ca7358c03adb5e5272044ecb6168b47b2c3e02ab1300def",
+ "libs": [],
+ "app_compile_ns": 5277709,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  6452625,
+  6299666,
+  6381250,
+  6397292,
+  6353792,
+  6397625,
+  6349667
+ ],
+ "warmup_ns": [
+  6398875,
+  6292625,
+  6327583
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T23:58:18+0530"
+}

@@ -1,0 +1,32 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/src-clone/artifact/resources/suites/polybench/seidel-2d.wasm",
+ "app_sha256": "22846e64533d0e17fff37339209259d94f4fce0ff4cf1f7ae744ffcf7d0f846e",
+ "libs": [],
+ "app_compile_ns": 2380375,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  135782834,
+  144820833,
+  143114500,
+  143507250,
+  142155167,
+  132541083,
+  131731125
+ ],
+ "warmup_ns": [
+  133242750,
+  137421708,
+  138245458
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-12-01T00:21:22+0530"
+}

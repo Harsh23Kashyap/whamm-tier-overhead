@@ -1,0 +1,37 @@
+{
+ "timer": "v8_time.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--expose-gc",
+  "--no-wasm-lazy-compilation",
+  "--liftoff-only"
+ ],
+ "tier": "liftoff",
+ "app": "private/src-clone/artifact/resources/suites/polybench/doitgen.wasm",
+ "app_sha256": "bf991cbbf8dc54650053667c01e2769f93797f15326e623bc84a6475cf376001",
+ "libs": [],
+ "app_compile_ns": 1040583,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  8738125,
+  8695791,
+  8777500,
+  8794375,
+  8782167,
+  8746459,
+  9125583
+ ],
+ "warmup_ns": [
+  8890541,
+  8677167,
+  8742541
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T18:26:11.960Z"
+}

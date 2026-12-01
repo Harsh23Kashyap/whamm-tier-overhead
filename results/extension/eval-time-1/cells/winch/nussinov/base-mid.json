@@ -1,0 +1,32 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/src-clone/artifact/resources/suites/polybench/nussinov.wasm",
+ "app_sha256": "6591cb5f69884ab5289ef57e538c3d5e7016963833006d4fa1a16cac10b901b5",
+ "libs": [],
+ "app_compile_ns": 2304291,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  78108500,
+  77782083,
+  77538250,
+  80282917,
+  78610833,
+  78867333,
+  78623875
+ ],
+ "warmup_ns": [
+  78242708,
+  77893834,
+  80449875
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-12-01T00:06:39+0530"
+}

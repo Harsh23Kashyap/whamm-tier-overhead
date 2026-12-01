@@ -1,0 +1,71 @@
+{
+ "stdout_dir": "private/scratch/correct-2026-11-30/winch",
+ "programs": {
+  "gesummv": {
+   "icount": 5582740,
+   "hotness_total": 5582740,
+   "imix_total": 5582740,
+   "hotness_sites": 9898,
+   "instr_coverage_sites": 9898,
+   "hotness_sites_executed": 1769,
+   "instr_coverage_reached": 1819,
+   "icount_equals_hotness": true,
+   "icount_equals_imix": true,
+   "coverage_sites_subset_of_hotness_sites": true,
+   "ok": true
+  },
+  "trmm": {
+   "icount": 120076075,
+   "hotness_total": 120076075,
+   "imix_total": 120076075,
+   "hotness_sites": 10102,
+   "instr_coverage_sites": 10102,
+   "hotness_sites_executed": 1748,
+   "instr_coverage_reached": 1795,
+   "icount_equals_hotness": true,
+   "icount_equals_imix": true,
+   "coverage_sites_subset_of_hotness_sites": true,
+   "ok": true
+  },
+  "syr2k": {
+   "icount": 277154045,
+   "hotness_total": 277154045,
+   "imix_total": 277154045,
+   "hotness_sites": 10077,
+   "instr_coverage_sites": 10077,
+   "hotness_sites_executed": 1831,
+   "instr_coverage_reached": 1878,
+   "icount_equals_hotness": true,
+   "icount_equals_imix": true,
+   "coverage_sites_subset_of_hotness_sites": true,
+   "ok": true
+  },
+  "adi": {
+   "icount": 686602158,
+   "hotness_total": 686602158,
+   "imix_total": 686602158,
+   "hotness_sites": 9619,
+   "instr_coverage_sites": 9619,
+   "hotness_sites_executed": 1971,
+   "instr_coverage_reached": 2022,
+   "icount_equals_hotness": true,
+   "icount_equals_imix": true,
+   "coverage_sites_subset_of_hotness_sites": true,
+   "ok": true
+  },
+  "lu": {
+   "icount": 2327994313,
+   "hotness_total": 2327994313,
+   "imix_total": 2327994313,
+   "hotness_sites": 9494,
+   "instr_coverage_sites": 9494,
+   "hotness_sites_executed": 1877,
+   "instr_coverage_reached": 1913,
+   "icount_equals_hotness": true,
+   "icount_equals_imix": true,
+   "coverage_sites_subset_of_hotness_sites": true,
+   "ok": true
+  }
+ },
+ "passed": true
+}

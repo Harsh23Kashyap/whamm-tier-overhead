@@ -1,0 +1,22 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/src-clone/artifact/resources/suites/polybench/heat-3d.wasm",
+ "app_sha256": "cba962d57f1bb3208aec2e15ced7543b68e7f8e9e53aa99e6f50116f621560c9",
+ "libs": [],
+ "app_compile_ns": 4747750,
+ "warmup": 0,
+ "runs": 1,
+ "run_ns": [
+  13953834
+ ],
+ "warmup_ns": [],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T23:13:53+0530"
+}

@@ -1,0 +1,44 @@
+{
+ "timer": "v8_time.mjs",
+ "node": "v24.18.0",
+ "v8": "13.6.233.17-node.50",
+ "exec_argv": [
+  "--no-warnings",
+  "--expose-gc",
+  "--no-wasm-lazy-compilation",
+  "--no-liftoff"
+ ],
+ "tier": "turbofan",
+ "app": "private/out/whamm/hotness/jacobi-2d-noreport.wasm",
+ "app_sha256": "71c7cc4b8ee936a5192a84731cf53df72bc6ef3265896bde0bc94566370e7224",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 88718916
+  }
+ ],
+ "app_compile_ns": 42254833,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  169478416,
+  170060959,
+  169277291,
+  169858584,
+  170707833,
+  170388667,
+  169131500
+ ],
+ "warmup_ns": [
+  168612167,
+  168931042,
+  169943375
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T18:44:14.633Z"
+}

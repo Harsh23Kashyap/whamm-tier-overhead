@@ -1,0 +1,45 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/out/whamm/loop-tracer/heat-3d-noreport.wasm",
+ "app_sha256": "5263c3d2376f2ac582d6eb07569837974bb752722e38c96444d5d3ca0a41a1b4",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 9449500
+  },
+  {
+   "name": "tracer",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/tracer.wasm",
+   "sha256": "fb95747ce39b8a1321798a5f4e6bc6ae6cd4851fcd4806858f19cba86d563a96",
+   "compile_ns": 3680875
+  }
+ ],
+ "app_compile_ns": 1393458,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  337443417,
+  331339708,
+  330455709,
+  332361541,
+  332242833,
+  330518750,
+  329177333
+ ],
+ "warmup_ns": [
+  332648208,
+  340045166,
+  362213375
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-12-01T00:21:49+0530"
+}

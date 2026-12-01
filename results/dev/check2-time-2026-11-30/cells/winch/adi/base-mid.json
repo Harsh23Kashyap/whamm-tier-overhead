@@ -1,0 +1,32 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "winch",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/src-clone/artifact/resources/suites/polybench/adi.wasm",
+ "app_sha256": "9319a373e1ea05be2b36cfccb8338450f537deb859189c1a86276edcaedfa753",
+ "libs": [],
+ "app_compile_ns": 2229583,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  80668458,
+  81153208,
+  80903334,
+  82551417,
+  80888500,
+  81005083,
+  80840792
+ ],
+ "warmup_ns": [
+  81353959,
+  80902792,
+  80828292
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T22:19:30+0530"
+}

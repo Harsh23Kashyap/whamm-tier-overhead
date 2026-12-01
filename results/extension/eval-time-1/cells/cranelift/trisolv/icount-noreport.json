@@ -1,0 +1,39 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/out/whamm/icount/trisolv-noreport.wasm",
+ "app_sha256": "f8cbe22ba733413320ac92a712802484f1b0d4a56566136fcb52e590ae2ac640",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 24311166
+  }
+ ],
+ "app_compile_ns": 25046458,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  1137750,
+  1075000,
+  1070792,
+  1068625,
+  1071666,
+  1072750,
+  1094542
+ ],
+ "warmup_ns": [
+  1194542,
+  1084125,
+  1089292
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T23:53:46+0530"
+}

@@ -1,0 +1,29 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/out/whamm/basic-blocks/durbin-report.wasm",
+ "app_sha256": "bf9187f3c2d7a5adc5a728d1f42308b06a69efa770063d95ccff89218f3df00b",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 25287833
+  }
+ ],
+ "app_compile_ns": 6030833,
+ "warmup": 0,
+ "runs": 1,
+ "run_ns": [
+  8896584
+ ],
+ "warmup_ns": [],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T23:07:57+0530"
+}

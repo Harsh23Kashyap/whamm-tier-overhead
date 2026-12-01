@@ -1,0 +1,39 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/out/control/instr-coverage-min/adi-noreport.wasm",
+ "app_sha256": "ee5e5cd4278c8dd79471ffda130e5e2bf425febe05bceadee49aeefc30689dc0",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25",
+   "compile_ns": 28316125
+  }
+ ],
+ "app_compile_ns": 16530459,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  131512083,
+  131109084,
+  132268083,
+  130589792,
+  130990292,
+  130562000,
+  130969000
+ ],
+ "warmup_ns": [
+  134545167,
+  131366875,
+  130939500
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-11-30T22:18:03+0530"
+}

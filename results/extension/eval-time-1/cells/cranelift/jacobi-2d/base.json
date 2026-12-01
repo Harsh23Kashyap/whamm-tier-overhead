@@ -1,0 +1,32 @@
+{
+ "timer": "wt_time.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "opt_level": "default",
+ "multi_memory": true,
+ "app": "private/src-clone/artifact/resources/suites/polybench/jacobi-2d.wasm",
+ "app_sha256": "4fc95a04f0cee9825e31270e748f20f5b0fc796f0e9a039bee20e93cedbb5495",
+ "libs": [],
+ "app_compile_ns": 4392416,
+ "warmup": 3,
+ "runs": 7,
+ "run_ns": [
+  10433000,
+  10439166,
+  10549042,
+  10512709,
+  10656166,
+  10729792,
+  10491625
+ ],
+ "warmup_ns": [
+  10552333,
+  10491416,
+  10493459
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "finished_at": "2026-12-01T00:14:07+0530"
+}

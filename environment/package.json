@@ -1,0 +1,11 @@
+{
+  "name": "wasm-monitor-tier-env",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Node side of the timing environment: scripts/v8_time.mjs uses only node:wasi, node:fs, node:path and node:crypto, so there are no npm dependencies",
+  "type": "module",
+  "engines": {
+    "node": "24.18.0"
+  },
+  "license": "MIT"
+}

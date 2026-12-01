@@ -1,0 +1,19 @@
+{
+ "tool": "wt_memory.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "app": "private/src-clone/artifact/resources/suites/polybench/trmm.wasm",
+ "app_sha256": "a09b0a94dcc8fff536bf307ec878084008d214e175216fd3fbe0dc1d76423d4d",
+ "libs": [],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "memories": {
+  "memory": {
+   "bytes": 8388608,
+   "sha256": "411a40285ddf3d70c42fdd59459b80b5515ccd4e04667cc5c764651db5731134"
+  }
+ },
+ "finished_at": "2026-11-30T22:11:36+0530"
+}

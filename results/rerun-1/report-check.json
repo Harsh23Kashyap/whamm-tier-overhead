@@ -1,0 +1,186 @@
+{
+ "label": "authored diagnostic",
+ "started_at": "2026-12-01T06:07:42+0530",
+ "question": "for each correctness-run report that differs between the runs, does the first run's own module reproduce its report in the rerun environment?",
+ "differing_pairs": [
+  [
+   "symm",
+   "instr-coverage-min-report"
+  ],
+  [
+   "symm",
+   "instr-coverage-report"
+  ]
+ ],
+ "checks": [
+  {
+   "program": "symm",
+   "variant": "instr-coverage-min-report",
+   "module": "private/out/control/instr-coverage-min/symm-report.wasm",
+   "first_module_sha256": "8e5681cc4dced104243d3e7174cb9d3e10874a65d3deb5e9009c87cafa0b14ef",
+   "rerun_module_sha256": "589d24d13192da03ef28da926c4665e1247dc7239877c7a11bd84d00246d077c",
+   "tiers": {
+    "winch": {
+     "returncode": 0,
+     "seconds": 0.52,
+     "stderr_tail": "",
+     "module_sha256_run": "8e5681cc4dced104243d3e7174cb9d3e10874a65d3deb5e9009c87cafa0b14ef",
+     "report_sha256": "22a8c2cacb6fb5bec83037772dbba9ce2b3ad4a6a5ee5076ab4bca5c5c059da3",
+     "first_run_report_sha256": "22a8c2cacb6fb5bec83037772dbba9ce2b3ad4a6a5ee5076ab4bca5c5c059da3",
+     "rerun_report_sha256": "a43e59de1ae200715c9f1ca420b34ec40253cb550854bea927fe85c7cba1f209",
+     "reproduces_first_run_report": true,
+     "equals_rerun_report": false,
+     "report_lines": {
+      "first_run": 10176,
+      "rerun": 10179,
+      "this_check": 10176
+     }
+    },
+    "cranelift": {
+     "returncode": 0,
+     "seconds": 0.4,
+     "stderr_tail": "",
+     "module_sha256_run": "8e5681cc4dced104243d3e7174cb9d3e10874a65d3deb5e9009c87cafa0b14ef",
+     "report_sha256": "22a8c2cacb6fb5bec83037772dbba9ce2b3ad4a6a5ee5076ab4bca5c5c059da3",
+     "first_run_report_sha256": "22a8c2cacb6fb5bec83037772dbba9ce2b3ad4a6a5ee5076ab4bca5c5c059da3",
+     "rerun_report_sha256": "a43e59de1ae200715c9f1ca420b34ec40253cb550854bea927fe85c7cba1f209",
+     "reproduces_first_run_report": true,
+     "equals_rerun_report": false,
+     "report_lines": {
+      "first_run": 10176,
+      "rerun": 10179,
+      "this_check": 10176
+     }
+    },
+    "liftoff": {
+     "returncode": 0,
+     "seconds": 0.29,
+     "stderr_tail": "",
+     "module_sha256_run": "8e5681cc4dced104243d3e7174cb9d3e10874a65d3deb5e9009c87cafa0b14ef",
+     "report_sha256": "22a8c2cacb6fb5bec83037772dbba9ce2b3ad4a6a5ee5076ab4bca5c5c059da3",
+     "first_run_report_sha256": "22a8c2cacb6fb5bec83037772dbba9ce2b3ad4a6a5ee5076ab4bca5c5c059da3",
+     "rerun_report_sha256": "a43e59de1ae200715c9f1ca420b34ec40253cb550854bea927fe85c7cba1f209",
+     "reproduces_first_run_report": true,
+     "equals_rerun_report": false,
+     "report_lines": {
+      "first_run": 10176,
+      "rerun": 10179,
+      "this_check": 10176
+     }
+    },
+    "turbofan": {
+     "returncode": 0,
+     "seconds": 0.35,
+     "stderr_tail": "",
+     "module_sha256_run": "8e5681cc4dced104243d3e7174cb9d3e10874a65d3deb5e9009c87cafa0b14ef",
+     "report_sha256": "22a8c2cacb6fb5bec83037772dbba9ce2b3ad4a6a5ee5076ab4bca5c5c059da3",
+     "first_run_report_sha256": "22a8c2cacb6fb5bec83037772dbba9ce2b3ad4a6a5ee5076ab4bca5c5c059da3",
+     "rerun_report_sha256": "a43e59de1ae200715c9f1ca420b34ec40253cb550854bea927fe85c7cba1f209",
+     "reproduces_first_run_report": true,
+     "equals_rerun_report": false,
+     "report_lines": {
+      "first_run": 10176,
+      "rerun": 10179,
+      "this_check": 10176
+     }
+    }
+   },
+   "reproduced_on_all_tiers": true
+  },
+  {
+   "program": "symm",
+   "variant": "instr-coverage-report",
+   "module": "private/out/whamm/instr-coverage/symm-report.wasm",
+   "first_module_sha256": "29a3083751e234215048f8ec6df8ab9d30fe007178e3ee0b2cea2fea053b94aa",
+   "rerun_module_sha256": "2ab029ee793a301af36cd7baa69da05aa48cabe89a59af9ad18e5a2c9cd96d13",
+   "tiers": {
+    "winch": {
+     "returncode": 0,
+     "seconds": 0.58,
+     "stderr_tail": "",
+     "module_sha256_run": "29a3083751e234215048f8ec6df8ab9d30fe007178e3ee0b2cea2fea053b94aa",
+     "report_sha256": "22a8c2cacb6fb5bec83037772dbba9ce2b3ad4a6a5ee5076ab4bca5c5c059da3",
+     "first_run_report_sha256": "22a8c2cacb6fb5bec83037772dbba9ce2b3ad4a6a5ee5076ab4bca5c5c059da3",
+     "rerun_report_sha256": "a43e59de1ae200715c9f1ca420b34ec40253cb550854bea927fe85c7cba1f209",
+     "reproduces_first_run_report": true,
+     "equals_rerun_report": false,
+     "report_lines": {
+      "first_run": 10176,
+      "rerun": 10179,
+      "this_check": 10176
+     }
+    },
+    "cranelift": {
+     "returncode": 0,
+     "seconds": 0.39,
+     "stderr_tail": "",
+     "module_sha256_run": "29a3083751e234215048f8ec6df8ab9d30fe007178e3ee0b2cea2fea053b94aa",
+     "report_sha256": "22a8c2cacb6fb5bec83037772dbba9ce2b3ad4a6a5ee5076ab4bca5c5c059da3",
+     "first_run_report_sha256": "22a8c2cacb6fb5bec83037772dbba9ce2b3ad4a6a5ee5076ab4bca5c5c059da3",
+     "rerun_report_sha256": "a43e59de1ae200715c9f1ca420b34ec40253cb550854bea927fe85c7cba1f209",
+     "reproduces_first_run_report": true,
+     "equals_rerun_report": false,
+     "report_lines": {
+      "first_run": 10176,
+      "rerun": 10179,
+      "this_check": 10176
+     }
+    },
+    "liftoff": {
+     "returncode": 0,
+     "seconds": 0.29,
+     "stderr_tail": "",
+     "module_sha256_run": "29a3083751e234215048f8ec6df8ab9d30fe007178e3ee0b2cea2fea053b94aa",
+     "report_sha256": "22a8c2cacb6fb5bec83037772dbba9ce2b3ad4a6a5ee5076ab4bca5c5c059da3",
+     "first_run_report_sha256": "22a8c2cacb6fb5bec83037772dbba9ce2b3ad4a6a5ee5076ab4bca5c5c059da3",
+     "rerun_report_sha256": "a43e59de1ae200715c9f1ca420b34ec40253cb550854bea927fe85c7cba1f209",
+     "reproduces_first_run_report": true,
+     "equals_rerun_report": false,
+     "report_lines": {
+      "first_run": 10176,
+      "rerun": 10179,
+      "this_check": 10176
+     }
+    },
+    "turbofan": {
+     "returncode": 0,
+     "seconds": 0.36,
+     "stderr_tail": "",
+     "module_sha256_run": "29a3083751e234215048f8ec6df8ab9d30fe007178e3ee0b2cea2fea053b94aa",
+     "report_sha256": "22a8c2cacb6fb5bec83037772dbba9ce2b3ad4a6a5ee5076ab4bca5c5c059da3",
+     "first_run_report_sha256": "22a8c2cacb6fb5bec83037772dbba9ce2b3ad4a6a5ee5076ab4bca5c5c059da3",
+     "rerun_report_sha256": "a43e59de1ae200715c9f1ca420b34ec40253cb550854bea927fe85c7cba1f209",
+     "reproduces_first_run_report": true,
+     "equals_rerun_report": false,
+     "report_lines": {
+      "first_run": 10176,
+      "rerun": 10179,
+      "this_check": 10176
+     }
+    }
+   },
+   "reproduced_on_all_tiers": true
+  }
+ ],
+ "amendment_1_rebuilds": {
+  "note": "sha256 of the symm instr-coverage modules rebuilt for AMENDMENT-1 (private/scratch/stage9-diag)",
+  "files": {
+   "symm-ic-noreport-again.wasm": "b7adf172eba6bb3cc999b2e8370d7fbd5e0890043228c15f2a2e361203b96978",
+   "symm-ic-report-again.wasm": "2ab029ee793a301af36cd7baa69da05aa48cabe89a59af9ad18e5a2c9cd96d13",
+   "symm-ic-report-r1.wasm": "2ab029ee793a301af36cd7baa69da05aa48cabe89a59af9ad18e5a2c9cd96d13",
+   "symm-ic-report-r2.wasm": "2ab029ee793a301af36cd7baa69da05aa48cabe89a59af9ad18e5a2c9cd96d13",
+   "symm-ic-report-r3.wasm": "2ab029ee793a301af36cd7baa69da05aa48cabe89a59af9ad18e5a2c9cd96d13"
+  },
+  "rerun_report_modules_equal_to_a_rebuild": {
+   "private/out/control/instr-coverage-min/symm-report.wasm": [],
+   "private/out/whamm/instr-coverage/symm-report.wasm": [
+    "symm-ic-report-again.wasm",
+    "symm-ic-report-r1.wasm",
+    "symm-ic-report-r2.wasm",
+    "symm-ic-report-r3.wasm"
+   ]
+  }
+ },
+ "all_reproduced": true,
+ "finished_at": "2026-12-01T06:07:46+0530"
+}

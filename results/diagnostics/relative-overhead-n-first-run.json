@@ -1,0 +1,336 @@
+{
+ "check": {
+  "largest_log_gap_to_stored_means": 0.0,
+  "ok": true
+ },
+ "inputs": {
+  "results/extension/analysis.json": "e6533f459a1853a19376ae3d476464c21b4a39d966ca1c88e0cfedcb21196fbe",
+  "results/extension/correct.json": "f9828ad877c4a80f16ed146d03c4e816571ec953a62f5190c92b1f8fe6d8390f",
+  "results/extension/eval-time-1/plan.json": "9bc3f6d623d94f15ad62089f560fb22654d76458ee4644007fec403280101b89"
+ },
+ "label": "authored diagnostic",
+ "tiers": {
+  "cranelift": {
+   "basic-blocks": {
+    "geomean_ro": 1.1022332712392457,
+    "n": 23,
+    "programs_left_out": [
+     "jacobi-1d"
+    ]
+   },
+   "basic-blocks-min": {
+    "geomean_ro": 1.12046940159825,
+    "n": 23,
+    "programs_left_out": [
+     "jacobi-1d"
+    ]
+   },
+   "branches": {
+    "geomean_ro": 1.1845974381463935,
+    "n": 23,
+    "programs_left_out": [
+     "jacobi-1d"
+    ]
+   },
+   "cache-sim": {
+    "geomean_ro": 51.20148370728893,
+    "n": 23,
+    "programs_left_out": [
+     "jacobi-1d"
+    ]
+   },
+   "call-graph": {
+    "geomean_ro": 1.0526578491910763,
+    "n": 22,
+    "programs_left_out": [
+     "jacobi-1d",
+     "trisolv"
+    ]
+   },
+   "hotness": {
+    "geomean_ro": 9.456101507246041,
+    "n": 23,
+    "programs_left_out": [
+     "jacobi-1d"
+    ]
+   },
+   "hotness-dense": {
+    "geomean_ro": 7.075046316361837,
+    "n": 23,
+    "programs_left_out": [
+     "jacobi-1d"
+    ]
+   },
+   "hotness-min": {
+    "geomean_ro": 9.46189209618775,
+    "n": 23,
+    "programs_left_out": [
+     "jacobi-1d"
+    ]
+   },
+   "icount": {
+    "geomean_ro": 8.386898730994824,
+    "n": 23,
+    "programs_left_out": [
+     "jacobi-1d"
+    ]
+   },
+   "imix": {
+    "geomean_ro": 6.980211241181223,
+    "n": 23,
+    "programs_left_out": [
+     "jacobi-1d"
+    ]
+   },
+   "instr-coverage": {
+    "geomean_ro": 6.839277076008452,
+    "n": 23,
+    "programs_left_out": [
+     "jacobi-1d"
+    ]
+   },
+   "instr-coverage-min": {
+    "geomean_ro": 6.958781920551926,
+    "n": 23,
+    "programs_left_out": [
+     "jacobi-1d"
+    ]
+   },
+   "loop-tracer": {
+    "geomean_ro": 6.392712192275249,
+    "n": 23,
+    "programs_left_out": [
+     "jacobi-1d"
+    ]
+   }
+  },
+  "liftoff": {
+   "basic-blocks": {
+    "geomean_ro": 1.2914944511631319,
+    "n": 24,
+    "programs_left_out": []
+   },
+   "basic-blocks-min": {
+    "geomean_ro": 1.1154282758354253,
+    "n": 24,
+    "programs_left_out": []
+   },
+   "branches": {
+    "geomean_ro": 1.3812718328865963,
+    "n": 24,
+    "programs_left_out": []
+   },
+   "cache-sim": {
+    "geomean_ro": 45.35321966272223,
+    "n": 24,
+    "programs_left_out": []
+   },
+   "call-graph": {
+    "geomean_ro": 1.0540192207782908,
+    "n": 24,
+    "programs_left_out": []
+   },
+   "hotness": {
+    "geomean_ro": 5.032363012224127,
+    "n": 24,
+    "programs_left_out": []
+   },
+   "hotness-dense": {
+    "geomean_ro": 4.696204487536427,
+    "n": 24,
+    "programs_left_out": []
+   },
+   "hotness-min": {
+    "geomean_ro": 4.981662760930378,
+    "n": 24,
+    "programs_left_out": []
+   },
+   "icount": {
+    "geomean_ro": 44.97160555393928,
+    "n": 24,
+    "programs_left_out": []
+   },
+   "imix": {
+    "geomean_ro": 16.88273034242248,
+    "n": 24,
+    "programs_left_out": []
+   },
+   "instr-coverage": {
+    "geomean_ro": 3.798988687093343,
+    "n": 24,
+    "programs_left_out": []
+   },
+   "instr-coverage-min": {
+    "geomean_ro": 3.7427463924473674,
+    "n": 24,
+    "programs_left_out": []
+   },
+   "loop-tracer": {
+    "geomean_ro": 6.18258220232702,
+    "n": 24,
+    "programs_left_out": []
+   }
+  },
+  "turbofan": {
+   "basic-blocks": {
+    "geomean_ro": 1.1305005183740466,
+    "n": 22,
+    "programs_left_out": [
+     "jacobi-1d",
+     "trisolv"
+    ]
+   },
+   "basic-blocks-min": {
+    "geomean_ro": 1.1319372138595167,
+    "n": 23,
+    "programs_left_out": [
+     "jacobi-1d"
+    ]
+   },
+   "branches": {
+    "geomean_ro": 1.291870596524066,
+    "n": 23,
+    "programs_left_out": [
+     "jacobi-1d"
+    ]
+   },
+   "cache-sim": {
+    "geomean_ro": 52.26524042830803,
+    "n": 23,
+    "programs_left_out": [
+     "jacobi-1d"
+    ]
+   },
+   "call-graph": {
+    "geomean_ro": 1.0778299394589874,
+    "n": 23,
+    "programs_left_out": [
+     "jacobi-1d"
+    ]
+   },
+   "hotness": {
+    "geomean_ro": 9.36274938173451,
+    "n": 23,
+    "programs_left_out": [
+     "jacobi-1d"
+    ]
+   },
+   "hotness-dense": {
+    "geomean_ro": 7.416013694172542,
+    "n": 23,
+    "programs_left_out": [
+     "jacobi-1d"
+    ]
+   },
+   "hotness-min": {
+    "geomean_ro": 9.366830500148652,
+    "n": 23,
+    "programs_left_out": [
+     "jacobi-1d"
+    ]
+   },
+   "icount": {
+    "geomean_ro": 14.068850471936598,
+    "n": 23,
+    "programs_left_out": [
+     "jacobi-1d"
+    ]
+   },
+   "imix": {
+    "geomean_ro": 7.247914568949468,
+    "n": 23,
+    "programs_left_out": [
+     "jacobi-1d"
+    ]
+   },
+   "instr-coverage": {
+    "geomean_ro": 7.132408281624664,
+    "n": 23,
+    "programs_left_out": [
+     "jacobi-1d"
+    ]
+   },
+   "instr-coverage-min": {
+    "geomean_ro": 7.1395429693939345,
+    "n": 23,
+    "programs_left_out": [
+     "jacobi-1d"
+    ]
+   },
+   "loop-tracer": {
+    "geomean_ro": 6.915329516426777,
+    "n": 23,
+    "programs_left_out": [
+     "jacobi-1d"
+    ]
+   }
+  },
+  "winch": {
+   "basic-blocks": {
+    "geomean_ro": 1.1540491990802906,
+    "n": 24,
+    "programs_left_out": []
+   },
+   "basic-blocks-min": {
+    "geomean_ro": 1.1034784948867198,
+    "n": 24,
+    "programs_left_out": []
+   },
+   "branches": {
+    "geomean_ro": 1.3642093735369225,
+    "n": 24,
+    "programs_left_out": []
+   },
+   "cache-sim": {
+    "geomean_ro": 62.98760616090219,
+    "n": 24,
+    "programs_left_out": []
+   },
+   "call-graph": {
+    "geomean_ro": 1.071866144682794,
+    "n": 24,
+    "programs_left_out": []
+   },
+   "hotness": {
+    "geomean_ro": 10.935817322546873,
+    "n": 24,
+    "programs_left_out": []
+   },
+   "hotness-dense": {
+    "geomean_ro": 6.349966170692162,
+    "n": 24,
+    "programs_left_out": []
+   },
+   "hotness-min": {
+    "geomean_ro": 7.196393698874227,
+    "n": 24,
+    "programs_left_out": []
+   },
+   "icount": {
+    "geomean_ro": 16.634031620790548,
+    "n": 24,
+    "programs_left_out": []
+   },
+   "imix": {
+    "geomean_ro": 4.763953013401282,
+    "n": 24,
+    "programs_left_out": []
+   },
+   "instr-coverage": {
+    "geomean_ro": 8.60089817595783,
+    "n": 24,
+    "programs_left_out": []
+   },
+   "instr-coverage-min": {
+    "geomean_ro": 4.413961158973643,
+    "n": 24,
+    "programs_left_out": []
+   },
+   "loop-tracer": {
+    "geomean_ro": 6.401134045312981,
+    "n": 24,
+    "programs_left_out": []
+   }
+  }
+ }
+}

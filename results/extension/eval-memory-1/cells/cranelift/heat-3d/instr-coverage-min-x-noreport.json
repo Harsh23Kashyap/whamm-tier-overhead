@@ -1,0 +1,33 @@
+{
+ "tool": "wt_memory.py",
+ "wasmtime_py": "51.0.0",
+ "tier": "cranelift",
+ "app": "private/out/control/instr-coverage-min-x/heat-3d-noreport.wasm",
+ "app_sha256": "95d63ef173ca2a84575bb345e439f77321afd4ee9b984c081ed28d6146124edb",
+ "libs": [
+  {
+   "name": "whamm_core",
+   "path": "private/src-clone/artifact/resources/monitors/whamm/utils/whamm_core.wasm",
+   "sha256": "d4f47fd078ed727c37b47eb0c06165d679919720b2f1fc18ed216e5f38d81c25"
+  }
+ ],
+ "exit_codes": [
+  0
+ ],
+ "errors": [],
+ "memories": {
+  "memory": {
+   "bytes": 8388608,
+   "sha256": "dff9b1f5dc0b46db5897576d52b2ce9542af4d4e82d8332916be88be471f76b6"
+  },
+  "mem1": {
+   "bytes": 65536,
+   "sha256": "7f40294eb4dedea0e68aa0425f10f88987354ee98fc8cbe44008b5d93a9f525c"
+  },
+  "mem2": {
+   "bytes": 327680,
+   "sha256": "5dbfb8a31000c3ec5ccb78821ac75a52743d31a362e4ffe39054691b78411116"
+  }
+ },
+ "finished_at": "2026-11-30T23:44:54+0530"
+}

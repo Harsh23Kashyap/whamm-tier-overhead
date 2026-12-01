@@ -1,0 +1,29 @@
+{
+  "base": "/wasm-monitor-overhead-across-compiler-tiers/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "loadingSelector": "[aria-busy='true']",
+  "storageKeys": ["wasm-tiers-inspector"],
+  "colorSchemes": ["light", "dark"],
+  "tabStops": 40,
+  "minTabStops": 12,
+  "steps": [
+    {"name": "choose wasmtime", "actions": [{"click": "[data-engine=wasmtime]"}], "expect": [{"text": ["#case-title", "wasmtime"]}, {"count": ["[data-engine=wasmtime][aria-pressed=true]", 1]}]},
+    {"name": "choose instr-coverage", "actions": [{"click": "[data-monitor=instr-coverage]"}], "expect": [{"text": ["#compare", "clean rerun did not match"]}, {"count": [".lane.is-current[data-cell='wasmtime/instr-coverage']", 1]}]},
+    {"name": "pick symm in the program table", "actions": [{"click": "#program-table button[data-program=symm]"}], "expect": [{"text": ["#case-program", "^symm$"]}, {"count": ["#program-table tr.is-selected", 1]}]},
+    {"name": "pick a program by clicking a lane", "actions": [{"click": ".lane[data-cell='v8/icount'] .lane-plot"}], "expect": [{"text": ["#case-title", "V8, icount"]}, {"count": [".lane.is-current[data-cell='v8/icount']", 1]}]},
+    {"name": "filter programs to one", "actions": [{"fill": ["#program-filter", "jacobi-1"]}], "expect": [{"count": ["#program-table tbody tr", 1]}]},
+    {"name": "filter with no match", "actions": [{"fill": ["#program-filter", "zzz"]}], "expect": [{"visible": "#table-empty"}, {"count": ["#program-table tbody tr", 0]}]},
+    {"name": "clear the filter", "actions": [{"click": "#filter-clear"}], "expect": [{"count": ["#program-table tbody tr", 24]}, {"hidden": "#table-empty"}]},
+    {"name": "select the excluded program", "actions": [{"click": "[data-engine=v8]"}, {"click": "[data-monitor=hotness]"}, {"click": "#program-table button[data-program=jacobi-1d]"}], "expect": [{"text": ["#case-status", "Excluded"]}, {"text": ["#playstate", "no k to step through"]}]},
+    {"name": "sort by k", "actions": [{"click": "#sort-k"}], "expect": [{"text": ["#program-table tbody tr:first-child button", "seidel-2d"]}, {"count": ["#th-k[aria-sort=ascending]", 1]}]},
+    {"name": "switch to the clean rerun", "actions": [{"click": "[data-run=rerun]"}], "expect": [{"text": ["#lane-note", "Clean rerun"]}, {"text": ["#case-status", "Clean rerun"]}]},
+    {"name": "step back in the derivation", "actions": [{"click": "[data-run=first]"}, {"click": "#program-table button[data-program=durbin]"}, {"click": "#step-prev"}], "expect": [{"text": ["#playstate", "step 4 of 5"]}]},
+    {"name": "reset the derivation", "actions": [{"click": "#reset"}], "expect": [{"text": ["#playstate", "step 1 of 5"]}]},
+    {"name": "open the control disclosure", "actions": [{"click": "#control-details summary"}], "expect": [{"visible": ".listing"}]},
+    {"name": "open the setup disclosure", "actions": [{"click": "#setup-details summary"}], "expect": [{"visible": "#setup-details [data-claim=C25] .claim-text"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"visible": "#derivation li:last-child"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "[Pp]aused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_case_record.py {file} --data website/dist/data.json --package ."}
+}
