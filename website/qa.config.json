@@ -1,5 +1,5 @@
 {
-  "base": "/wasm-monitor-overhead-across-compiler-tiers/",
+  "base": "/whamm-tier-overhead/",
   "readySelector": "#app[data-ready]",
   "retrySelector": "#retry",
   "errorSelector": "#error",
